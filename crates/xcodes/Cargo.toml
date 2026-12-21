@@ -1,6 +1,6 @@
 [package]
 name = "cpeforge-xcodes"
-version = "0.8.0"
+version = "0.9.0"
 description = "Catálogo de códigos de retorno de SUNAT, de las reglas de validación vigentes."
 readme = "README.md"
 keywords = ["sunat", "codes", "errors", "cpe", "peru"]

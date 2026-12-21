@@ -403,3 +403,74 @@ fn el_igv_calculado_redondea_la_mitad_hacia_arriba() {
         }]
     );
 }
+
+/// Nombre del adquirente de cada línea (`RegistrationName` del cliente).
+fn customer_names(xml: &str) -> Vec<Option<String>> {
+    let doc = Document::parse(xml).unwrap();
+    doc.descendants()
+        .filter(|n| n.has_tag_name((SAC, "SummaryDocumentsLine")))
+        .map(|line| {
+            child(line, CAC, "AccountingCustomerParty")
+                .and_then(|p| child(p, CAC, "Party"))
+                .and_then(|p| child(p, CAC, "PartyLegalEntity"))
+                .and_then(|p| text(child(p, CBC, "RegistrationName")))
+                .map(str::to_owned)
+        })
+        .collect()
+}
+
+#[test]
+fn el_nombre_del_adquirente_se_escribe_solo_si_viene() {
+    let with_name = SummaryDetail {
+        cliente_nombre: s("ANA PÉREZ & HIJOS"),
+        ..boleta("B001-1")
+    };
+    let empty = SummaryDetail {
+        cliente_nombre: s(""),
+        ..boleta("B001-2")
+    };
+    let doc = summary(vec![with_name, empty, boleta("B001-3")]);
+    let xml = render(&doc);
+    assert_eq!(
+        customer_names(&xml),
+        vec![Some("ANA PÉREZ & HIJOS".to_owned()), None, None]
+    );
+    assert!(xml.contains("<![CDATA[ANA PÉREZ & HIJOS]]>"));
+    assert!(doc.sunat_2027_issues().is_empty());
+    assert_valid_xsd(&xml, "resumen-nombre-adquirente");
+}
+
+#[test]
+fn el_nombre_del_adquirente_fuera_de_regla_se_reporta() {
+    for name in ["AB", "   ", "ANA\tPÉREZ", "ANA\nPÉREZ", &"X".repeat(251)] {
+        let detail = SummaryDetail {
+            cliente_nombre: s(name),
+            ..boleta("B001-1")
+        };
+        assert_eq!(
+            detail.sunat_2027_issues(),
+            vec![SummaryRuleIssue::InvalidCustomerName],
+            "{name:?}"
+        );
+        assert_eq!(SummaryRuleIssue::InvalidCustomerName.code(), "2022");
+    }
+    let ok = SummaryDetail {
+        cliente_nombre: s(&"Ñ".repeat(250)),
+        ..boleta("B001-1")
+    };
+    assert!(ok.sunat_2027_issues().is_empty());
+}
+
+#[test]
+fn el_nombre_del_adquirente_va_y_vuelve_en_json() {
+    let detail = SummaryDetail {
+        cliente_nombre: s("ANA PÉREZ"),
+        ..boleta("B001-1")
+    };
+    let json = serde_json::to_value(&detail).unwrap();
+    assert_eq!(json["clienteNombre"], serde_json::json!("ANA PÉREZ"));
+    let back: SummaryDetail = serde_json::from_value(json).unwrap();
+    assert_eq!(back, detail);
+    let empty = serde_json::to_value(boleta("B001-1")).unwrap();
+    assert!(empty.get("clienteNombre").is_none());
+}

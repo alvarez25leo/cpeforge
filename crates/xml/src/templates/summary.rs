@@ -65,7 +65,14 @@ pub(crate) fn render_summary(doc: &Summary, options: &RenderOptions) -> Result<S
             .text(det.cliente_nro.as_deref())
             .raw("</cbc:CustomerAssignedAccountID><cbc:AdditionalAccountID>")
             .text(det.cliente_tipo.as_deref())
-            .raw("</cbc:AdditionalAccountID></cac:AccountingCustomerParty>");
+            .raw("</cbc:AdditionalAccountID>");
+        // Campo 10.3 (desde 2027): solo si el ítem trae el nombre.
+        if let Some(name) = det.customer_name() {
+            out.raw("<cac:Party><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
+                .cdata(Some(name))
+                .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:Party>");
+        }
+        out.raw("</cac:AccountingCustomerParty>");
         if let Some(reference) = det.doc_referencia.as_ref() {
             out.raw("<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>")
                 .text(reference.nro_doc.as_deref())

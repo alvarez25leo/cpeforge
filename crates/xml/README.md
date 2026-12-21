@@ -78,6 +78,16 @@ fechas nulas.
   tasa (2992) y el IGV o el IGV gratuito fuera de la tolerancia de ±1
   (4019); la tasa vigente del emisor la contrasta el llamador. Validado con
   `xmllint` en `tests/resumen_2027.rs`.
+- Nombre del adquirente en el resumen diario (campo 10.3, opcional desde
+  2027): `SummaryDetail::cliente_nombre` se escribe como
+  `cac:Party/cac:PartyLegalEntity/cbc:RegistrationName` dentro de
+  `cac:AccountingCustomerParty` solo si no está vacío.
+  `sunat_2027_issues` informa `InvalidCustomerName` (2022) si no tiene entre
+  3 y 250 caracteres, es solo espacios o lleva tabulaciones o saltos de línea.
+- Nota de débito por penalidades (motivo `13` del catálogo 10, desde 2027) sin
+  documento modificado: no escribe `cac:BillingReference` (2524) y usa `-`
+  como `cbc:ReferenceID`. Las demás notas no cambian. Validado con `xmllint`
+  en `tests/reglas_sunat.rs`.
 - Todo XML generado valida contra el XSD (`tests/schema.rs`, con `xmllint`)
   salvo los documentos vacíos o incompletos y los textos sin escapar con
   `Autoescape::Disabled`. Para lograrlo:

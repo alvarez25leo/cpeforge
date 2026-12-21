@@ -9,7 +9,7 @@ enviar comprobantes, y leer el CDR.
 
 ```toml
 [dependencies]
-cpeforge = "0.6"
+cpeforge = "0.7"
 ```
 
 La feature `xcodes` conecta el catálogo de códigos de error de

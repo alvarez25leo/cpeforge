@@ -578,3 +578,42 @@ fn direccion_de_entrega_omite_partes_vacias() {
     assert_eq!(delivery_address_children(&xml), ["CityName", "Country"]);
     assert_valid_xsd(&xml, "factura-entrega-partes-vacias");
 }
+
+/// Nota de débito por penalidades (motivo 13), inafecta.
+fn penalty_note(reference: Option<&str>) -> Note {
+    Note {
+        cod_motivo: s("13"),
+        des_motivo: s("PENALIDAD POR INCUMPLIMIENTO"),
+        tip_doc_afectado: reference.map(|_| "01".to_owned()),
+        num_doc_afectado: reference.map(str::to_owned),
+        ..note("08", "FD01")
+    }
+}
+
+#[test]
+fn nota_de_debito_13_sin_referencia_omite_billing_reference() {
+    let xml = render_note(&penalty_note(None));
+    let doc = Document::parse(&xml).unwrap();
+    assert!(
+        !doc.descendants()
+            .any(|n| n.has_tag_name((CAC, "BillingReference"))),
+        "sin documento modificado no se escribe BillingReference (2524)"
+    );
+    let reference = doc
+        .descendants()
+        .find(|n| n.has_tag_name((CAC, "DiscrepancyResponse")))
+        .and_then(|n| n.children().find(|c| c.has_tag_name((CBC, "ReferenceID"))))
+        .and_then(|n| n.text());
+    assert_eq!(reference, Some("-"));
+    assert_valid_xsd(&xml, "nota-debito-13-sin-referencia");
+}
+
+#[test]
+fn nota_de_debito_13_con_referencia_la_mantiene() {
+    let xml = render_note(&penalty_note(Some("F001-100")));
+    assert!(xml.contains("<cbc:ReferenceID>F001-100</cbc:ReferenceID>"));
+    assert!(xml.contains(
+        "<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>F001-100</cbc:ID><cbc:DocumentTypeCode>01</cbc:DocumentTypeCode>"
+    ));
+    assert_valid_xsd(&xml, "nota-debito-13-con-referencia");
+}

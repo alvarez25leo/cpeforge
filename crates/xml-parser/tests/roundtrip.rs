@@ -355,6 +355,7 @@ fn summary_free_operations_roundtrip() -> TestResult {
         mto_oper_gratuitas_inafectas: Some(dec("20")),
         mto_oper_gratuitas_exportacion: Some(dec("30")),
         mto_igv_gratuitas: Some(dec("18")),
+        cliente_nombre: Some("ANA PÉREZ".into()),
         ..SummaryDetail::default()
     };
     let summary = Summary {
@@ -379,6 +380,7 @@ fn summary_free_operations_roundtrip() -> TestResult {
     assert_eq!(d.mto_oper_gratuitas_exportacion, Some(dec("30")));
     assert_eq!(d.mto_igv_gratuitas, Some(dec("18")));
     assert_eq!(d.mto_igv, Some(dec("0")));
+    assert_eq!(d.cliente_nombre.as_deref(), Some("ANA PÉREZ"));
     Ok(())
 }
 

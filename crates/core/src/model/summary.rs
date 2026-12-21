@@ -59,6 +59,12 @@ pub struct SummaryDetail {
     pub cliente_tipo: Option<String>,
     /// Número de documento del cliente.
     pub cliente_nro: Option<String>,
+    /// Nombre o razón social del adquirente (campo 10.3 del resumen, an..250,
+    /// opcional desde 2027). Vacío o `None` no se escribe; si se informa debe
+    /// tener entre 3 y 250 caracteres, sin tabulaciones ni saltos de línea
+    /// (ERR-2022).
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub cliente_nombre: Option<String>,
     /// Documento de referencia (notas).
     pub doc_referencia: Option<RelatedDocument>,
     /// Percepción.
@@ -237,6 +243,9 @@ pub enum SummaryRuleIssue {
         /// IGV gratuito informado.
         actual: Decimal,
     },
+    /// El nombre del adquirente no tiene entre 3 y 250 caracteres, es solo
+    /// espacios o contiene tabulaciones o saltos de línea (ERR-2022).
+    InvalidCustomerName,
 }
 
 impl SummaryRuleIssue {
@@ -248,6 +257,7 @@ impl SummaryRuleIssue {
             Self::FreeOperationsCode05 | Self::MixedFreeOperations => "CAT11-05",
             Self::MissingIgvPercent => "2992",
             Self::IgvMismatch { .. } | Self::FreeIgvMismatch { .. } => "4019",
+            Self::InvalidCustomerName => "2022",
         }
     }
 }
@@ -270,8 +280,21 @@ impl std::fmt::Display for SummaryRuleIssue {
                 f,
                 "el IGV gratuito {actual} no corresponde a gratuitas gravadas × tasa = {expected} (tolerancia ±1)"
             ),
+            Self::InvalidCustomerName => f.write_str(
+                "el nombre del adquirente debe tener entre 3 y 250 caracteres, sin tabulaciones ni saltos de línea",
+            ),
         }
     }
+}
+
+/// Nombre del adquirente que SUNAT acepta en el resumen (ERR-2022): entre 3 y
+/// 250 caracteres, no solo espacios y sin tabulaciones ni saltos de línea.
+#[must_use]
+pub fn is_valid_customer_name(name: &str) -> bool {
+    let chars = name.chars().count();
+    (3..=250).contains(&chars)
+        && !name.trim().is_empty()
+        && !name.chars().any(|c| matches!(c, '\t' | '\n' | '\r'))
 }
 
 fn non_zero(value: Option<Decimal>) -> bool {
@@ -293,12 +316,27 @@ impl SummaryDetail {
         non_zero(self.mto_igv_gratuitas) || non_zero(self.mto_oper_gratuitas_gravadas)
     }
 
+    /// Nombre del adquirente que la plantilla escribe: el informado si no está
+    /// vacío.
+    #[must_use]
+    pub fn customer_name(&self) -> Option<&str> {
+        self.cliente_nombre
+            .as_deref()
+            .filter(|name| !name.is_empty())
+    }
+
     /// Reglas SUNAT del resumen diario vigentes desde el 01/01/2027 que el
-    /// ítem incumple, en orden: catálogo 11, tasa (ERR-2992) e importes
-    /// (OBS-4019). Vacío si el ítem cumple.
+    /// ítem incumple, en orden: nombre del adquirente (ERR-2022), catálogo 11,
+    /// tasa (ERR-2992) e importes (OBS-4019). Vacío si el ítem cumple.
     #[must_use]
     pub fn sunat_2027_issues(&self) -> Vec<SummaryRuleIssue> {
         let mut issues = Vec::new();
+        if self
+            .customer_name()
+            .is_some_and(|name| !is_valid_customer_name(name))
+        {
+            issues.push(SummaryRuleIssue::InvalidCustomerName);
+        }
         let split = [
             self.mto_oper_gratuitas_gravadas,
             self.mto_oper_gratuitas_exoneradas,

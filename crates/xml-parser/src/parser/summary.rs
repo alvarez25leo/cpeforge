@@ -73,6 +73,12 @@ fn detail<'a>(xml: &Lookup<'a>, node: Node<'a>) -> Result<SummaryDetail, XmlPars
         mto_otros_cargos: Some(float(xml, "cac:AllowanceCharge/cbc:Amount", at)?),
         ..SummaryDetail::default()
     };
+    // Campo 10.3 (desde 2027): nombre del adquirente, solo si viene.
+    let name_path =
+        "cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName";
+    if xml.node(name_path, at)?.is_some() {
+        det.cliente_nombre = Some(xml.value(name_path, at)?);
+    }
     if let Some(reference) = xml.node("cac:BillingReference", at)? {
         let r = Some(reference);
         det.doc_referencia = Some(RelatedDocument {

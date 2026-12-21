@@ -66,9 +66,30 @@ fn root_open(out: &mut Out<'_>, kind: Kind, sac: bool) {
     out.raw(">");
 }
 
-fn discrepancy(out: &mut Out<'_>, doc: &Note) {
+/// Motivo «Penalidades» del catálogo 10, vigente desde 2027.
+const PENALTY_MOTIVE: &str = "13";
+
+/// `true` si es una nota de débito por penalidades sin documento modificado:
+/// SUNAT la admite sin `BillingReference` (ERR-2524) y con «-» como
+/// referencia (ERR-2204, 2400 y 2594). Las demás notas se escriben como
+/// siempre.
+fn penalty_without_reference(doc: &Note, kind: Kind) -> bool {
+    kind == Kind::Debit
+        && doc.cod_motivo.as_deref() == Some(PENALTY_MOTIVE)
+        && doc
+            .num_doc_afectado
+            .as_deref()
+            .is_none_or(|number| number.trim().is_empty())
+}
+
+fn discrepancy(out: &mut Out<'_>, doc: &Note, kind: Kind) {
+    let reference = if penalty_without_reference(doc, kind) {
+        Some("-")
+    } else {
+        doc.num_doc_afectado.as_deref()
+    };
     out.raw("<cac:DiscrepancyResponse><cbc:ReferenceID>")
-        .text(doc.num_doc_afectado.as_deref())
+        .text(reference)
         .raw("</cbc:ReferenceID><cbc:ResponseCode>")
         .text(doc.cod_motivo.as_deref())
         .raw("</cbc:ResponseCode><cbc:Description>")
@@ -76,7 +97,10 @@ fn discrepancy(out: &mut Out<'_>, doc: &Note) {
         .raw("</cbc:Description></cac:DiscrepancyResponse>");
 }
 
-fn billing_reference(out: &mut Out<'_>, doc: &Note) {
+fn billing_reference(out: &mut Out<'_>, doc: &Note, kind: Kind) {
+    if penalty_without_reference(doc, kind) {
+        return;
+    }
     out.raw("<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>")
         .text(doc.num_doc_afectado.as_deref())
         .raw("</cbc:ID><cbc:DocumentTypeCode>")
@@ -115,13 +139,13 @@ pub(crate) fn render_21(
     out.raw("<cbc:DocumentCurrencyCode>")
         .text(currency)
         .raw("</cbc:DocumentCurrencyCode>");
-    discrepancy(&mut out, doc);
+    discrepancy(&mut out, doc, kind);
     if truthy_str(base.compra.as_deref()) {
         out.raw("<cac:OrderReference><cbc:ID>")
             .text(base.compra.as_deref())
             .raw("</cbc:ID></cac:OrderReference>");
     }
-    billing_reference(&mut out, doc);
+    billing_reference(&mut out, doc, kind);
     shared::document_references(&mut out, "DespatchDocumentReference", base.guias.as_ref());
     shared::document_references(
         &mut out,
@@ -286,8 +310,8 @@ pub(crate) fn render_20(
         .raw("</cbc:IssueTime><cbc:DocumentCurrencyCode>")
         .text(currency)
         .raw("</cbc:DocumentCurrencyCode>");
-    discrepancy(&mut out, doc);
-    billing_reference(&mut out, doc);
+    discrepancy(&mut out, doc, kind);
+    billing_reference(&mut out, doc, kind);
     if kind == Kind::Credit {
         shared::document_references(&mut out, "DespatchDocumentReference", base.guias.as_ref());
     }

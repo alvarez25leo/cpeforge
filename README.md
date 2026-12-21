@@ -94,10 +94,10 @@ producción.
 
 ```toml
 [dependencies]
-cpeforge = "0.6"
-cpeforge-core = "0.5"
+cpeforge = "0.7"
+cpeforge-core = "0.6"
 cpeforge-gre-api = "0.2"
-cpeforge-ws = "0.6"
+cpeforge-ws = "0.7"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

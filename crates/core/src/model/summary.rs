@@ -83,9 +83,61 @@ pub struct SummaryDetail {
     /// Operaciones de exportación.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub mto_oper_exportacion: Option<Decimal>,
-    /// Operaciones gratuitas.
+    /// Operaciones gratuitas sin desagregar: `InstructionID` 05 del catálogo 11.
+    ///
+    /// SUNAT da de baja el código 05 desde el 01/01/2027. Desde esa fecha se
+    /// informan los campos desagregados (`mto_oper_gratuitas_gravadas` y
+    /// siguientes) y este campo queda para resúmenes anteriores. Los campos
+    /// desagregados y `mto_igv_gratuitas` no se serializan si no tienen valor.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub mto_oper_gratuitas: Option<Decimal>,
+    /// Operaciones gratuitas gravadas: `InstructionID` 06 del catálogo 11.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            with = "crate::serde_util::decimal_option",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    pub mto_oper_gratuitas_gravadas: Option<Decimal>,
+    /// Operaciones gratuitas exoneradas: `InstructionID` 07 del catálogo 11.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            with = "crate::serde_util::decimal_option",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    pub mto_oper_gratuitas_exoneradas: Option<Decimal>,
+    /// Operaciones gratuitas inafectas: `InstructionID` 08 del catálogo 11.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            with = "crate::serde_util::decimal_option",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    pub mto_oper_gratuitas_inafectas: Option<Decimal>,
+    /// Operaciones gratuitas de exportación: `InstructionID` 09 del catálogo 11.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            with = "crate::serde_util::decimal_option",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    pub mto_oper_gratuitas_exportacion: Option<Decimal>,
+    /// IGV de las operaciones gratuitas gravadas (tributo 9996 «GRA»):
+    /// gratuitas gravadas × `porcentaje_igv`.
+    #[cfg_attr(feature = "serde", serde(rename = "mtoIGVGratuitas"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            with = "crate::serde_util::decimal_option",
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
+    pub mto_igv_gratuitas: Option<Decimal>,
     /// Otros cargos.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub mto_otros_cargos: Option<Decimal>,
@@ -151,6 +203,161 @@ impl Summary {
             Some(&date),
             self.correlativo.as_deref(),
         ]))
+    }
+}
+
+/// Incumplimiento de un ítem del resumen diario frente a las reglas de
+/// validación SUNAT vigentes desde el 01/01/2027.
+///
+/// Son comprobaciones puras sobre el modelo: no consultan la tasa vigente del
+/// emisor (18 % general o 15 % del régimen MYPE de restaurantes y hoteles),
+/// que el llamador debe contrastar con `porcentaje_igv` (ERR-3504).
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum SummaryRuleIssue {
+    /// Informa `mto_oper_gratuitas` (`InstructionID` 05), código que SUNAT
+    /// da de baja en el catálogo 11.
+    FreeOperationsCode05,
+    /// Mezcla el código 05 con los códigos desagregados 06 a 09.
+    MixedFreeOperations,
+    /// Falta la tasa del tributo 1000 o 9996 (ERR-2992).
+    MissingIgvPercent,
+    /// El IGV no es (gravadas + ISC) × tasa con tolerancia de ±1 (OBS-4019).
+    IgvMismatch {
+        /// IGV calculado, redondeado a dos decimales.
+        expected: Decimal,
+        /// IGV informado.
+        actual: Decimal,
+    },
+    /// El IGV gratuito no es gratuitas gravadas × tasa con tolerancia de ±1
+    /// (OBS-4019).
+    FreeIgvMismatch {
+        /// IGV gratuito calculado, redondeado a dos decimales.
+        expected: Decimal,
+        /// IGV gratuito informado.
+        actual: Decimal,
+    },
+}
+
+impl SummaryRuleIssue {
+    /// Código de la regla SUNAT, o `CAT11-05` para el código de catálogo dado
+    /// de baja.
+    #[must_use]
+    pub const fn code(&self) -> &'static str {
+        match self {
+            Self::FreeOperationsCode05 | Self::MixedFreeOperations => "CAT11-05",
+            Self::MissingIgvPercent => "2992",
+            Self::IgvMismatch { .. } | Self::FreeIgvMismatch { .. } => "4019",
+        }
+    }
+}
+
+impl std::fmt::Display for SummaryRuleIssue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::FreeOperationsCode05 => f.write_str(
+                "las operaciones gratuitas se informan desagregadas (códigos 06 a 09); el código 05 ya no es válido",
+            ),
+            Self::MixedFreeOperations => f.write_str(
+                "no se puede informar el código 05 junto con los códigos desagregados 06 a 09",
+            ),
+            Self::MissingIgvPercent => f.write_str("falta la tasa del IGV (cbc:Percent)"),
+            Self::IgvMismatch { expected, actual } => write!(
+                f,
+                "el IGV {actual} no corresponde a (gravadas + ISC) × tasa = {expected} (tolerancia ±1)"
+            ),
+            Self::FreeIgvMismatch { expected, actual } => write!(
+                f,
+                "el IGV gratuito {actual} no corresponde a gratuitas gravadas × tasa = {expected} (tolerancia ±1)"
+            ),
+        }
+    }
+}
+
+fn non_zero(value: Option<Decimal>) -> bool {
+    value.is_some_and(|v| !v.is_zero())
+}
+
+/// El cálculo `base × tasa` redondeado si `actual` se aparta de él en más de 1.
+fn outside_tolerance(base: Decimal, percent: Decimal, actual: Decimal) -> Option<Decimal> {
+    let expected = (base * percent / Decimal::ONE_HUNDRED)
+        .round_dp_with_strategy(2, rust_decimal::RoundingStrategy::MidpointAwayFromZero);
+    ((expected - actual).abs() > Decimal::ONE).then_some(expected)
+}
+
+impl SummaryDetail {
+    /// `true` si la plantilla escribe el bloque de IGV gratuito (tributo
+    /// 9996): hay IGV gratuito o gratuitas gravadas distintos de cero.
+    #[must_use]
+    pub fn has_free_igv(&self) -> bool {
+        non_zero(self.mto_igv_gratuitas) || non_zero(self.mto_oper_gratuitas_gravadas)
+    }
+
+    /// Reglas SUNAT del resumen diario vigentes desde el 01/01/2027 que el
+    /// ítem incumple, en orden: catálogo 11, tasa (ERR-2992) e importes
+    /// (OBS-4019). Vacío si el ítem cumple.
+    #[must_use]
+    pub fn sunat_2027_issues(&self) -> Vec<SummaryRuleIssue> {
+        let mut issues = Vec::new();
+        let split = [
+            self.mto_oper_gratuitas_gravadas,
+            self.mto_oper_gratuitas_exoneradas,
+            self.mto_oper_gratuitas_inafectas,
+            self.mto_oper_gratuitas_exportacion,
+        ]
+        .into_iter()
+        .any(non_zero);
+        if non_zero(self.mto_oper_gratuitas) {
+            issues.push(if split {
+                SummaryRuleIssue::MixedFreeOperations
+            } else {
+                SummaryRuleIssue::FreeOperationsCode05
+            });
+        }
+        // Sin IVAP la plantilla siempre escribe el bloque del IGV (1000).
+        let igv_block = !non_zero(self.mto_ivap);
+        let free_block = self.has_free_igv();
+        let Some(percent) = self.porcentaje_igv else {
+            if igv_block || free_block {
+                issues.push(SummaryRuleIssue::MissingIgvPercent);
+            }
+            return issues;
+        };
+        if igv_block {
+            let base =
+                self.mto_oper_gravadas.unwrap_or_default() + self.mto_isc.unwrap_or_default();
+            let actual = self.mto_igv.unwrap_or_default();
+            if let Some(expected) = outside_tolerance(base, percent, actual) {
+                issues.push(SummaryRuleIssue::IgvMismatch { expected, actual });
+            }
+        }
+        if free_block {
+            let base = self.mto_oper_gratuitas_gravadas.unwrap_or_default();
+            let actual = self.mto_igv_gratuitas.unwrap_or_default();
+            if let Some(expected) = outside_tolerance(base, percent, actual) {
+                issues.push(SummaryRuleIssue::FreeIgvMismatch { expected, actual });
+            }
+        }
+        issues
+    }
+}
+
+impl Summary {
+    /// Incumplimientos de [`SummaryDetail::sunat_2027_issues`] por ítem,
+    /// con el índice del ítem (desde 0) en `details`.
+    #[must_use]
+    pub fn sunat_2027_issues(&self) -> Vec<(usize, SummaryRuleIssue)> {
+        self.details
+            .iter()
+            .flatten()
+            .enumerate()
+            .flat_map(|(index, detail)| {
+                detail
+                    .sunat_2027_issues()
+                    .into_iter()
+                    .map(move |issue| (index, issue))
+            })
+            .collect()
     }
 }
 

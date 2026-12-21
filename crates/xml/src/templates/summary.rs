@@ -5,7 +5,7 @@ use cpeforge_core::model::company::Company;
 use cpeforge_core::model::summary::Summary;
 use cpeforge_core::model::voided::VoidedDetail;
 
-use super::shared::{self, EMPTY_EXTENSIONS, ICBPER, IGV, ISC, IVAP, OTROS, XML_DECLARATION};
+use super::shared::{self, EMPTY_EXTENSIONS, GRA, ICBPER, IGV, ISC, IVAP, OTROS, XML_DECLARATION};
 use crate::format::n_format;
 use crate::options::RenderOptions;
 use crate::render::{Out, Result, truthy_num};
@@ -103,6 +103,11 @@ pub(crate) fn render_summary(doc: &Summary, options: &RenderOptions) -> Result<S
             (det.mto_oper_inafectas, "03"),
             (det.mto_oper_exportacion, "04"),
             (det.mto_oper_gratuitas, "05"),
+            // Gratuitas desagregadas del catálogo 11, vigentes desde el 01/01/2027.
+            (det.mto_oper_gratuitas_gravadas, "06"),
+            (det.mto_oper_gratuitas_exoneradas, "07"),
+            (det.mto_oper_gratuitas_inafectas, "08"),
+            (det.mto_oper_gratuitas_exportacion, "09"),
         ] {
             if truthy_num(value) {
                 billing_payment(&mut out, currency, value, code);
@@ -134,6 +139,26 @@ pub(crate) fn render_summary(doc: &Summary, options: &RenderOptions) -> Result<S
                     .raw("</cbc:Percent>");
             }
             shared::tax_scheme(&mut out, &IGV);
+            out.raw("</cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal>");
+        }
+        if det.has_free_igv() {
+            // IGV de las gratuitas gravadas (tributo 9996), con su tasa (ERR-2992).
+            let igv = n_format(det.mto_igv_gratuitas, 2);
+            out.raw("<cac:TaxTotal><cbc:TaxAmount currencyID=\"")
+                .text(currency)
+                .raw("\">")
+                .text(Some(&igv))
+                .raw("</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxAmount currencyID=\"")
+                .text(currency)
+                .raw("\">")
+                .text(Some(&igv))
+                .raw("</cbc:TaxAmount><cac:TaxCategory>");
+            if det.porcentaje_igv.is_some() {
+                out.raw("<cbc:Percent>")
+                    .amount(det.porcentaje_igv)
+                    .raw("</cbc:Percent>");
+            }
+            shared::tax_scheme(&mut out, &GRA);
             out.raw("</cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal>");
         }
         for (value, scheme) in [

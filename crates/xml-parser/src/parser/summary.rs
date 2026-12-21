@@ -108,6 +108,14 @@ fn detail<'a>(xml: &Lookup<'a>, node: Node<'a>) -> Result<SummaryDetail, XmlPars
             det.mto_oper_inafectas = Some(val);
         } else if loose_eq(&id, "05") {
             det.mto_oper_gratuitas = Some(val);
+        } else if loose_eq(&id, "06") {
+            det.mto_oper_gratuitas_gravadas = Some(val);
+        } else if loose_eq(&id, "07") {
+            det.mto_oper_gratuitas_exoneradas = Some(val);
+        } else if loose_eq(&id, "08") {
+            det.mto_oper_gratuitas_inafectas = Some(val);
+        } else if loose_eq(&id, "09") {
+            det.mto_oper_gratuitas_exportacion = Some(val);
         }
     }
     // loadTaxs()
@@ -125,6 +133,8 @@ fn detail<'a>(xml: &Lookup<'a>, node: Node<'a>) -> Result<SummaryDetail, XmlPars
             det.mto_isc = Some(val);
         } else if loose_eq(&name, "OTROS") {
             det.mto_otros_tributos = Some(val);
+        } else if loose_eq(&name, "GRA") {
+            det.mto_igv_gratuitas = Some(val);
         }
     }
     Ok(det)

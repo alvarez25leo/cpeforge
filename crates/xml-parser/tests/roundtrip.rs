@@ -338,6 +338,50 @@ fn summary_roundtrip() -> TestResult {
     Ok(())
 }
 
+/// Gratuitas desagregadas (`InstructionID` 06 a 09) e IGV gratuito (9996).
+#[test]
+fn summary_free_operations_roundtrip() -> TestResult {
+    let detail = SummaryDetail {
+        tipo_doc: Some("03".into()),
+        serie_nro: Some("B001-2".into()),
+        cliente_tipo: Some("1".into()),
+        cliente_nro: Some("00000001".into()),
+        estado: Some("1".into()),
+        total: Some(dec("0")),
+        mto_igv: Some(dec("0")),
+        porcentaje_igv: Some(dec("18")),
+        mto_oper_gratuitas_gravadas: Some(dec("100")),
+        mto_oper_gratuitas_exoneradas: Some(dec("45")),
+        mto_oper_gratuitas_inafectas: Some(dec("20")),
+        mto_oper_gratuitas_exportacion: Some(dec("30")),
+        mto_igv_gratuitas: Some(dec("18")),
+        ..SummaryDetail::default()
+    };
+    let summary = Summary {
+        correlativo: Some("002".into()),
+        fec_generacion: Some(lima("2027-01-04")),
+        fec_resumen: Some(lima("2027-01-05")),
+        company: Some(company()),
+        details: Some(vec![detail]),
+        ..Summary::default()
+    };
+    let xml = SummaryBuilder::new(RenderOptions::default()).render(&summary)?;
+    xsd::assert_valid(&xml, "summary-free")?;
+    let parsed = SummaryParser::new()
+        .parse(xml.as_bytes())?
+        .ok_or("sin resumen")?;
+    let details = parsed.details.unwrap_or_default();
+    let d = details.first().ok_or("sin ítems")?;
+    assert_eq!(d.mto_oper_gratuitas, None);
+    assert_eq!(d.mto_oper_gratuitas_gravadas, Some(dec("100")));
+    assert_eq!(d.mto_oper_gratuitas_exoneradas, Some(dec("45")));
+    assert_eq!(d.mto_oper_gratuitas_inafectas, Some(dec("20")));
+    assert_eq!(d.mto_oper_gratuitas_exportacion, Some(dec("30")));
+    assert_eq!(d.mto_igv_gratuitas, Some(dec("18")));
+    assert_eq!(d.mto_igv, Some(dec("0")));
+    Ok(())
+}
+
 #[test]
 fn voided_and_reversion_roundtrip() -> TestResult {
     let voided = Voided {

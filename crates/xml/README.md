@@ -65,6 +65,19 @@ fechas nulas.
   los vehículos (datos 119 a 128) no están soportados. Validado con
   `xmllint` en `tests/cargo_transport.rs` y aceptado por SUNAT beta, que
   rechaza la misma factura sin esos datos (3116).
+- Resumen diario con las reglas SUNAT vigentes desde el 01/01/2027
+  (R. S. 000048-2026/SUNAT): las operaciones gratuitas se informan
+  desagregadas en `SummaryDetail` (`mto_oper_gratuitas_gravadas`,
+  `_exoneradas`, `_inafectas` y `_exportacion`, `InstructionID` 06 a 09 del
+  catálogo 11) y, si hay gratuitas gravadas, el IGV gratuito
+  `mto_igv_gratuitas` sale en su propio `cac:TaxTotal` (tributo `9996`,
+  `GRA`, `FRE`) con la tasa de `porcentaje_igv`. `mto_oper_gratuitas` sigue
+  escribiendo el código 05 para los resúmenes anteriores a esa fecha.
+  `SummaryDetail::sunat_2027_issues` (y `Summary::sunat_2027_issues`, con el
+  índice del ítem) informa sin escribir el XML el uso del 05, la falta de la
+  tasa (2992) y el IGV o el IGV gratuito fuera de la tolerancia de ±1
+  (4019); la tasa vigente del emisor la contrasta el llamador. Validado con
+  `xmllint` en `tests/resumen_2027.rs`.
 - Todo XML generado valida contra el XSD (`tests/schema.rs`, con `xmllint`)
   salvo los documentos vacíos o incompletos y los textos sin escapar con
   `Autoescape::Disabled`. Para lograrlo:

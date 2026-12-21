@@ -48,6 +48,11 @@ de firma de comprobantes SUNAT.
   `SignedXml::set_reject_duplicate_ids(true)` rechazan la referencia si el
   `Id` es ambiguo. Después de verificar, comprobar con `validated_nodes()`
   que el nodo firmado es el que se va a usar.
+- **Varios `SignedInfo` (CVE-2019-3465).** La firma se comprueba sobre el
+  primer `ds:SignedInfo`, así que uno adicional podría hacer que lo
+  verificado y lo referenciado difieran. `SignedXml::verify_xml` da `false`
+  y `XmlSecurityDsig::validate_reference` devuelve
+  `Error::MultipleSignedInfo` si la firma tiene más de uno.
 - **Material sensible.** `Debug` de `SignedXml` y `XmlSecurityKey` no muestra
   PEM ni contraseñas; PEM, contraseñas, PKCS#12 y claves simétricas se borran
   de memoria al soltarse (`zeroize`).

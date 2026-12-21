@@ -7,28 +7,29 @@
 use cpeforge_core::Decimal;
 use cpeforge_core::model::client::Client;
 use cpeforge_core::model::company::{Address, Company};
-use cpeforge_core::model::despatch::Direction;
 use cpeforge_core::model::sale::{
-    CargoTransport, Charge, DetailAttribute, RelatedDocument, SaleDetail,
+    CargoTransport, Charge, Contrato, DetailAttribute, Detraction, RelatedDocument, SaleDetail,
+    TramoTransporte,
 };
 
-use crate::format::tributo_by_afectacion;
+use crate::format::tributo_by_afectacion_free;
 use crate::render::{Out, Result, truthy_list, truthy_num, truthy_str};
 
 pub(crate) const XML_DECLARATION: &str = r#"<?xml version="1.0" encoding="utf-8"?>"#;
 
 pub(crate) const EMPTY_EXTENSIONS: &str = "<ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent/></ext:UBLExtension></ext:UBLExtensions>";
 
-/// Bloque `cac:Signature` (todas las plantillas).
+/// Bloque `cac:Signature` (todas las plantillas, parcial
+/// `partials/signature.xml.twig`).
 pub(crate) fn signature(out: &mut Out<'_>, emp: Option<&Company>) -> Result<()> {
-    let c = out.ctx();
+    let c = out.ctx().partial("partials/signature.xml.twig");
     out.raw("<cac:Signature><cbc:ID>SIGN")
         .text(c.get(emp, "ruc", |e| e.ruc.as_deref())?)
         .raw("</cbc:ID><cac:SignatoryParty><cac:PartyIdentification><cbc:ID>")
         .text(c.get(emp, "ruc", |e| e.ruc.as_deref())?)
         .raw("</cbc:ID></cac:PartyIdentification><cac:PartyName><cbc:Name><![CDATA[")
         .cdata(c.get(emp, "razonSocial", |e| e.razon_social.as_deref())?)
-        .raw("]]></cbc:Name></cac:PartyName></cac:SignatoryParty><cac:DigitalSignatureAttachment><cac:ExternalReference><cbc:URI>#CPEFORGE-SIGN</cbc:URI></cac:ExternalReference></cac:DigitalSignatureAttachment></cac:Signature>");
+        .raw("]]></cbc:Name></cac:PartyName></cac:SignatoryParty><cac:DigitalSignatureAttachment><cac:ExternalReference><cbc:URI>#CPEForgeSign</cbc:URI></cac:ExternalReference></cac:DigitalSignatureAttachment></cac:Signature>");
     Ok(())
 }
 
@@ -51,6 +52,46 @@ pub(crate) fn document_references(
                 .raw(">");
         }
     }
+}
+
+/// Contrato de colaboración empresarial (`cac:ContractDocumentReference`):
+/// factura y notas UBL 2.1.
+pub(crate) fn contract(out: &mut Out<'_>, contrato: Option<&Contrato>) {
+    let Some(contrato) = contrato else {
+        return;
+    };
+    out.raw("<cac:ContractDocumentReference><cbc:ID>")
+        .text(contrato.numero.as_deref())
+        .raw("</cbc:ID><cbc:DocumentTypeCode>")
+        .text(contrato.tipo.as_deref())
+        .raw("</cbc:DocumentTypeCode>");
+    if truthy_str(contrato.descripcion.as_deref()) {
+        out.raw("<cbc:DocumentDescription><![CDATA[")
+            .cdata(contrato.descripcion.as_deref())
+            .raw("]]></cbc:DocumentDescription>");
+    }
+    if contrato.porcentaje.is_some() {
+        out.raw("<cac:IssuerParty><cac:PartyLegalEntity><cac:ShareholderParty><cbc:PartecipationPercent>")
+            .amount(contrato.porcentaje)
+            .raw("</cbc:PartecipationPercent></cac:ShareholderParty></cac:PartyLegalEntity></cac:IssuerParty>");
+    }
+    out.raw("</cac:ContractDocumentReference>");
+}
+
+/// Detracción (`cac:PaymentMeans` + `cac:PaymentTerms`): factura y nota de
+/// débito UBL 2.1.
+pub(crate) fn detraction(out: &mut Out<'_>, detr: &Detraction) {
+    out.raw("<cac:PaymentMeans><cbc:ID>Detraccion</cbc:ID><cbc:PaymentMeansCode>")
+        .text(detr.cod_medio_pago.as_deref())
+        .raw("</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>")
+        .text(detr.cta_banco.as_deref())
+        .raw("</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:PaymentTerms><cbc:ID>Detraccion</cbc:ID><cbc:PaymentMeansID>")
+        .text(detr.cod_bien_detraccion.as_deref())
+        .raw("</cbc:PaymentMeansID><cbc:PaymentPercent>")
+        .num(detr.percent)
+        .raw("</cbc:PaymentPercent><cbc:Amount currencyID=\"PEN\">")
+        .amount(detr.mount)
+        .raw("</cbc:Amount></cac:PaymentTerms>");
 }
 
 /// Bloque `cac:Contact` de emisor, cliente o vendedor.
@@ -98,42 +139,97 @@ fn contact<P>(
     Ok(())
 }
 
-/// `cac:RegistrationAddress` del emisor en UBL 2.1.
+/// `cac:RegistrationAddress` del emisor en UBL 2.1: el código de
+/// establecimiento y el país siempre; las demás partes solo si tienen valor.
 pub(crate) fn registration_address_21(out: &mut Out<'_>, addr: Option<&Address>) -> Result<()> {
     let c = out.ctx();
-    out.raw("<cac:RegistrationAddress><cbc:ID>")
-        .text(c.get(addr, "ubigueo", |a| a.ubigueo.as_deref())?)
-        .raw("</cbc:ID><cbc:AddressTypeCode>")
+    out.raw("<cac:RegistrationAddress>");
+    let ubigueo = c.get(addr, "ubigueo", |a| a.ubigueo.as_deref())?;
+    if truthy_str(ubigueo) {
+        out.raw("<cbc:ID>").text(ubigueo).raw("</cbc:ID>");
+    }
+    out.raw("<cbc:AddressTypeCode>")
         .text(c.get(addr, "codLocal", |a| a.cod_local.as_deref())?)
         .raw("</cbc:AddressTypeCode>");
-    let urbanizacion = c.get(addr, "urbanizacion", |a| a.urbanizacion.as_deref())?;
-    if truthy_str(urbanizacion) {
-        out.raw("<cbc:CitySubdivisionName>")
-            .text(urbanizacion)
-            .raw("</cbc:CitySubdivisionName>");
+    address_parts(
+        out,
+        c.get(addr, "urbanizacion", |a| a.urbanizacion.as_deref())?,
+        c.get(addr, "provincia", |a| a.provincia.as_deref())?,
+        c.get(addr, "departamento", |a| a.departamento.as_deref())?,
+        c.get(addr, "distrito", |a| a.distrito.as_deref())?,
+    );
+    let direccion = c.get(addr, "direccion", |a| a.direccion.as_deref())?;
+    if truthy_str(direccion) {
+        out.raw("<cac:AddressLine><cbc:Line><![CDATA[")
+            .cdata(direccion)
+            .raw("]]></cbc:Line></cac:AddressLine>");
     }
-    out.raw("<cbc:CityName>")
-        .text(c.get(addr, "provincia", |a| a.provincia.as_deref())?)
-        .raw("</cbc:CityName><cbc:CountrySubentity>")
-        .text(c.get(addr, "departamento", |a| a.departamento.as_deref())?)
-        .raw("</cbc:CountrySubentity><cbc:District>")
-        .text(c.get(addr, "distrito", |a| a.distrito.as_deref())?)
-        .raw("</cbc:District><cac:AddressLine><cbc:Line><![CDATA[")
-        .cdata(c.get(addr, "direccion", |a| a.direccion.as_deref())?)
-        .raw("]]></cbc:Line></cac:AddressLine><cac:Country><cbc:IdentificationCode>")
+    out.raw("<cac:Country><cbc:IdentificationCode>")
         .text(c.get(addr, "codigoPais", |a| a.codigo_pais.as_deref())?)
         .raw("</cbc:IdentificationCode></cac:Country></cac:RegistrationAddress>");
     Ok(())
 }
 
-/// `cac:AccountingSupplierParty` en UBL 2.1 (factura y notas).
-///
-/// `optional_trade_name`: la factura solo emite `cac:PartyName` si
-/// `nombreComercial` es verdadero; las notas lo emiten siempre.
+/// Urbanización, provincia, departamento y distrito, cada uno solo si tiene
+/// valor.
+fn address_parts(
+    out: &mut Out<'_>,
+    urbanizacion: Option<&str>,
+    provincia: Option<&str>,
+    departamento: Option<&str>,
+    distrito: Option<&str>,
+) {
+    for (tag, value) in [
+        ("CitySubdivisionName", urbanizacion),
+        ("CityName", provincia),
+        ("CountrySubentity", departamento),
+        ("District", distrito),
+    ] {
+        if truthy_str(value) {
+            out.raw("<cbc:")
+                .raw(tag)
+                .raw(">")
+                .text(value)
+                .raw("</cbc:")
+                .raw(tag)
+                .raw(">");
+        }
+    }
+}
+
+/// `cac:Address` con ubigeo (dirección de entrega o ubicación del
+/// adquirente): cada parte solo si tiene valor y el país con su lista.
+pub(crate) fn ubigeo_address(out: &mut Out<'_>, addr: &Address) {
+    out.raw("<cac:Address>");
+    if truthy_str(addr.ubigueo.as_deref()) {
+        out.raw("<cbc:ID>")
+            .text(addr.ubigueo.as_deref())
+            .raw("</cbc:ID>");
+    }
+    address_parts(
+        out,
+        addr.urbanizacion.as_deref(),
+        addr.provincia.as_deref(),
+        addr.departamento.as_deref(),
+        addr.distrito.as_deref(),
+    );
+    if truthy_str(addr.direccion.as_deref()) {
+        out.raw("<cac:AddressLine><cbc:Line><![CDATA[")
+            .cdata(addr.direccion.as_deref())
+            .raw("]]></cbc:Line></cac:AddressLine>");
+    }
+    out.raw(r#"<cac:Country><cbc:IdentificationCode listID="ISO 3166-1" listAgencyName="United Nations Economic Commission for Europe" listName="Country">"#)
+        .text(addr.codigo_pais.as_deref())
+        .raw("</cbc:IdentificationCode></cac:Country></cac:Address>");
+}
+
+/// `cac:AccountingSupplierParty` en UBL 2.1 (factura y notas):
+/// `cac:PartyName` solo si hay nombre comercial y, al final, el agente de
+/// ventas (`cac:AgentParty`, solo factura).
 pub(crate) fn supplier_21(
     out: &mut Out<'_>,
     emp: Option<&Company>,
-    optional_trade_name: bool,
+    agente: Option<&Client>,
 ) -> Result<()> {
     let c = out.ctx();
     out.raw(
@@ -142,7 +238,7 @@ pub(crate) fn supplier_21(
     .text(c.get(emp, "ruc", |e| e.ruc.as_deref())?)
     .raw("</cbc:ID></cac:PartyIdentification>");
     let trade_name = c.get(emp, "nombreComercial", |e| e.nombre_comercial.as_deref())?;
-    if !optional_trade_name || truthy_str(trade_name) {
+    if truthy_str(trade_name) {
         out.raw("<cac:PartyName><cbc:Name><![CDATA[")
             .cdata(c.get(emp, "nombreComercial", |e| e.nombre_comercial.as_deref())?)
             .raw("]]></cbc:Name></cac:PartyName>");
@@ -154,21 +250,54 @@ pub(crate) fn supplier_21(
     registration_address_21(out, addr)?;
     out.raw("</cac:PartyLegalEntity>");
     contact_company(out, emp)?;
+    if let Some(agente) = agente {
+        out.raw("<cac:AgentParty><cac:PartyIdentification><cbc:ID schemeID=\"")
+            .text(agente.tipo_doc.as_deref())
+            .raw("\">")
+            .text(agente.num_doc.as_deref())
+            .raw("</cbc:ID></cac:PartyIdentification></cac:AgentParty>");
+    }
     out.raw("</cac:Party></cac:AccountingSupplierParty>");
     Ok(())
 }
 
+/// Datos del adquirente que solo escribe `cac:AccountingCustomerParty`.
+#[derive(Default)]
+pub(crate) struct CustomerExtras<'a> {
+    /// Ubicación en el lugar de destino (`cac:PhysicalLocation`).
+    pub(crate) direccion_destino: Option<&'a Address>,
+    /// Participantes del contrato de colaboración (`cac:ShareholderParty`).
+    pub(crate) participantes: Option<&'a Vec<Client>>,
+}
+
 /// Parte con identificación, razón social, dirección opcional y contacto en
 /// UBL 2.1 (`AccountingCustomerParty` o `SellerSupplierParty`).
-pub(crate) fn party_21(out: &mut Out<'_>, tag: &str, party: Option<&Client>) -> Result<()> {
-    let c = out.ctx();
+pub(crate) fn party_21(
+    out: &mut Out<'_>,
+    tag: &str,
+    party: Option<&Client>,
+    extras: &CustomerExtras<'_>,
+) -> Result<()> {
+    // El adquirente es el parcial `partials/customer2.1.xml.twig`; el vendedor
+    // va en la propia plantilla.
+    let c = if tag == "AccountingCustomerParty" {
+        out.ctx().partial("partials/customer2.1.xml.twig")
+    } else {
+        out.ctx()
+    };
     out.raw("<cac:")
         .raw(tag)
         .raw("><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"")
         .text(c.get(party, "tipoDoc", |p| p.tipo_doc.as_deref())?)
         .raw("\">")
         .text(c.get(party, "numDoc", |p| p.num_doc.as_deref())?)
-        .raw("</cbc:ID></cac:PartyIdentification><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
+        .raw("</cbc:ID></cac:PartyIdentification>");
+    if let Some(destino) = extras.direccion_destino {
+        out.raw("<cac:PhysicalLocation>");
+        ubigeo_address(out, destino);
+        out.raw("</cac:PhysicalLocation>");
+    }
+    out.raw("<cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
         .cdata(c.get(party, "rznSocial", |p| p.rzn_social.as_deref())?)
         .raw("]]></cbc:RegistrationName>");
     let addr = c.obj(party, "address", |p| p.address.as_ref())?;
@@ -179,11 +308,27 @@ pub(crate) fn party_21(out: &mut Out<'_>, tag: &str, party: Option<&Client>) -> 
                 .text(addr.ubigueo.as_deref())
                 .raw("</cbc:ID>");
         }
+        address_parts(
+            out,
+            addr.urbanizacion.as_deref(),
+            addr.provincia.as_deref(),
+            addr.departamento.as_deref(),
+            addr.distrito.as_deref(),
+        );
         out.raw("<cac:AddressLine><cbc:Line><![CDATA[")
             .cdata(addr.direccion.as_deref())
             .raw("]]></cbc:Line></cac:AddressLine><cac:Country><cbc:IdentificationCode>")
             .text(addr.codigo_pais.as_deref())
             .raw("</cbc:IdentificationCode></cac:Country></cac:RegistrationAddress>");
+    }
+    for participante in extras.participantes.into_iter().flatten() {
+        out.raw("<cac:ShareholderParty><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"")
+            .text(participante.tipo_doc.as_deref())
+            .raw("\">")
+            .text(participante.num_doc.as_deref())
+            .raw("</cbc:ID></cac:PartyIdentification><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
+            .cdata(participante.rzn_social.as_deref())
+            .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:ShareholderParty>");
     }
     out.raw("</cac:PartyLegalEntity>");
     contact_client(out, party)?;
@@ -318,10 +463,9 @@ pub(crate) struct Line21 {
     pub(crate) quantity_tag: &'static str,
     /// Solo la factura emite cargos y descuentos por línea.
     pub(crate) charges: bool,
-    /// La factura usa `unitCode="NIU"` fijo en ICBPER; las notas la unidad de la línea.
-    pub(crate) icbper_fixed_unit: bool,
-    /// La factura emite `cbc:Value` si no es nulo; las notas si es verdadero.
-    pub(crate) attribute_value_not_null: bool,
+    /// La factura emite `cbc:Value` si no es nulo, más `cbc:ValueQuantity` y
+    /// `cbc:StartTime`; las notas solo `cbc:Value` si es verdadero.
+    pub(crate) invoice_attributes: bool,
     /// Solo la factura emite el transporte de carga sujeto a detracción.
     pub(crate) cargo_transport: bool,
 }
@@ -389,7 +533,7 @@ pub(crate) fn lines_21(
                 .raw("\">")
                 .amount(detail.isc)
                 .raw("</cbc:TaxAmount><cac:TaxCategory><cbc:Percent>")
-                .num(detail.porcentaje_isc)
+                .limit(detail.porcentaje_isc, 5)
                 .raw("</cbc:Percent><cbc:TierRange>")
                 .text(detail.tip_sis_isc.as_deref())
                 .raw("</cbc:TierRange>");
@@ -405,11 +549,12 @@ pub(crate) fn lines_21(
             .raw("\">")
             .amount(detail.igv)
             .raw("</cbc:TaxAmount><cac:TaxCategory><cbc:Percent>")
-            .num(detail.porcentaje_igv)
+            .limit(detail.porcentaje_igv, 5)
             .raw("</cbc:Percent><cbc:TaxExemptionReasonCode>")
             .text(detail.tip_afe_igv.as_deref())
             .raw("</cbc:TaxExemptionReasonCode>");
-        let afect = tributo_by_afectacion(detail.tip_afe_igv.as_deref());
+        let free = detail.mto_valor_gratuito.is_some_and(|v| v > Decimal::ZERO);
+        let afect = tributo_by_afectacion_free(detail.tip_afe_igv.as_deref(), free);
         out.raw("<cac:TaxScheme><cbc:ID>")
             .text(Some(afect.id))
             .raw("</cbc:ID><cbc:Name>")
@@ -427,7 +572,7 @@ pub(crate) fn lines_21(
                 .raw("\">")
                 .amount(detail.otro_tributo)
                 .raw("</cbc:TaxAmount><cac:TaxCategory><cbc:Percent>")
-                .num(detail.porcentaje_oth)
+                .limit(detail.porcentaje_oth, 5)
                 .raw("</cbc:Percent>");
             tax_scheme(out, &OTROS);
             out.raw("</cac:TaxCategory></cac:TaxSubtotal>");
@@ -437,13 +582,7 @@ pub(crate) fn lines_21(
                 .text(currency)
                 .raw("\">")
                 .amount(detail.icbper)
-                .raw("</cbc:TaxAmount><cbc:BaseUnitMeasure unitCode=\"");
-            if kind.icbper_fixed_unit {
-                out.raw("NIU");
-            } else {
-                out.text(detail.unidad.as_deref());
-            }
-            out.raw("\">")
+                .raw("</cbc:TaxAmount><cbc:BaseUnitMeasure unitCode=\"NIU\">")
                 .num(detail.cantidad)
                 .raw("</cbc:BaseUnitMeasure><cac:TaxCategory><cbc:PerUnitAmount currencyID=\"")
                 .text(currency)
@@ -462,7 +601,9 @@ pub(crate) fn lines_21(
                 .raw("</cbc:ID></cac:SellersItemIdentification>");
         }
         if truthy_str(detail.cod_prod_gs1.as_deref()) {
-            out.raw("<cac:StandardItemIdentification><cbc:ID>")
+            out.raw("<cac:StandardItemIdentification><cbc:ID");
+            gtin_scheme(out, detail.cod_prod_gs1.as_deref());
+            out.raw(">")
                 .text(detail.cod_prod_gs1.as_deref())
                 .raw("</cbc:ID></cac:StandardItemIdentification>");
         }
@@ -473,7 +614,7 @@ pub(crate) fn lines_21(
         }
         if truthy_list(detail.atributos.as_ref()) {
             for attribute in detail.atributos.iter().flatten() {
-                item_property_21(out, attribute, kind.attribute_value_not_null)?;
+                item_property_21(out, attribute, kind.invoice_attributes)?;
             }
         }
         out.raw("</cac:Item><cac:Price><cbc:PriceAmount currencyID=\"")
@@ -498,7 +639,7 @@ pub(crate) fn multiplier_factor(out: &mut Out<'_>, factor: Option<Decimal>) {
     }
 }
 
-/// Cargos o descuentos de una línea UBL 2.1 (importes impresos sin formato).
+/// Cargos o descuentos de una línea UBL 2.1.
 fn line_charges(
     out: &mut Out<'_>,
     charges: Option<&Vec<Charge>>,
@@ -516,20 +657,20 @@ fn line_charges(
             out.raw("<cbc:Amount currencyID=\"")
                 .text(currency)
                 .raw("\">")
-                .num(charge.monto)
+                .amount(charge.monto)
                 .raw("</cbc:Amount><cbc:BaseAmount currencyID=\"")
                 .text(currency)
                 .raw("\">")
-                .num(charge.monto_base)
+                .amount(charge.monto_base)
                 .raw("</cbc:BaseAmount></cac:AllowanceCharge>");
         }
     }
 }
 
 /// Transporte de carga sujeto a detracción (anexo N.º 9-A de la
-/// R. S. 114-2019/SUNAT, datos 113 a 118), en el orden del XSD de
-/// `cac:Delivery`: destino, despacho (detalle del viaje y origen) y los
-/// valores referenciales. Cada parte se emite solo si tiene datos.
+/// R. S. 114-2019/SUNAT, datos 113 a 128), en el orden del XSD de
+/// `cac:Delivery`: destino, despacho (detalle del viaje y origen), los
+/// valores referenciales y los tramos con sus vehículos.
 fn cargo_transport(out: &mut Out<'_>, cargo: &CargoTransport) {
     out.raw("<cac:Delivery>");
     if let Some(destino) = cargo.destino.as_ref() {
@@ -537,7 +678,7 @@ fn cargo_transport(out: &mut Out<'_>, cargo: &CargoTransport) {
         cargo_point(out, "Address", destino);
         out.raw("</cac:DeliveryLocation>");
     }
-    if truthy_str(cargo.detalle_viaje.as_deref()) || cargo.origen.is_some() {
+    if cargo.origen.is_some() || truthy_str(cargo.detalle_viaje.as_deref()) {
         out.raw("<cac:Despatch>");
         if truthy_str(cargo.detalle_viaje.as_deref()) {
             out.raw("<cbc:Instructions><![CDATA[")
@@ -550,9 +691,9 @@ fn cargo_transport(out: &mut Out<'_>, cargo: &CargoTransport) {
         out.raw("</cac:Despatch>");
     }
     for (code, value) in [
-        ("01", cargo.valor_ref_servicio),
-        ("02", cargo.valor_ref_carga_efectiva),
-        ("03", cargo.valor_ref_carga_util),
+        ("01", cargo.valor_referencial),
+        ("02", cargo.valor_carga_efectiva),
+        ("03", cargo.valor_carga_util),
     ] {
         if value.is_some() {
             out.raw("<cac:DeliveryTerms><cbc:ID>")
@@ -562,17 +703,97 @@ fn cargo_transport(out: &mut Out<'_>, cargo: &CargoTransport) {
                 .raw("</cbc:Amount></cac:DeliveryTerms>");
         }
     }
+    if truthy_list(cargo.tramos.as_ref()) {
+        out.raw("<cac:Shipment><cbc:ID>01</cbc:ID>");
+        for tramo in cargo.tramos.iter().flatten() {
+            cargo_leg(out, tramo);
+        }
+        out.raw("</cac:Shipment>");
+    }
     out.raw("</cac:Delivery>");
 }
 
-/// Punto del viaje: ubigeo (catálogo 13) y dirección detallada.
-fn cargo_point(out: &mut Out<'_>, tag: &str, point: &Direction) {
-    out.raw("<cac:").raw(tag).raw(">");
-    if truthy_str(point.ubigueo.as_deref()) {
-        out.raw(r#"<cbc:ID schemeAgencyName="PE:INEI" schemeName="Ubigeos">"#)
-            .text(point.ubigueo.as_deref())
-            .raw("</cbc:ID>");
+/// Tramo del viaje (`cac:Consignment`, datos 119 a 128).
+fn cargo_leg(out: &mut Out<'_>, tramo: &TramoTransporte) {
+    out.raw("<cac:Consignment><cbc:ID>")
+        .text(tramo.id.as_deref())
+        .raw("</cbc:ID>");
+    if truthy_str(tramo.descripcion.as_deref()) {
+        out.raw("<cbc:CarrierServiceInstructions><![CDATA[")
+            .cdata(tramo.descripcion.as_deref())
+            .raw("]]></cbc:CarrierServiceInstructions>");
     }
+    if tramo.valor_carga_nominal.is_some() {
+        out.raw("<cbc:DeclaredForCarriageValueAmount currencyID=\"PEN\">")
+            .amount(tramo.valor_carga_nominal)
+            .raw("</cbc:DeclaredForCarriageValueAmount>");
+    }
+    for (tag, ubigeo) in [
+        (
+            "PlannedPickupTransportEvent",
+            tramo.ubigeo_origen.as_deref(),
+        ),
+        (
+            "PlannedDeliveryTransportEvent",
+            tramo.ubigeo_destino.as_deref(),
+        ),
+    ] {
+        if truthy_str(ubigeo) {
+            out.raw("<cac:")
+                .raw(tag)
+                .raw(r#"><cac:Location><cbc:ID schemeAgencyName="PE:INEI" schemeName="Ubigeos">"#)
+                .text(ubigeo)
+                .raw("</cbc:ID></cac:Location></cac:")
+                .raw(tag)
+                .raw(">");
+        }
+    }
+    if tramo.valor_carga_efectiva.is_some() {
+        out.raw("<cac:DeliveryTerms><cbc:Amount currencyID=\"PEN\">")
+            .amount(tramo.valor_carga_efectiva)
+            .raw("</cbc:Amount></cac:DeliveryTerms>");
+    }
+    for vehiculo in tramo.vehiculos.iter().flatten() {
+        out.raw("<cac:TransportHandlingUnit><cac:TransportEquipment>");
+        if truthy_str(vehiculo.configuracion.as_deref()) {
+            out.raw(
+                r#"<cbc:SizeTypeCode listAgencyName="PE:MTC" listName="Configuracion Vehícular">"#,
+            )
+            .text(vehiculo.configuracion.as_deref())
+            .raw("</cbc:SizeTypeCode>");
+        }
+        if let Some(retorno) = vehiculo.retorno_vacio {
+            out.raw("<cbc:ReturnabilityIndicator>")
+                .raw(if retorno { "true" } else { "false" })
+                .raw("</cbc:ReturnabilityIndicator>");
+        }
+        if vehiculo.valor_referencial_tm.is_some() {
+            out.raw("<cac:Delivery><cac:DeliveryTerms><cbc:Amount currencyID=\"PEN\">")
+                .amount(vehiculo.valor_referencial_tm)
+                .raw("</cbc:Amount></cac:DeliveryTerms></cac:Delivery>");
+        }
+        out.raw("</cac:TransportEquipment>");
+        for (code, value) in [("01", vehiculo.carga_util), ("02", vehiculo.carga_efectiva)] {
+            if value.is_some() {
+                out.raw("<cac:MeasurementDimension><cbc:AttributeID>")
+                    .raw(code)
+                    .raw("</cbc:AttributeID><cbc:Measure unitCode=\"TNE\">")
+                    .amount(value)
+                    .raw("</cbc:Measure></cac:MeasurementDimension>");
+            }
+        }
+        out.raw("</cac:TransportHandlingUnit>");
+    }
+    out.raw("</cac:Consignment>");
+}
+
+/// Punto del viaje: ubigeo (catálogo 13, siempre) y dirección detallada.
+fn cargo_point(out: &mut Out<'_>, tag: &str, point: &Address) {
+    out.raw("<cac:")
+        .raw(tag)
+        .raw(r#"><cbc:ID schemeAgencyName="PE:INEI" schemeName="Ubigeos">"#)
+        .text(point.ubigueo.as_deref())
+        .raw("</cbc:ID>");
     if truthy_str(point.direccion.as_deref()) {
         out.raw("<cac:AddressLine><cbc:Line><![CDATA[")
             .cdata(point.direccion.as_deref())
@@ -581,12 +802,26 @@ fn cargo_point(out: &mut Out<'_>, tag: &str, point: &Direction) {
     out.raw("</cac:").raw(tag).raw(">");
 }
 
+/// `schemeID="GTIN-n"` del código GS1 cuando su largo es un GTIN válido
+/// (8, 12, 13 o 14 caracteres).
+pub(crate) fn gtin_scheme(out: &mut Out<'_>, code: Option<&str>) {
+    let len = code.map_or(0, |c| c.chars().count());
+    if matches!(len, 8 | 12 | 13 | 14) {
+        out.raw(" schemeID=\"GTIN-").raw(&len.to_string()).raw("\"");
+    }
+}
+
 /// `cac:AdditionalItemProperty` de UBL 2.1 (con periodo de uso).
+///
+/// `invoice`: la factura emite `cbc:Value` si no es nulo, la cantidad
+/// (`cbc:ValueQuantity`) y la hora de inicio; las notas solo el valor
+/// verdadero y el periodo sin hora.
 pub(crate) fn item_property_21(
     out: &mut Out<'_>,
     atr: &DetailAttribute,
-    value_not_null: bool,
+    invoice: bool,
 ) -> Result<()> {
+    let value_not_null = invoice;
     out.raw("<cac:AdditionalItemProperty ><cbc:Name>")
         .text(atr.name.as_deref())
         .raw("</cbc:Name><cbc:NameCode>")
@@ -602,13 +837,30 @@ pub(crate) fn item_property_21(
             .text(atr.value.as_deref())
             .raw("</cbc:Value>");
     }
+    if invoice && atr.cantidad.is_some() {
+        out.raw("<cbc:ValueQuantity");
+        if truthy_str(atr.unidad.as_deref()) {
+            out.raw(" unitCode=\"")
+                .text(atr.unidad.as_deref())
+                .raw("\"");
+        }
+        out.raw(">")
+            .amount(atr.cantidad)
+            .raw("</cbc:ValueQuantity>");
+    }
     let has_duration = atr.duracion.is_some_and(|d| d != 0);
-    if atr.fec_inicio.is_some() || atr.fec_fin.is_some() || has_duration {
+    let start_time = invoice && atr.hora_inicio.is_some();
+    if atr.fec_inicio.is_some() || start_time || atr.fec_fin.is_some() || has_duration {
         out.raw("<cac:UsabilityPeriod>");
         if atr.fec_inicio.is_some() {
             out.raw("<cbc:StartDate>")
                 .date(atr.fec_inicio.as_ref())?
                 .raw("</cbc:StartDate>");
+        }
+        if start_time {
+            out.raw("<cbc:StartTime>")
+                .time(atr.hora_inicio.as_ref())?
+                .raw("</cbc:StartTime>");
         }
         if atr.fec_fin.is_some() {
             out.raw("<cbc:EndDate>")

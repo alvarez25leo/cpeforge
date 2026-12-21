@@ -5,7 +5,7 @@
 //! Extensión de CPEForge: la referencia no tiene este caso. Correlativo alto
 //! porque el RUC de SUNAT BETA es compartido.
 
-use cpeforge_core::model::despatch::Direction;
+use cpeforge_core::model::company::Address;
 use cpeforge_core::model::sale::{
     BaseSale, CargoTransport, Detraction, Invoice, Legend, PaymentTerms, SaleDetail,
 };
@@ -13,11 +13,11 @@ use cpeforge_core::model::sale::{
 use super::{Documento, Resultado};
 use crate::datos::{Contexto, cliente, d, empresa, s};
 
-fn punto(ubigeo: &str, direccion: &str) -> Option<Direction> {
-    Some(Direction {
+fn punto(ubigeo: &str, direccion: &str) -> Option<Address> {
+    Some(Address {
         ubigueo: s(ubigeo),
         direccion: s(direccion),
-        ..Direction::default()
+        ..Address::default()
     })
 }
 
@@ -39,9 +39,10 @@ pub fn documento(c: &Contexto) -> Resultado {
             origen: punto("150101", "AV. LOS OLIVOS 123, LIMA"),
             destino: punto("040101", "CALLE MERCADERES 456, AREQUIPA"),
             detalle_viaje: s("CARGA GENERAL EN BODEGA, LIMA - AREQUIPA"),
-            valor_ref_servicio: d(1100, 0),
-            valor_ref_carga_efectiva: d(1050, 0),
-            valor_ref_carga_util: d(1200, 0),
+            valor_referencial: d(1100, 0),
+            valor_carga_efectiva: d(1050, 0),
+            valor_carga_util: d(1200, 0),
+            tramos: None,
         }),
         ..SaleDetail::default()
     };

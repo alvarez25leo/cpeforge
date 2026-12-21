@@ -77,6 +77,24 @@
     ]
    }
   },
+  "Autorizacion": {
+   "class": "CPEForge\\Model\\Despatch\\Autorizacion",
+   "is_a": [
+    "CPEForge\\Model\\Despatch\\Autorizacion"
+   ],
+   "setters": {
+    "setCodEmisor": [
+     "CPEForge\\Model\\Despatch\\Autorizacion",
+     "codEmisor",
+     "?string"
+    ],
+    "setNumero": [
+     "CPEForge\\Model\\Despatch\\Autorizacion",
+     "numero",
+     "?string"
+    ]
+   }
+  },
   "BaseResult": {
    "class": "CPEForge\\Model\\Response\\BaseResult",
    "is_a": [
@@ -116,6 +134,11 @@
      "CPEForge\\Model\\Sale\\BaseSale",
      "compra",
      "?string"
+    ],
+    "setContrato": [
+     "CPEForge\\Model\\Sale\\BaseSale",
+     "contrato",
+     "?CPEForge\\Model\\Sale\\Contrato"
     ],
     "setCorrelativo": [
      "CPEForge\\Model\\Sale\\BaseSale",
@@ -226,6 +249,11 @@
      "CPEForge\\Model\\Sale\\BaseSale",
      "mtoOtrosTributos",
      "?float"
+    ],
+    "setParticipantes": [
+     "CPEForge\\Model\\Sale\\BaseSale",
+     "participantes",
+     "?array"
     ],
     "setRedondeo": [
      "CPEForge\\Model\\Sale\\BaseSale",
@@ -375,6 +403,11 @@
      "email",
      "?string"
     ],
+    "setNombreComercial": [
+     "CPEForge\\Model\\Client\\Client",
+     "nombreComercial",
+     "?string"
+    ],
     "setNumDoc": [
      "CPEForge\\Model\\Client\\Client",
      "numDoc",
@@ -431,6 +464,52 @@
     "setTelephone": [
      "CPEForge\\Model\\Company\\Company",
      "telephone",
+     "?string"
+    ]
+   }
+  },
+  "Contenedor": {
+   "class": "CPEForge\\Model\\Despatch\\Contenedor",
+   "is_a": [
+    "CPEForge\\Model\\Despatch\\Contenedor"
+   ],
+   "setters": {
+    "setNumero": [
+     "CPEForge\\Model\\Despatch\\Contenedor",
+     "numero",
+     "?string"
+    ],
+    "setPrecinto": [
+     "CPEForge\\Model\\Despatch\\Contenedor",
+     "precinto",
+     "?string"
+    ]
+   }
+  },
+  "Contrato": {
+   "class": "CPEForge\\Model\\Sale\\Contrato",
+   "is_a": [
+    "CPEForge\\Model\\Sale\\Contrato"
+   ],
+   "setters": {
+    "setDescripcion": [
+     "CPEForge\\Model\\Sale\\Contrato",
+     "descripcion",
+     "?string"
+    ],
+    "setNumero": [
+     "CPEForge\\Model\\Sale\\Contrato",
+     "numero",
+     "?string"
+    ],
+    "setPorcentaje": [
+     "CPEForge\\Model\\Sale\\Contrato",
+     "porcentaje",
+     "?float"
+    ],
+    "setTipo": [
+     "CPEForge\\Model\\Sale\\Contrato",
+     "tipo",
      "?string"
     ]
    }
@@ -558,6 +637,11 @@
      "cantidad",
      "?float"
     ],
+    "setCodProdGS1": [
+     "CPEForge\\Model\\Despatch\\DespatchDetail",
+     "codProdGS1",
+     "?string"
+    ],
     "setCodProdSunat": [
      "CPEForge\\Model\\Despatch\\DespatchDetail",
      "codProdSunat",
@@ -586,6 +670,11 @@
     "CPEForge\\Model\\Sale\\DetailAttribute"
    ],
    "setters": {
+    "setCantidad": [
+     "CPEForge\\Model\\Sale\\DetailAttribute",
+     "cantidad",
+     "?float"
+    ],
     "setCode": [
      "CPEForge\\Model\\Sale\\DetailAttribute",
      "code",
@@ -606,9 +695,19 @@
      "fecInicio",
      "?DateTime"
     ],
+    "setHoraInicio": [
+     "CPEForge\\Model\\Sale\\DetailAttribute",
+     "horaInicio",
+     "?DateTime"
+    ],
     "setName": [
      "CPEForge\\Model\\Sale\\DetailAttribute",
      "name",
+     "?string"
+    ],
+    "setUnidad": [
+     "CPEForge\\Model\\Sale\\DetailAttribute",
+     "unidad",
      "?string"
     ],
     "setValue": [
@@ -671,6 +770,16 @@
      "CPEForge\\Model\\Despatch\\Direction",
      "direccion",
      "?string"
+    ],
+    "setLatitud": [
+     "CPEForge\\Model\\Despatch\\Direction",
+     "latitud",
+     "?float"
+    ],
+    "setLongitud": [
+     "CPEForge\\Model\\Despatch\\Direction",
+     "longitud",
+     "?float"
     ],
     "setRuc": [
      "CPEForge\\Model\\Despatch\\Direction",
@@ -900,6 +1009,11 @@
     "CPEForge\\Model\\DocumentInterface"
    ],
    "setters": {
+    "setAgenteVentas": [
+     "CPEForge\\Model\\Sale\\Invoice",
+     "agenteVentas",
+     "?CPEForge\\Model\\Client\\Client"
+    ],
     "setAnticipos": [
      "CPEForge\\Model\\Sale\\Invoice",
      "anticipos",
@@ -925,6 +1039,11 @@
      "compra",
      "?string"
     ],
+    "setContrato": [
+     "CPEForge\\Model\\Sale\\BaseSale",
+     "contrato",
+     "?CPEForge\\Model\\Sale\\Contrato"
+    ],
     "setCorrelativo": [
      "CPEForge\\Model\\Sale\\BaseSale",
      "correlativo",
@@ -949,6 +1068,11 @@
      "CPEForge\\Model\\Sale\\Invoice",
      "detraccion",
      "?CPEForge\\Model\\Sale\\Detraction"
+    ],
+    "setDireccionDestino": [
+     "CPEForge\\Model\\Sale\\Invoice",
+     "direccionDestino",
+     "?CPEForge\\Model\\Company\\Address"
     ],
     "setDireccionEntrega": [
      "CPEForge\\Model\\Sale\\Invoice",
@@ -985,10 +1109,20 @@
      "icbper",
      "?float"
     ],
+    "setIncoterm": [
+     "CPEForge\\Model\\Sale\\Invoice",
+     "incoterm",
+     "?string"
+    ],
     "setLegends": [
      "CPEForge\\Model\\Sale\\BaseSale",
      "legends",
      "?array"
+    ],
+    "setMedioPago": [
+     "CPEForge\\Model\\Sale\\Invoice",
+     "medioPago",
+     "?CPEForge\\Model\\Sale\\MedioPago"
     ],
     "setMtoBaseIsc": [
      "CPEForge\\Model\\Sale\\BaseSale",
@@ -1074,6 +1208,11 @@
      "CPEForge\\Model\\Sale\\Invoice",
      "observacion",
      "?string"
+    ],
+    "setParticipantes": [
+     "CPEForge\\Model\\Sale\\BaseSale",
+     "participantes",
+     "?array"
     ],
     "setPerception": [
      "CPEForge\\Model\\Sale\\Invoice",
@@ -1175,6 +1314,24 @@
     ]
    }
   },
+  "MedioPago": {
+   "class": "CPEForge\\Model\\Sale\\MedioPago",
+   "is_a": [
+    "CPEForge\\Model\\Sale\\MedioPago"
+   ],
+   "setters": {
+    "setAutorizacion": [
+     "CPEForge\\Model\\Sale\\MedioPago",
+     "autorizacion",
+     "?string"
+    ],
+    "setCodigo": [
+     "CPEForge\\Model\\Sale\\MedioPago",
+     "codigo",
+     "?string"
+    ]
+   }
+  },
   "Note": {
    "class": "CPEForge\\Model\\Sale\\Note",
    "is_a": [
@@ -1203,6 +1360,11 @@
      "compra",
      "?string"
     ],
+    "setContrato": [
+     "CPEForge\\Model\\Sale\\BaseSale",
+     "contrato",
+     "?CPEForge\\Model\\Sale\\Contrato"
+    ],
     "setCorrelativo": [
      "CPEForge\\Model\\Sale\\BaseSale",
      "correlativo",
@@ -1222,6 +1384,11 @@
      "CPEForge\\Model\\Sale\\BaseSale",
      "details",
      "?array"
+    ],
+    "setDetraccion": [
+     "CPEForge\\Model\\Sale\\Note",
+     "detraccion",
+     "?CPEForge\\Model\\Sale\\Detraction"
     ],
     "setFechaEmision": [
      "CPEForge\\Model\\Sale\\BaseSale",
@@ -1322,6 +1489,11 @@
      "CPEForge\\Model\\Sale\\Note",
      "numDocfectado",
      "?string"
+    ],
+    "setParticipantes": [
+     "CPEForge\\Model\\Sale\\BaseSale",
+     "participantes",
+     "?array"
     ],
     "setPerception": [
      "CPEForge\\Model\\Sale\\Note",
@@ -1487,6 +1659,11 @@
      "CPEForge\\Model\\Perception\\Perception",
      "proveedor",
      "?CPEForge\\Model\\Client\\Client"
+    ],
+    "setRedondeo": [
+     "CPEForge\\Model\\Perception\\Perception",
+     "redondeo",
+     "?float"
     ],
     "setRegimen": [
      "CPEForge\\Model\\Perception\\Perception",
@@ -1714,6 +1891,11 @@
      "CPEForge\\Model\\Retention\\Retention",
      "proveedor",
      "?CPEForge\\Model\\Client\\Client"
+    ],
+    "setRedondeo": [
+     "CPEForge\\Model\\Retention\\Retention",
+     "redondeo",
+     "?float"
     ],
     "setRegimen": [
      "CPEForge\\Model\\Retention\\Retention",
@@ -1966,6 +2148,11 @@
      "totalImpuestos",
      "?float"
     ],
+    "setTransporteCarga": [
+     "CPEForge\\Model\\Sale\\SaleDetail",
+     "transporteCarga",
+     "?CPEForge\\Model\\Sale\\TransporteCarga"
+    ],
     "setUnidad": [
      "CPEForge\\Model\\Sale\\SaleDetail",
      "unidad",
@@ -2016,6 +2203,11 @@
      "CPEForge\\Model\\Despatch\\Shipment",
      "aeropuerto",
      "?CPEForge\\Model\\Despatch\\Puerto"
+    ],
+    "setAutorizacion": [
+     "CPEForge\\Model\\Despatch\\Shipment",
+     "autorizacion",
+     "?CPEForge\\Model\\Despatch\\Autorizacion"
     ],
     "setChoferes": [
      "CPEForge\\Model\\Despatch\\Shipment",
@@ -2244,6 +2436,11 @@
     "CPEForge\\Model\\Summary\\SummaryDetail"
    ],
    "setters": {
+    "setClienteNombre": [
+     "CPEForge\\Model\\Summary\\SummaryDetail",
+     "clienteNombre",
+     "?string"
+    ],
     "setClienteNro": [
      "CPEForge\\Model\\Summary\\SummaryDetail",
      "clienteNro",
@@ -2263,6 +2460,11 @@
      "CPEForge\\Model\\Summary\\SummaryDetail",
      "estado",
      "?string"
+    ],
+    "setGratuitas": [
+     "CPEForge\\Model\\Summary\\SummaryDetail",
+     "gratuitas",
+     "?CPEForge\\Model\\Summary\\SummaryGratuitas"
     ],
     "setMtoIGV": [
      "CPEForge\\Model\\Summary\\SummaryDetail",
@@ -2346,6 +2548,39 @@
     ]
    }
   },
+  "SummaryGratuitas": {
+   "class": "CPEForge\\Model\\Summary\\SummaryGratuitas",
+   "is_a": [
+    "CPEForge\\Model\\Summary\\SummaryGratuitas"
+   ],
+   "setters": {
+    "setMtoExoneradas": [
+     "CPEForge\\Model\\Summary\\SummaryGratuitas",
+     "mtoExoneradas",
+     "?float"
+    ],
+    "setMtoExportacion": [
+     "CPEForge\\Model\\Summary\\SummaryGratuitas",
+     "mtoExportacion",
+     "?float"
+    ],
+    "setMtoGravadas": [
+     "CPEForge\\Model\\Summary\\SummaryGratuitas",
+     "mtoGravadas",
+     "?float"
+    ],
+    "setMtoIgv": [
+     "CPEForge\\Model\\Summary\\SummaryGratuitas",
+     "mtoIgv",
+     "?float"
+    ],
+    "setMtoInafectas": [
+     "CPEForge\\Model\\Summary\\SummaryGratuitas",
+     "mtoInafectas",
+     "?float"
+    ]
+   }
+  },
   "SummaryPerception": {
    "class": "CPEForge\\Model\\Summary\\SummaryPerception",
    "is_a": [
@@ -2403,12 +2638,103 @@
     ]
    }
   },
+  "TramoTransporte": {
+   "class": "CPEForge\\Model\\Sale\\TramoTransporte",
+   "is_a": [
+    "CPEForge\\Model\\Sale\\TramoTransporte"
+   ],
+   "setters": {
+    "setDescripcion": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "descripcion",
+     "?string"
+    ],
+    "setId": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "id",
+     "?string"
+    ],
+    "setUbigeoDestino": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "ubigeoDestino",
+     "?string"
+    ],
+    "setUbigeoOrigen": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "ubigeoOrigen",
+     "?string"
+    ],
+    "setValorCargaEfectiva": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "valorCargaEfectiva",
+     "?float"
+    ],
+    "setValorCargaNominal": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "valorCargaNominal",
+     "?float"
+    ],
+    "setVehiculos": [
+     "CPEForge\\Model\\Sale\\TramoTransporte",
+     "vehiculos",
+     "?array"
+    ]
+   }
+  },
+  "TransporteCarga": {
+   "class": "CPEForge\\Model\\Sale\\TransporteCarga",
+   "is_a": [
+    "CPEForge\\Model\\Sale\\TransporteCarga"
+   ],
+   "setters": {
+    "setDestino": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "destino",
+     "?CPEForge\\Model\\Company\\Address"
+    ],
+    "setDetalleViaje": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "detalleViaje",
+     "?string"
+    ],
+    "setOrigen": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "origen",
+     "?CPEForge\\Model\\Company\\Address"
+    ],
+    "setTramos": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "tramos",
+     "?array"
+    ],
+    "setValorCargaEfectiva": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "valorCargaEfectiva",
+     "?float"
+    ],
+    "setValorCargaUtil": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "valorCargaUtil",
+     "?float"
+    ],
+    "setValorReferencial": [
+     "CPEForge\\Model\\Sale\\TransporteCarga",
+     "valorReferencial",
+     "?float"
+    ]
+   }
+  },
   "Transportist": {
    "class": "CPEForge\\Model\\Despatch\\Transportist",
    "is_a": [
     "CPEForge\\Model\\Despatch\\Transportist"
    ],
    "setters": {
+    "setAutorizacion": [
+     "CPEForge\\Model\\Despatch\\Transportist",
+     "autorizacion",
+     "?CPEForge\\Model\\Despatch\\Autorizacion"
+    ],
     "setChoferDoc": [
      "CPEForge\\Model\\Despatch\\Transportist",
      "choferDoc",
@@ -2476,6 +2802,39 @@
      "CPEForge\\Model\\Despatch\\Vehicle",
      "secundarios",
      "?array"
+    ]
+   }
+  },
+  "VehiculoTransporte": {
+   "class": "CPEForge\\Model\\Sale\\VehiculoTransporte",
+   "is_a": [
+    "CPEForge\\Model\\Sale\\VehiculoTransporte"
+   ],
+   "setters": {
+    "setCargaEfectiva": [
+     "CPEForge\\Model\\Sale\\VehiculoTransporte",
+     "cargaEfectiva",
+     "?float"
+    ],
+    "setCargaUtil": [
+     "CPEForge\\Model\\Sale\\VehiculoTransporte",
+     "cargaUtil",
+     "?float"
+    ],
+    "setConfiguracion": [
+     "CPEForge\\Model\\Sale\\VehiculoTransporte",
+     "configuracion",
+     "?string"
+    ],
+    "setRetornoVacio": [
+     "CPEForge\\Model\\Sale\\VehiculoTransporte",
+     "retornoVacio",
+     "?bool"
+    ],
+    "setValorReferencialTm": [
+     "CPEForge\\Model\\Sale\\VehiculoTransporte",
+     "valorReferencialTm",
+     "?float"
     ]
    }
   },

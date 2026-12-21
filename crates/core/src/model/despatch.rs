@@ -95,6 +95,10 @@ pub struct DespatchDetail {
     pub cantidad: Option<Decimal>,
     /// Código de producto SUNAT.
     pub cod_prod_sunat: Option<String>,
+    /// Código GTIN del bien (`cac:StandardItemIdentification/cbc:ID`), de 8,
+    /// 12, 13 o 14 caracteres; con otra longitud se escribe sin `schemeID`.
+    #[cfg_attr(feature = "serde", serde(rename = "codProdGS1"))]
+    pub cod_prod_gs1: Option<String>,
     /// Atributos adicionales.
     pub atributos: Option<Vec<DetailAttribute>>,
 }
@@ -115,6 +119,17 @@ pub struct Direction {
     pub cod_local: Option<String>,
     /// RUC asociado al establecimiento.
     pub ruc: Option<String>,
+    /// Latitud del punto de georreferencia en grados decimales
+    /// (`cbc:LatitudeDegreesMeasure`), hasta 3 enteros y 8 decimales.
+    ///
+    /// La hoja de validaciones de SUNAT rotula este elemento como «Longitud»
+    /// y el de longitud como «Latitud»; aquí se sigue la semántica de UBL.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub latitud: Option<Decimal>,
+    /// Longitud del punto de georreferencia en grados decimales
+    /// (`cbc:LongitudeDegreesMeasure`), hasta 3 enteros y 8 decimales.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub longitud: Option<Decimal>,
 }
 
 /// Conductor.
@@ -191,8 +206,9 @@ pub struct Shipment {
     pub fec_entrega_bienes: Option<Zoned>,
     /// Número de contenedor.
     pub num_contenedor: Option<String>,
-    /// Contenedores.
-    pub contenedores: Option<Vec<String>>,
+    /// Contenedores, en orden: cada uno con su número y precinto
+    /// ([`Contenedor`]) o solo el texto del precinto ([`ContenedorItem::Precinto`]).
+    pub contenedores: Option<Vec<ContenedorItem>>,
     /// Código de puerto.
     pub cod_puerto: Option<String>,
     /// Puerto.
@@ -212,6 +228,72 @@ pub struct Shipment {
     pub llegada: Option<Direction>,
     /// Punto de partida.
     pub partida: Option<Direction>,
+    /// Autorización especial del remitente (campo 10 de la guía remitente).
+    pub autorizacion: Option<Autorizacion>,
+}
+
+/// Autorización especial emitida por una entidad (catálogo D-37), escrita en
+/// `cac:AgentParty/cac:PartyLegalEntity/cbc:CompanyID`.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct Autorizacion {
+    /// Número de la autorización (hasta 50 caracteres). Si es nulo, vacío o
+    /// `"0"` no se escribe `cac:AgentParty`.
+    pub numero: Option<String>,
+    /// Entidad que emite la autorización (catálogo D-37), en `schemeID`.
+    pub cod_emisor: Option<String>,
+}
+
+/// Contenedor del envío: número (`cbc:ID`) y precinto (`cbc:TraceID`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct Contenedor {
+    /// Número del contenedor (hasta 17 caracteres).
+    pub numero: Option<String>,
+    /// Precinto (hasta 100 caracteres); si es nulo, vacío o `"0"` no se
+    /// escribe `cbc:TraceID`.
+    pub precinto: Option<String>,
+}
+
+/// Elemento de [`Shipment::contenedores`].
+///
+/// En JSON es un texto (precinto) o un objeto [`Contenedor`]; ambas formas
+/// pueden mezclarse en la misma lista.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(untagged))]
+pub enum ContenedorItem {
+    /// Solo el precinto: `cbc:ID` lleva la posición en la lista (desde 1) y
+    /// `cbc:TraceID` el texto.
+    Precinto(String),
+    /// Número y precinto del contenedor.
+    Contenedor(Contenedor),
+}
+
+impl From<String> for ContenedorItem {
+    fn from(precinto: String) -> Self {
+        Self::Precinto(precinto)
+    }
+}
+
+impl From<&str> for ContenedorItem {
+    fn from(precinto: &str) -> Self {
+        Self::Precinto(precinto.to_owned())
+    }
+}
+
+impl From<Contenedor> for ContenedorItem {
+    fn from(contenedor: Contenedor) -> Self {
+        Self::Contenedor(contenedor)
+    }
 }
 
 /// Transportista.
@@ -236,6 +318,9 @@ pub struct Transportist {
     pub chofer_tipo_doc: Option<String>,
     /// Documento del conductor.
     pub chofer_doc: Option<String>,
+    /// Autorización especial del transportista (campo 45 de la guía
+    /// remitente; en la guía transportista, la del emisor).
+    pub autorizacion: Option<Autorizacion>,
 }
 
 /// Vehículo, con vehículos secundarios anidados.
@@ -299,6 +384,8 @@ impl Direction {
             direccion,
             cod_local: None,
             ruc: None,
+            latitud: None,
+            longitud: None,
         }
     }
 }

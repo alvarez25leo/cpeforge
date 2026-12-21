@@ -36,10 +36,10 @@ consumer = {
 }
 
 lines = [
-    "# Matriz de validator 0.1.0 frente a Greenter PHP v5.4.0",
+    "# Matriz de validator 0.1.0 frente a Greenter PHP v5.5.0",
     "",
     "Fuente fijada: `thegreenter/greenter` "
-    "`866ba448a6436143eff59d77c790bd0decc0d5f4`; Symfony Validator 6.4.48. "
+    "`8c1f95ec148365af810dc9d8c9286174d6953bd5`; Symfony Validator 6.4.48. "
     "Generar con `python3 scripts/build_validator_matrix.py`. "
     "El inventario JSON guarda el SHA-256 de cada fuente, campos, orden, opciones y versiones; "
     "`cases.json` y `reference-results.json` conservan cada entrada, salida y error por ID.",
@@ -89,15 +89,15 @@ lines += [
     "",
     "## Suite PHP auditada",
     "",
-    "Doce clases `*Test.php` y cuatro archivos de apoyo; ejecutadas con salida de red "
+    "Trece clases `*Test.php` y cuatro archivos de apoyo; ejecutadas con salida de red "
     "denegada por `sandbox-exec`. Los nombres se toman del checkout fijado:",
     "",
 ]
-test_files = sorted((ROOT / "target/reference/v5.4.0/packages/validator/tests").rglob("*.php"))
-assert len(test_files) == 16
+test_files = sorted((ROOT / "target/reference/v5.5.0/packages/validator/tests").rglob("*.php"))
+assert len(test_files) == 17
 for file in test_files:
     kind = "clase de prueba" if file.name.endswith("Test.php") else "apoyo"
-    lines.append(f"- `{file.relative_to(ROOT / 'target/reference/v5.4.0/packages/validator/tests')}` — {kind}.")
+    lines.append(f"- `{file.relative_to(ROOT / 'target/reference/v5.5.0/packages/validator/tests')}` — {kind}.")
 lines += [
     "",
     f"Total de casos: {len(cases)}, con {sum(errors.values())} `TypeError` PHP. "

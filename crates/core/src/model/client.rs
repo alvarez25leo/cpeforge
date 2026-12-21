@@ -16,6 +16,9 @@ pub struct Client {
     pub num_doc: Option<String>,
     /// Razón social o nombres.
     pub rzn_social: Option<String>,
+    /// Nombre comercial (máx. 1500 caracteres). Lo escriben la retención y la
+    /// percepción en el `cac:PartyName` del proveedor o cliente.
+    pub nombre_comercial: Option<String>,
     /// Dirección.
     pub address: Option<Address>,
     /// Correo electrónico.

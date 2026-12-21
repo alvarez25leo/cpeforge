@@ -43,6 +43,7 @@ pub(crate) fn nested_type(parent: &str, field: &str, value: &Value) -> Option<&'
         ("Summary", "details") => Some("SummaryDetail"),
         ("SummaryDetail", "docReferencia") => Some("Document"),
         ("SummaryDetail", "percepcion") => Some("SummaryPerception"),
+        ("SummaryDetail", "gratuitas") => Some("SummaryGratuitas"),
         _ => None,
     }
 }

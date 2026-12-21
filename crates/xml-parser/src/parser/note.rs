@@ -3,7 +3,7 @@
 use cpeforge_core::model::client::Client;
 use cpeforge_core::model::company::Company;
 use cpeforge_core::model::sale::{
-    BaseSale, Legend, Note, RelatedDocument, SaleDetail, SalePerception,
+    BaseSale, Contrato, Legend, Note, RelatedDocument, SaleDetail, SalePerception,
 };
 
 use super::full_address;
@@ -96,7 +96,53 @@ fn parse(xml: &Lookup<'_>, dates: &DateContext) -> Result<Note, XmlParserError> 
         });
     }
     note.base.guias = Some(guias);
+    load_contrato(xml, &mut note, root)?;
     Ok(note)
+}
+
+/// Contrato de colaboración (`cac:ContractDocumentReference`) y los otros
+/// participantes (`cac:ShareholderParty` del adquirente).
+fn load_contrato<'a>(
+    xml: &Lookup<'a>,
+    note: &mut Note,
+    root: Node<'a>,
+) -> Result<(), XmlParserError> {
+    if let Some(node) = xml.node("cac:ContractDocumentReference", Some(root))? {
+        let at = Some(node);
+        let descripcion = xml.value("cbc:DocumentDescription", at)?;
+        let porcentaje = xml.value(
+            "cac:IssuerParty/cac:PartyLegalEntity/cac:ShareholderParty/cbc:PartecipationPercent",
+            at,
+        )?;
+        note.base.contrato = Some(Contrato {
+            numero: Some(xml.value("cbc:ID", at)?),
+            tipo: Some(xml.value("cbc:DocumentTypeCode", at)?),
+            descripcion: (!descripcion.is_empty()).then_some(descripcion),
+            porcentaje: if porcentaje.is_empty() {
+                None
+            } else {
+                Some(to_float(&porcentaje)?)
+            },
+        });
+    }
+    let mut participantes = Vec::new();
+    for party in xml.nodes(
+        "cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty/cac:Party",
+        Some(root),
+    )? {
+        let at = Some(party);
+        let id = xml.node("cac:PartyIdentification/cbc:ID", at)?;
+        participantes.push(Client {
+            tipo_doc: Some(id.map(|n| n.attribute("schemeID")).unwrap_or_default()),
+            num_doc: Some(xml.value("cac:PartyIdentification/cbc:ID", at)?),
+            rzn_social: Some(xml.value("cac:PartyLegalEntity/cbc:RegistrationName", at)?),
+            ..Client::default()
+        });
+    }
+    if !participantes.is_empty() {
+        note.base.participantes = Some(participantes);
+    }
+    Ok(())
 }
 
 fn company<'a>(xml: &Lookup<'a>, root: Node<'a>) -> Result<Company, XmlParserError> {

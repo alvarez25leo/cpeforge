@@ -120,6 +120,86 @@ fn sunat_profile_requires_single_enveloped_reference() {
     assert!(!verifier.verify_xml(&no_enveloped).unwrap());
 }
 
+/// CVE-2019-3465: una firma con más de un `SignedInfo` nunca verifica. La
+/// firma se calcula sobre el primero; un segundo `SignedInfo` (vacío, con
+/// otra referencia o copiado) no debe pasar el perfil SUNAT.
+#[test]
+fn sunat_profile_rejects_more_than_one_signed_info() {
+    let keys = keys::generate().unwrap();
+    let mut verifier = signer(&keys, "a");
+    let signed = verifier.sign_xml(INVOICE).unwrap();
+    assert!(verifier.verify_xml(&signed).unwrap());
+    let signed_info = format!(
+        "<ds:SignedInfo>{}</ds:SignedInfo>",
+        text_between(&signed, "<ds:SignedInfo>", "</ds:SignedInfo>")
+    );
+    let without_reference = format!(
+        "<ds:SignedInfo><ds:CanonicalizationMethod Algorithm=\"{C14N}\"/><ds:SignatureMethod Algorithm=\"{RSA_SHA1}\"/></ds:SignedInfo>",
+        C14N = "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+    );
+    let forged = [
+        // Segundo `SignedInfo` sin referencias, después del firmado: el
+        // número total de referencias sigue siendo uno.
+        signed.replacen(
+            &signed_info,
+            &format!("{signed_info}{without_reference}"),
+            1,
+        ),
+        // El mismo, antes del firmado.
+        signed.replacen(
+            &signed_info,
+            &format!("{without_reference}{signed_info}"),
+            1,
+        ),
+        // Copia exacta del firmado.
+        signed.replacen(&signed_info, &signed_info.repeat(2), 1),
+    ];
+    for (i, xml) in forged.iter().enumerate() {
+        assert_ne!(xml, &signed, "caso {i}");
+        let doc = Document::parse(xml).unwrap();
+        let count = doc
+            .descendants_ns(
+                doc.document_node(),
+                Some("http://www.w3.org/2000/09/xmldsig#"),
+                "SignedInfo",
+            )
+            .len();
+        assert_eq!(count, 2, "caso {i}");
+        assert!(!verifier.verify_xml(xml).unwrap(), "caso {i}");
+        assert!(
+            !verifier.verify_xml_bytes(xml.as_bytes()).unwrap(),
+            "caso {i}"
+        );
+    }
+}
+
+/// CVE-2019-3465 en la API general: un segundo `SignedInfo` con una
+/// referencia propia (digest calculado por el atacante) no se valida ni sus
+/// nodos llegan a `validated_nodes`, aunque el primero esté bien firmado.
+#[test]
+fn generic_validation_rejects_more_than_one_signed_info() {
+    let keys = keys::generate().unwrap();
+    let signed = signer(&keys, "a").sign_xml(INVOICE).unwrap();
+    let signed_info = format!(
+        "<ds:SignedInfo>{}</ds:SignedInfo>",
+        text_between(&signed, "<ds:SignedInfo>", "</ds:SignedInfo>")
+    );
+    let forged = signed.replacen(&signed_info, &signed_info.repeat(2), 1);
+    let mut doc = Document::parse(&forged).unwrap();
+    let mut dsig = XmlSecurityDsig::default();
+    dsig.locate_signature(&doc, doc.document_node(), 0).unwrap();
+    assert_eq!(
+        dsig.validate_reference(&mut doc).err(),
+        Some(Error::MultipleSignedInfo(2))
+    );
+    assert!(dsig.validated_nodes().is_none());
+
+    let mut doc = Document::parse(&signed).unwrap();
+    let mut dsig = XmlSecurityDsig::default();
+    dsig.locate_signature(&doc, doc.document_node(), 0).unwrap();
+    assert!(dsig.validate_reference(&mut doc).unwrap());
+}
+
 #[test]
 fn verifying_does_not_change_the_signer() {
     let keys = keys::generate().unwrap();

@@ -37,6 +37,10 @@ pub struct Perception {
     /// Importe cobrado.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub imp_cobrado: Option<Decimal>,
+    /// Redondeo del importe total (`cbc:PayableRoundingAmount`), entre -1 y 1
+    /// (regla 3303). Cero o `None` no se escribe.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub redondeo: Option<Decimal>,
     /// Observación.
     pub observacion: Option<String>,
     /// Indicador de emisión excepcional (`sac:ExceptionalIndicator`, campo 7

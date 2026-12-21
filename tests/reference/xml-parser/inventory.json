@@ -317,8 +317,8 @@
   },
   {
    "file": "Xml/Parser/InvoiceParser.php",
-   "sha256": "241b46c0d3da3f40c8e120195d2fc0c5b3fb32ce143eb102aa169154585f1f5a",
-   "lines": 352,
+   "sha256": "785d811ece805bd5ab859fa2de29ca58da623256865076b240ce6702566c8ef8",
+   "lines": 471,
    "methods": [
     "parse",
     "getXpath",
@@ -330,10 +330,14 @@
     "getLegends",
     "getClient",
     "getCompany",
+    "loadContrato",
     "loadExtras",
     "getGuias",
     "getAddress",
     "getDetails",
+    "loadTransporteCarga",
+    "nullableValue",
+    "nullableFloat",
     "loadTaxDetail",
     "loadDescuentosDetail",
     "loadPricesDetail"
@@ -569,6 +573,60 @@
     },
     {
      "call": "query",
+     "xpath": "/xt:Invoice/cac:ContractDocumentReference",
+     "context": null,
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:DocumentDescription",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:IssuerParty/cac:PartyLegalEntity/cac:ShareholderParty/cbc:PartecipationPercent",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:ID",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:DocumentTypeCode",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "/xt:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty/cac:Party",
+     "context": null,
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:PartyIdentification/cbc:ID",
+     "context": "$party",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:PartyIdentification/cbc:ID",
+     "context": "$party",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:PartyLegalEntity/cbc:RegistrationName",
+     "context": "$party",
+     "default": null
+    },
+    {
+     "call": "query",
      "xpath": "/xt:Invoice/cac:OrderReference/cbc:ID",
      "context": null,
      "default": null
@@ -577,6 +635,36 @@
      "call": "query",
      "xpath": "/xt:Invoice/cac:PaymentMeans/cbc:PaymentDueDate",
      "context": null,
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "/xt:Invoice/cac:DeliveryTerms/cbc:ID",
+     "context": null,
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "/xt:Invoice/cac:AccountingSupplierParty/cac:Party/cac:AgentParty/cac:PartyIdentification/cbc:ID",
+     "context": null,
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "/xt:Invoice/cac:PaymentMeans[cbc:PaymentID]",
+     "context": null,
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:PaymentMeansCode",
+     "context": "$medio",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:PaymentID",
+     "context": "$medio",
      "default": null
     },
     {
@@ -683,6 +771,126 @@
     },
     {
      "call": "query",
+     "xpath": "cac:Delivery",
+     "context": "$detailNode",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:ID",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:AddressLine/cbc:Line",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:Shipment/cac:Consignment",
+     "context": "$delivery",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:TransportHandlingUnit",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:TransportEquipment/cbc:ReturnabilityIndicator",
+     "context": "$unit",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:TransportEquipment/cbc:SizeTypeCode",
+     "context": "$unit",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:MeasurementDimension[cbc:AttributeID=\"01\"]/cbc:Measure",
+     "context": "$unit",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:MeasurementDimension[cbc:AttributeID=\"02\"]/cbc:Measure",
+     "context": "$unit",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:TransportEquipment/cac:Delivery/cac:DeliveryTerms/cbc:Amount",
+     "context": "$unit",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:ID",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:PlannedPickupTransportEvent/cac:Location/cbc:ID",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:PlannedDeliveryTransportEvent/cac:Location/cbc:ID",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:CarrierServiceInstructions",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:DeliveryTerms/cbc:Amount",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cbc:DeclaredForCarriageValueAmount",
+     "context": "$consignment",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:Despatch/cbc:Instructions",
+     "context": "$delivery",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:DeliveryTerms[cbc:ID=\"01\"]/cbc:Amount",
+     "context": "$delivery",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:DeliveryTerms[cbc:ID=\"02\"]/cbc:Amount",
+     "context": "$delivery",
+     "default": null
+    },
+    {
+     "call": "query",
+     "xpath": "cac:DeliveryTerms[cbc:ID=\"03\"]/cbc:Amount",
+     "context": "$delivery",
+     "default": null
+    },
+    {
+     "call": "query",
      "xpath": "cac:TaxTotal",
      "context": "$detailNode",
      "default": null
@@ -750,29 +958,41 @@
    ],
    "setters": [
     "address",
+    "agenteVentas",
     "anticipos",
+    "autorizacion",
     "cantidad",
+    "cargaEfectiva",
+    "cargaUtil",
     "client",
     "codProdSunat",
     "codProducto",
     "codReg",
     "code",
+    "codigo",
     "company",
     "compra",
+    "configuracion",
+    "contrato",
     "correlativo",
     "departamento",
     "descripcion",
     "descuento",
+    "destino",
     "details",
+    "detalleViaje",
     "detraccion",
     "direccion",
     "distrito",
     "fecVencimiento",
     "fechaEmision",
     "guias",
+    "id",
     "igv",
+    "incoterm",
     "isc",
     "legends",
+    "medioPago",
     "mount",
     "mto",
     "mtoBase",
@@ -794,10 +1014,15 @@
     "nroDoc",
     "nroDocRel",
     "numDoc",
+    "numero",
+    "origen",
+    "participantes",
     "percent",
     "perception",
+    "porcentaje",
     "provincia",
     "razonSocial",
+    "retornoVacio",
     "ruc",
     "rznSocial",
     "serie",
@@ -805,16 +1030,27 @@
     "sumOtrosCargos",
     "tipAfeIgv",
     "tipSisIsc",
+    "tipo",
     "tipoDoc",
     "tipoDocRel",
     "tipoMoneda",
     "tipoOperacion",
     "total",
     "totalAnticipos",
+    "tramos",
+    "transporteCarga",
+    "ubigeoDestino",
+    "ubigeoOrigen",
     "ubigueo",
     "unidad",
+    "valorCargaEfectiva",
+    "valorCargaNominal",
+    "valorCargaUtil",
+    "valorReferencial",
+    "valorReferencialTm",
     "value",
-    "valueRef"
+    "valueRef",
+    "vehiculos"
    ],
    "switch_cases": [
     "01",
@@ -830,22 +1066,23 @@
     "ISC",
     "OTROS"
    ],
-   "float_casts": 17,
+   "float_casts": 19,
    "int_casts": 0,
    "datetime": 2,
-   "trim": 3,
+   "trim": 4,
    "explode": 1
   },
   {
    "file": "Xml/Parser/NoteParser.php",
-   "sha256": "2a9faab0eb41a9309fa6685983a79aa1918baeb24d8650d24336fa4c78695f34",
-   "lines": 312,
+   "sha256": "df9e3f2075ffea8616bb1c7c34856c221f43f6efcdf213e3074fe4a75aed9c74",
+   "lines": 347,
    "methods": [
     "parse",
     "loadTotals",
     "loadTributos",
     "getLegends",
     "loadDocAfectado",
+    "loadContrato",
     "getClient",
     "getCompany",
     "getGuias",
@@ -992,6 +1229,60 @@
      "call": "getValue",
      "xpath": "cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentTypeCode",
      "context": null,
+     "default": null
+    },
+    {
+     "call": "getNode",
+     "xpath": "cac:ContractDocumentReference",
+     "context": "$root",
+     "default": null
+    },
+    {
+     "call": "getValue",
+     "xpath": "cbc:DocumentDescription",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "getValue",
+     "xpath": "cac:IssuerParty/cac:PartyLegalEntity/cac:ShareholderParty/cbc:PartecipationPercent",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "getValue",
+     "xpath": "cbc:ID",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "getValue",
+     "xpath": "cbc:DocumentTypeCode",
+     "context": "$node",
+     "default": null
+    },
+    {
+     "call": "getNodes",
+     "xpath": "cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cac:ShareholderParty/cac:Party",
+     "context": "$root",
+     "default": null
+    },
+    {
+     "call": "getNode",
+     "xpath": "cac:PartyIdentification/cbc:ID",
+     "context": "$party",
+     "default": null
+    },
+    {
+     "call": "getValue",
+     "xpath": "cac:PartyIdentification/cbc:ID",
+     "context": "$party",
+     "default": null
+    },
+    {
+     "call": "getValue",
+     "xpath": "cac:PartyLegalEntity/cbc:RegistrationName",
+     "context": "$party",
      "default": null
     },
     {
@@ -1215,6 +1506,7 @@
     "codReg",
     "code",
     "company",
+    "contrato",
     "correlativo",
     "departamento",
     "desMotivo",
@@ -1247,7 +1539,10 @@
     "nroDoc",
     "numDoc",
     "numDocfectado",
+    "numero",
+    "participantes",
     "perception",
+    "porcentaje",
     "provincia",
     "razonSocial",
     "ruc",
@@ -1257,6 +1552,7 @@
     "tipAfeIgv",
     "tipDocAfectado",
     "tipSisIsc",
+    "tipo",
     "tipoDoc",
     "tipoMoneda",
     "ubigueo",
@@ -1275,7 +1571,7 @@
     "ISC",
     "OTROS"
    ],
-   "float_casts": 12,
+   "float_casts": 13,
    "int_casts": 0,
    "datetime": 1,
    "trim": 5,

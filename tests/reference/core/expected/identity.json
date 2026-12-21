@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/core/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "timezone_db": "2025.2",
@@ -104,6 +104,7 @@
                 "$class": "Client",
                 "address": null,
                 "email": null,
+                "nombreComercial": null,
                 "numDoc": null,
                 "rznSocial": null,
                 "telephone": null,
@@ -126,6 +127,7 @@
                     "urbanizacion": "CERCADO"
                 },
                 "email": "cliente@example.test",
+                "nombreComercial": null,
                 "numDoc": "20000000002",
                 "rznSocial": "CLIENTE SINTETICO S.A.",
                 "telephone": "999000000",
@@ -148,6 +150,7 @@
                     "urbanizacion": "CERCADO"
                 },
                 "email": "ñ@example.test",
+                "nombreComercial": null,
                 "numDoc": "20000000002",
                 "rznSocial": "ÑANDÚ & CÍA \"LOS ÁLAMOS\" <S.R.L.>",
                 "telephone": "\t01\n",

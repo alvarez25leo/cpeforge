@@ -12,6 +12,8 @@
 //!
 //! Endurecido frente a la referencia (perfil SUNAT):
 //!
+//! - La firma debe tener **un solo** `SignedInfo` (CVE-2019-3465): con dos o
+//!   más, la verificación da `false`.
 //! - La firma debe tener **una sola** `Reference` con `URI=""` y la
 //!   transformación *enveloped* (más, opcionalmente, una C14N). Cualquier otra
 //!   forma (referencia por `#Id`, URI externa, XPath, varias referencias)
@@ -391,10 +393,15 @@ impl SignedXml {
     }
 }
 
-/// Perfil SUNAT: una sola `Reference` con `URI=""`, la transformación
-/// *enveloped* y, como mucho, una C14N.
+/// Perfil SUNAT: un solo `SignedInfo` con una sola `Reference` con `URI=""`,
+/// la transformación *enveloped* y, como mucho, una C14N.
 fn sunat_profile(doc: &Document, sig: NodeId) -> bool {
     use crate::dsig::{C14N, C14N_COMMENTS, EXC_C14N, EXC_C14N_COMMENTS, XMLDSIGNS};
+    // CVE-2019-3465: la firma se comprueba sobre el primer `SignedInfo`; uno
+    // adicional permitiría que lo verificado y lo referenciado difieran.
+    if doc.children_ns(sig, XMLDSIGNS, "SignedInfo").len() != 1 {
+        return false;
+    }
     let refs = crate::dsig::references(doc, sig);
     let [reference] = refs.as_slice() else {
         return false;

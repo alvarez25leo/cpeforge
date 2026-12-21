@@ -103,6 +103,11 @@ pub struct BaseSale {
     pub forma_pago: Option<PaymentTerms>,
     /// Cuotas de pago a crédito.
     pub cuotas: Option<Vec<Cuota>>,
+    /// Contrato de colaboración empresarial (`cac:ContractDocumentReference`).
+    pub contrato: Option<Contrato>,
+    /// Participantes del contrato de colaboración (`cac:ShareholderParty` del
+    /// adquirente): tipo y número de documento y razón social.
+    pub participantes: Option<Vec<Client>>,
 }
 
 impl Default for BaseSale {
@@ -141,6 +146,8 @@ impl Default for BaseSale {
             compra: None,
             forma_pago: None,
             cuotas: None,
+            contrato: None,
+            participantes: None,
         }
     }
 }
@@ -197,6 +204,17 @@ pub struct Invoice {
     pub observacion: Option<String>,
     /// Dirección de entrega.
     pub direccion_entrega: Option<Address>,
+    /// Dirección del adquirente en el lugar de destino (`cac:PhysicalLocation`,
+    /// ventas a Zofratacna).
+    pub direccion_destino: Option<Address>,
+    /// Incoterm de la exportación (`cac:DeliveryTerms`, campo 62).
+    pub incoterm: Option<String>,
+    /// Agente de ventas del emisor (`cac:AgentParty`): tipo y número de
+    /// documento.
+    pub agente_ventas: Option<Client>,
+    /// Medio de pago con su código de autorización (`cac:PaymentMeans`, p. ej.
+    /// el boleto de viaje ferroviario 0302).
+    pub medio_pago: Option<MedioPago>,
 }
 
 /// Nota de crédito o débito.
@@ -224,6 +242,8 @@ pub struct Note {
     /// Subtotal (precio de venta).
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub sub_total: Option<Decimal>,
+    /// Detracción; solo la escribe la nota de débito UBL 2.1.
+    pub detraccion: Option<Detraction>,
 }
 
 /// Línea de un comprobante de venta.
@@ -292,7 +312,7 @@ pub struct SaleDetail {
     /// ICBPER.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub icbper: Option<Decimal>,
-    /// Factor ICBPER; por defecto `0.3`.
+    /// Factor ICBPER; por defecto `0.5` (tasa vigente desde 2023).
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub factor_icbper: Option<Decimal>,
     /// Total de impuestos de la línea.
@@ -309,8 +329,8 @@ pub struct SaleDetail {
     pub mto_valor_gratuito: Option<Decimal>,
     /// Atributos adicionales.
     pub atributos: Option<Vec<DetailAttribute>>,
-    /// Servicio de transporte de carga sujeto a detracción (operación `1004`).
-    /// Extensión de CPEForge: solo lo emite la factura UBL 2.1.
+    /// Servicio de transporte de carga sujeto a detracción (operación `1004`);
+    /// solo lo escribe la factura UBL 2.1.
     pub transporte_carga: Option<CargoTransport>,
 }
 
@@ -339,7 +359,7 @@ impl Default for SaleDetail {
             porcentaje_oth: None,
             otro_tributo: None,
             icbper: None,
-            factor_icbper: Some(Decimal::new(3, 1)),
+            factor_icbper: Some(Decimal::new(5, 1)),
             total_impuestos: None,
             mto_precio_unitario: None,
             mto_valor_venta: None,
@@ -411,6 +431,14 @@ pub struct DetailAttribute {
     pub fec_fin: Option<Zoned>,
     /// Duración.
     pub duracion: Option<i64>,
+    /// Hora de inicio (`cbc:StartTime`); se escribe en hora de Perú.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::zoned_option"))]
+    pub hora_inicio: Option<Zoned>,
+    /// Cantidad asociada al atributo (`cbc:ValueQuantity`).
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub cantidad: Option<Decimal>,
+    /// Unidad de medida de la cantidad (atributo `unitCode`).
+    pub unidad: Option<String>,
 }
 
 /// Detracción (SPOT).
@@ -440,11 +468,11 @@ pub struct Detraction {
 
 /// Servicio de transporte de carga sujeto a detracción (operación `1004`):
 /// información de la línea del anexo N.º 9-A de la R. S. 114-2019/SUNAT
-/// (datos 113 a 118), que va en `cac:InvoiceLine/cac:Delivery`.
+/// (datos 113 a 128), que va en `cac:InvoiceLine/cac:Delivery`.
 ///
 /// Con esa operación SUNAT exige el origen y el destino (ubigeo y dirección),
 /// el detalle del viaje y un valor de cada tipo referencial (reglas 3116 a
-/// 3126). Los tramos y los vehículos (datos 119 a 128) no están soportados.
+/// 3126). Los tramos y sus vehículos (datos 119 a 128) son opcionales.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(
@@ -452,23 +480,122 @@ pub struct Detraction {
     serde(default, rename_all = "camelCase", deny_unknown_fields)
 )]
 pub struct CargoTransport {
-    /// Punto de origen del viaje: ubigeo (catálogo 13) y dirección detallada.
-    /// `cod_local` y `ruc` no se emiten.
-    pub origen: Option<Direction>,
-    /// Punto de destino del viaje: ubigeo (catálogo 13) y dirección detallada.
-    /// `cod_local` y `ruc` no se emiten.
-    pub destino: Option<Direction>,
+    /// Punto de origen del viaje: solo se escriben el ubigeo (catálogo 13) y la
+    /// dirección detallada.
+    pub origen: Option<Address>,
+    /// Punto de destino del viaje: solo se escriben el ubigeo (catálogo 13) y
+    /// la dirección detallada.
+    pub destino: Option<Address>,
     /// Detalle del viaje.
     pub detalle_viaje: Option<String>,
     /// Valor referencial del servicio de transporte (tipo `01`), en soles.
-    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
-    pub valor_ref_servicio: Option<Decimal>,
+    #[cfg_attr(
+        feature = "serde",
+        serde(alias = "valorRefServicio", with = "crate::serde_util::decimal_option")
+    )]
+    pub valor_referencial: Option<Decimal>,
     /// Valor referencial sobre la carga efectiva (tipo `02`), en soles.
-    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
-    pub valor_ref_carga_efectiva: Option<Decimal>,
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            alias = "valorRefCargaEfectiva",
+            with = "crate::serde_util::decimal_option"
+        )
+    )]
+    pub valor_carga_efectiva: Option<Decimal>,
     /// Valor referencial sobre la carga útil nominal (tipo `03`), en soles.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            alias = "valorRefCargaUtil",
+            with = "crate::serde_util::decimal_option"
+        )
+    )]
+    pub valor_carga_util: Option<Decimal>,
+    /// Tramos del viaje (`cac:Shipment/cac:Consignment`, datos 119 a 128).
+    pub tramos: Option<Vec<TramoTransporte>>,
+}
+
+/// Tramo de un servicio de transporte de carga (`cac:Consignment`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct TramoTransporte {
+    /// Identificador del tramo.
+    pub id: Option<String>,
+    /// Ubigeo de origen del tramo (catálogo 13).
+    pub ubigeo_origen: Option<String>,
+    /// Ubigeo de destino del tramo (catálogo 13).
+    pub ubigeo_destino: Option<String>,
+    /// Descripción del tramo.
+    pub descripcion: Option<String>,
+    /// Valor referencial sobre la carga efectiva del tramo, en soles.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
-    pub valor_ref_carga_util: Option<Decimal>,
+    pub valor_carga_efectiva: Option<Decimal>,
+    /// Valor referencial sobre la carga útil nominal del tramo, en soles.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub valor_carga_nominal: Option<Decimal>,
+    /// Vehículos del tramo.
+    pub vehiculos: Option<Vec<VehiculoTransporte>>,
+}
+
+/// Vehículo de un tramo de transporte de carga (`cac:TransportHandlingUnit`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct VehiculoTransporte {
+    /// Configuración vehicular (catálogo del MTC).
+    pub configuracion: Option<String>,
+    /// Carga útil, en toneladas.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub carga_util: Option<Decimal>,
+    /// Carga efectiva, en toneladas.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub carga_efectiva: Option<Decimal>,
+    /// Valor referencial por tonelada métrica, en soles.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub valor_referencial_tm: Option<Decimal>,
+    /// Retorno vacío.
+    pub retorno_vacio: Option<bool>,
+}
+
+/// Contrato de colaboración empresarial (`cac:ContractDocumentReference`).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct Contrato {
+    /// Tipo de contrato.
+    pub tipo: Option<String>,
+    /// Número del contrato.
+    pub numero: Option<String>,
+    /// Descripción.
+    pub descripcion: Option<String>,
+    /// Porcentaje de participación (`cbc:PartecipationPercent`).
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub porcentaje: Option<Decimal>,
+}
+
+/// Medio de pago (`cac:PaymentMeans`) con su código de autorización.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct MedioPago {
+    /// Código del medio de pago (catálogo 59).
+    pub codigo: Option<String>,
+    /// Número de autorización (`cbc:PaymentID`).
+    pub autorizacion: Option<String>,
 }
 
 /// Referencia a otro documento (guía, documento relacionado o de referencia).

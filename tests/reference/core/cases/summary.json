@@ -268,6 +268,56 @@
       }
     },
     {
+      "id": "summary-detail-v55",
+      "description": "SummaryDetail con nombre del adquirente y gratuitas desagregadas",
+      "input": {
+        "$class": "SummaryDetail",
+        "tipoDoc": "03",
+        "serieNro": "B001-9",
+        "estado": "1",
+        "clienteTipo": "1",
+        "clienteNro": "00000001",
+        "clienteNombre": "CLIENTE BOLETA",
+        "total": {
+          "$decimal": "118.00"
+        },
+        "mtoOperGravadas": {
+          "$decimal": "100.00"
+        },
+        "mtoIGV": {
+          "$decimal": "18.00"
+        },
+        "porcentajeIgv": {
+          "$decimal": "18.00"
+        },
+        "gratuitas": {
+          "$class": "SummaryGratuitas",
+          "mtoGravadas": {
+            "$decimal": "50.00"
+          },
+          "mtoExoneradas": {
+            "$decimal": "5.00"
+          },
+          "mtoInafectas": {
+            "$decimal": "3.00"
+          },
+          "mtoExportacion": {
+            "$decimal": "0.00"
+          },
+          "mtoIgv": {
+            "$decimal": "9.00"
+          }
+        }
+      }
+    },
+    {
+      "id": "summary-gratuitas-empty",
+      "description": "SummaryGratuitas vacía",
+      "input": {
+        "$class": "SummaryGratuitas"
+      }
+    },
+    {
       "id": "summary-perception-empty",
       "description": "SummaryPerception vacía",
       "input": {

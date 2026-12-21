@@ -100,6 +100,10 @@ pub enum Error {
     /// La firma tiene más referencias que [`crate::dsig::MAX_REFERENCES`]
     /// (cada una canonicaliza y calcula el digest de su nodo).
     TooManyReferences(usize),
+    /// La firma tiene más de un `SignedInfo` (CVE-2019-3465): la firma se
+    /// calcula sobre el primero, así que las referencias de otro no estarían
+    /// firmadas. No existe en la referencia.
+    MultipleSignedInfo(usize),
     /// Se pidió firmar con una clave simétrica o HMAC desde la API de firma
     /// asimétrica (la referencia devolvía una firma vacía).
     UnsupportedSigningKey,
@@ -161,6 +165,12 @@ impl fmt::Display for Error {
                 "Too many references: {n} (max {})",
                 crate::dsig::MAX_REFERENCES
             ),
+            Self::MultipleSignedInfo(n) => {
+                write!(
+                    f,
+                    "Signature has {n} SignedInfo elements (only one is allowed)"
+                )
+            }
             Self::UnsupportedSigningKey => f.write_str("The key cannot produce a signature"),
             Self::LegacyEncryptionAlgorithm(uri) => write!(
                 f,

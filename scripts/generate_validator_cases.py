@@ -25,7 +25,7 @@ NESTED = {
     "SaleDetail": {"cargos": "Charge", "descuentos": "Charge", "atributos": "DetailAttribute"},
     "Shipment": {"transportista": "Transportist", "llegada": "Direction", "partida": "Direction"},
     "Summary": {"company": "Company", "details": "SummaryDetail"},
-    "SummaryDetail": {"docReferencia": "Document", "percepcion": "SummaryPerception"},
+    "SummaryDetail": {"docReferencia": "Document", "percepcion": "SummaryPerception", "gratuitas": "SummaryGratuitas"},
     "Voided": {"company": "Company", "details": "VoidedDetail"},
 }
 LIST_FIELDS = {"details", "legends", "guias", "anticipos", "relDocs", "cargos", "descuentos", "cuotas", "atributos", "cobros", "pagos"}
@@ -81,6 +81,36 @@ for profile in ("default", "2.1"):
                     n = opts["value"]
                     for label, value in (("gt-below", n - 1), ("gt-equal", n), ("gt-above", n + 1)):
                         add(profile, model, field, label, value)
+                    for label, value in (("text", "abc"), ("empty", ""), ("true", True), ("false", False), ("list", [1]),
+                                         ("half", ".5"), ("plus", "+2"), ("leading-zero", "-05")):
+                        add(profile, model, field, f"gt-raw-{label}", value, True)
+                elif rule["name"] == "Range":
+                    # Fronteras de cada límite, un valor no numérico y texto numérico.
+                    lo, hi = opts.get("min"), opts.get("max")
+                    # Los importes con decimales van como texto: el modelo tipado
+                    # rechaza un número JSON con decimales.
+                    for label, value in (("range-min", lo), ("range-max", hi)):
+                        if value is not None:
+                            add(profile, model, field, f"{label}-equal", value)
+                            add(profile, model, field, f"{label}-out", value - 1 if label == "range-min" else value + 1)
+                    add(profile, model, field, "range-inside", 0)
+                    add(profile, model, field, "range-text", "ABC")
+                    add(profile, model, field, "range-numeric-string", "5")
+                    for label, value in (("range-raw-above", 1.01), ("range-raw-below", -1.01), ("range-raw-inside", 0.3), ("range-raw-text", "ABC"), ("range-raw-bool", True)):
+                        add(profile, model, field, label, value, True)
+                    # Cadenas numéricas en sus formas menos comunes y espacios.
+                    for label, value in (("half", ".5"), ("trailing-dot", "1."), ("plus", "+2"), ("leading-zero", "05"),
+                                         ("overflow", "1e400"), ("spaces", " 0.5 "), ("nbsp", "\u00a02")):
+                        add(profile, model, field, f"range-raw-str-{label}", value, True)
+                elif rule["name"] == "PositiveOrZero":
+                    for label, value in (("pz-negative", -1), ("pz-zero", 0), ("pz-positive", 1)):
+                        add(profile, model, field, label, value)
+                    for label, value in (("pz-raw-negative", -0.01), ("pz-raw-zero", 0.0), ("pz-raw-positive", 0.01)):
+                        add(profile, model, field, label, value, True)
+                    # Comparación de la referencia con valores no numéricos.
+                    for label, value in (("text", "abc"), ("empty", ""), ("true", True), ("false", False), ("list", []),
+                                         ("plus", "+1"), ("half", "-.5"), ("leading-zero", "-05"), ("dash", "-")):
+                        add(profile, model, field, f"pz-raw-{label}", value, True)
                 elif rule["name"] == "Count":
                     # Colecciones justo en el límite y una más allá, con elementos
                     # del tipo real de la propiedad.

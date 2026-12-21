@@ -23,10 +23,11 @@
 //!   ([`format`](mod@format)); los tributos por afectación usan la misma tabla.
 //! - Las fechas se imprimen en hora de Perú. Una fecha impresa nula se
 //!   sustituye por la hora actual ([`RenderOptions::now`]).
-//! - Con [`Autoescape::Html`] (valor por defecto) los textos se escapan como
-//!   HTML salvo los que van en `CDATA` con `|raw`; con
-//!   [`Autoescape::Disabled`] (modo de la referencia) se insertan tal cual y
-//!   un `&` o `<` produce XML mal formado, como en la referencia.
+//! - Con [`Autoescape::Html`] (valor por defecto, también en las fachadas
+//!   [`RenderOptions::cpeforge`]) los textos se escapan como HTML salvo los
+//!   que van en `CDATA` con `|raw`; con [`Autoescape::Disabled`] se insertan
+//!   tal cual y un `&` o `<` produce XML mal formado, como en la referencia
+//!   sin escape.
 //! - Un `]]>` dentro de un texto en `CDATA` se divide en dos secciones
 //!   (`]]]]><![CDATA[>`) para no cerrar la sección ni permitir insertar
 //!   elementos; la referencia genera ahí XML mal formado.

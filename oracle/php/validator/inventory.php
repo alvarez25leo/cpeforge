@@ -7,8 +7,8 @@ require __DIR__ . '/bootstrap.php';
 use Greenter\Validator\Metadata\CustomMetadataFactory;
 
 $root = dirname(__DIR__, 3);
-$source = $root . '/target/reference/v5.4.0/packages/validator/src/Validator';
-$out = ['reference' => '866ba448a6436143eff59d77c790bd0decc0d5f4', 'symfony' => '6.4.48', 'files' => [], 'profiles' => []];
+$source = $root . '/target/reference/v5.5.0/packages/validator/src/Validator';
+$out = ['reference' => '8c1f95ec148365af810dc9d8c9286174d6953bd5', 'symfony' => '6.4.48', 'files' => [], 'profiles' => []];
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS));
 foreach ($it as $file) {
     if ($file->getExtension() === 'php') {

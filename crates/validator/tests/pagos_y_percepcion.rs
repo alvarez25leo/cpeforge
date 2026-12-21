@@ -238,8 +238,14 @@ fn reglas_nuevas_en_la_tabla_de_ambos_perfiles() {
         let perception = validator.metadata_for("Perception").unwrap();
         let fields: Vec<&str> = perception.fields.iter().map(|f| f.field.as_str()).collect();
         let at = fields.iter().position(|f| *f == "indExcepcional").unwrap();
-        assert_eq!(fields[at - 1], "observacion");
+        // Orden de la referencia: observacion, redondeo, indExcepcional, details.
+        assert_eq!(fields[at - 2], "observacion");
+        assert_eq!(fields[at - 1], "redondeo");
         assert_eq!(fields[at + 1], "details");
+        let redondeo = &perception.fields[at - 1].rules[0];
+        assert_eq!(redondeo.name, "Range");
+        assert_eq!(redondeo.options["min"], json!(-1));
+        assert_eq!(redondeo.options["max"], json!(1));
 
         for (model, field) in [("PerceptionDetail", "cobros"), ("RetentionDetail", "pagos")] {
             let metadata = validator.metadata_for(model).unwrap();
@@ -274,8 +280,18 @@ fn greater_than_compara_numeros_y_cadenas_numericas() {
     assert!(!check(json!(" 3")).unwrap());
     assert!(check(json!("0")).unwrap());
     assert!(!check(Value::Null).unwrap());
-    assert!(matches!(check(json!("abc")), Err(ValidatorError::Model(_))));
-    assert!(matches!(check(json!([1])), Err(ValidatorError::Model(_))));
+    // Sin número, la comparación de la referencia: una cadena contra el
+    // límite escrito como cadena ("abc" > "0", "" < "0"), un booleano contra
+    // el límite como booleano y una lista siempre es mayor.
+    assert!(!check(json!("abc")).unwrap());
+    assert!(check(json!("")).unwrap());
+    assert!(!check(json!(true)).unwrap());
+    assert!(check(json!(false)).unwrap());
+    assert!(!check(json!([1])).unwrap());
+    // Cadenas numéricas menos comunes.
+    assert!(!check(json!(".5")).unwrap());
+    assert!(!check(json!("+2")).unwrap());
+    assert!(check(json!("-05")).unwrap());
 }
 
 #[test]

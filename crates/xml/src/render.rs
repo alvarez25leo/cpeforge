@@ -48,6 +48,12 @@ impl Ctx {
         self.get(parent, attribute, read)
     }
 
+    /// El mismo contexto dentro de un parcial (`{% include %}`): los errores de
+    /// `strict_variables` nombran el parcial.
+    pub(crate) fn partial(self, template: &'static str) -> Self {
+        Self { template, ..self }
+    }
+
     /// Error de un método del modelo durante el render.
     pub(crate) fn document(self, source: CoreError) -> XmlError {
         XmlError::Document {

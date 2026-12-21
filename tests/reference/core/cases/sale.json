@@ -2160,7 +2160,7 @@
     },
     {
       "id": "sale-detail-defaults",
-      "description": "SaleDetail: factorIcbper=0.3 por defecto",
+      "description": "SaleDetail: factorIcbper=0.5 por defecto",
       "input": {
         "$class": "SaleDetail"
       }
@@ -2350,6 +2350,938 @@
             "$decimal": "10"
           }
         ]
+      }
+    },
+    {
+      "id": "invoice-v55-full",
+      "description": "Factura con contrato, participantes, agente, incoterm, medio de pago y transporte de carga",
+      "input": {
+        "$class": "Invoice",
+        "ublVersion": "2.1",
+        "tipoDoc": "01",
+        "serie": "F001",
+        "correlativo": "200",
+        "fechaEmision": {
+          "$datetime": "2024-01-31T23:30:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "client": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000002",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000",
+          "nombreComercial": "CLIENTE COMERCIAL"
+        },
+        "tipoMoneda": "PEN",
+        "sumOtrosCargos": {
+          "$decimal": "1.00"
+        },
+        "mtoOperGravadas": {
+          "$decimal": "200.00"
+        },
+        "mtoOperInafectas": {
+          "$decimal": "0.00"
+        },
+        "mtoOperExoneradas": {
+          "$decimal": "0.00"
+        },
+        "mtoOperExportacion": {
+          "$decimal": "0.00"
+        },
+        "mtoOperGratuitas": {
+          "$decimal": "0.00"
+        },
+        "mtoIGVGratuitas": {
+          "$decimal": "0.00"
+        },
+        "mtoIGV": {
+          "$decimal": "36.00"
+        },
+        "mtoBaseIvap": {
+          "$decimal": "0.00"
+        },
+        "mtoIvap": {
+          "$decimal": "0.00"
+        },
+        "mtoBaseIsc": {
+          "$decimal": "0.00"
+        },
+        "mtoISC": {
+          "$decimal": "0.00"
+        },
+        "mtoBaseOth": {
+          "$decimal": "0.00"
+        },
+        "mtoOtrosTributos": {
+          "$decimal": "0.00"
+        },
+        "icbper": {
+          "$decimal": "1.60"
+        },
+        "totalImpuestos": {
+          "$decimal": "37.60"
+        },
+        "redondeo": {
+          "$decimal": "-0.01"
+        },
+        "mtoImpVenta": {
+          "$decimal": "237.59"
+        },
+        "details": [
+          {
+            "$class": "SaleDetail",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "2"
+            },
+            "codProducto": "S001",
+            "codProdSunat": "10000000",
+            "codProdGS1": "7750000000000",
+            "descripcion": "PRODUCTO SINTETICO S001",
+            "mtoValorUnitario": {
+              "$decimal": "50.00"
+            },
+            "cargos": [
+              {
+                "$class": "Charge",
+                "codTipo": "47",
+                "factor": {
+                  "$decimal": "0.10"
+                },
+                "monto": {
+                  "$decimal": "10.00"
+                },
+                "montoBase": {
+                  "$decimal": "100.00"
+                }
+              }
+            ],
+            "descuentos": [
+              {
+                "$class": "Charge",
+                "codTipo": "00",
+                "factor": {
+                  "$decimal": "0.05"
+                },
+                "monto": {
+                  "$decimal": "5.00"
+                },
+                "montoBase": {
+                  "$decimal": "100.00"
+                }
+              }
+            ],
+            "descuento": {
+              "$decimal": "5.00"
+            },
+            "mtoBaseIgv": {
+              "$decimal": "100.00"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18.00"
+            },
+            "igv": {
+              "$decimal": "18.00"
+            },
+            "tipAfeIgv": "10",
+            "mtoBaseIsc": {
+              "$decimal": "0.00"
+            },
+            "porcentajeIsc": {
+              "$decimal": "0.00"
+            },
+            "isc": {
+              "$decimal": "0.00"
+            },
+            "tipSisIsc": "01",
+            "mtoBaseOth": {
+              "$decimal": "0.00"
+            },
+            "porcentajeOth": {
+              "$decimal": "0.00"
+            },
+            "otroTributo": {
+              "$decimal": "0.00"
+            },
+            "icbper": {
+              "$decimal": "0.80"
+            },
+            "factorIcbper": {
+              "$decimal": "0.40"
+            },
+            "totalImpuestos": {
+              "$decimal": "18.80"
+            },
+            "mtoPrecioUnitario": {
+              "$decimal": "59.00"
+            },
+            "mtoValorVenta": {
+              "$decimal": "100.00"
+            },
+            "mtoValorGratuito": {
+              "$decimal": "0.00"
+            },
+            "atributos": [
+              {
+                "$class": "DetailAttribute",
+                "code": "4008",
+                "name": "Hora de inicio del servicio",
+                "value": "SERVICIO",
+                "horaInicio": {
+                  "$datetime": "2024-03-01T14:30:00-05:00",
+                  "tz": "America/Lima",
+                  "class": "DateTime"
+                },
+                "cantidad": {
+                  "$decimal": "3"
+                },
+                "unidad": "DAY"
+              }
+            ],
+            "transporteCarga": {
+              "$class": "TransporteCarga",
+              "origen": {
+                "$class": "Address",
+                "ubigueo": "150101",
+                "departamento": "LIMA",
+                "provincia": "LIMA",
+                "distrito": "LIMA",
+                "urbanizacion": "CERCADO",
+                "direccion": "AV. ORIGEN 1",
+                "codigoPais": "PE",
+                "codLocal": "0001"
+              },
+              "destino": {
+                "$class": "Address",
+                "ubigueo": "040101",
+                "departamento": "LIMA",
+                "provincia": "LIMA",
+                "distrito": "LIMA",
+                "urbanizacion": "CERCADO",
+                "direccion": "AV. DESTINO 2",
+                "codigoPais": "PE",
+                "codLocal": "0001"
+              },
+              "detalleViaje": "CARGA GENERAL",
+              "valorReferencial": {
+                "$decimal": "1100.00"
+              },
+              "valorCargaEfectiva": {
+                "$decimal": "1050.00"
+              },
+              "valorCargaUtil": {
+                "$decimal": "1200.00"
+              },
+              "tramos": [
+                {
+                  "$class": "TramoTransporte",
+                  "id": "1",
+                  "ubigeoOrigen": "150101",
+                  "ubigeoDestino": "040101",
+                  "descripcion": "LIMA - AREQUIPA",
+                  "valorCargaEfectiva": {
+                    "$decimal": "500.00"
+                  },
+                  "valorCargaNominal": {
+                    "$decimal": "600.00"
+                  },
+                  "vehiculos": [
+                    {
+                      "$class": "VehiculoTransporte",
+                      "configuracion": "T3S3",
+                      "cargaUtil": {
+                        "$decimal": "30.00"
+                      },
+                      "cargaEfectiva": {
+                        "$decimal": "28.50"
+                      },
+                      "valorReferencialTm": {
+                        "$decimal": "45.20"
+                      },
+                      "retornoVacio": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "legends": [
+          {
+            "$class": "Legend",
+            "code": "1000",
+            "value": "SON DOSCIENTOS TREINTA Y SIETE CON 59/100 SOLES"
+          }
+        ],
+        "guias": [
+          {
+            "$class": "Document",
+            "tipoDoc": "09",
+            "nroDoc": "T001-1"
+          }
+        ],
+        "relDocs": [
+          {
+            "$class": "Document",
+            "tipoDoc": "99",
+            "nroDoc": "X-1"
+          }
+        ],
+        "compra": "OC-0001",
+        "formaPago": {
+          "$class": "FormaPagoCredito",
+          "$ctor": [
+            {
+              "$decimal": "237.59"
+            },
+            "PEN"
+          ]
+        },
+        "cuotas": [
+          {
+            "$class": "Cuota",
+            "moneda": "PEN",
+            "monto": {
+              "$decimal": "100.00"
+            },
+            "fechaPago": {
+              "$datetime": "2024-02-29T12:00:00-05:00",
+              "tz": "America/Lima",
+              "class": "DateTimeImmutable"
+            }
+          },
+          {
+            "$class": "Cuota",
+            "moneda": "PEN",
+            "monto": {
+              "$decimal": "137.59"
+            },
+            "fechaPago": {
+              "$datetime": "2024-03-31T12:00:00-05:00",
+              "tz": "America/Lima",
+              "class": "DateTimeImmutable"
+            }
+          }
+        ],
+        "tipoOperacion": "1004",
+        "contrato": {
+          "$class": "Contrato",
+          "tipo": "01",
+          "numero": "CT-2024-001",
+          "descripcion": "CONSORCIO SINTETICO",
+          "porcentaje": {
+            "$decimal": "40.00"
+          }
+        },
+        "participantes": [
+          {
+            "$class": "Client",
+            "tipoDoc": "6",
+            "numDoc": "20000000004",
+            "rznSocial": "SOCIO SINTETICO",
+            "address": {
+              "$class": "Address",
+              "ubigueo": "150122",
+              "departamento": "LIMA",
+              "provincia": "LIMA",
+              "distrito": "LIMA",
+              "urbanizacion": "CERCADO",
+              "direccion": "CALLE PRUEBA 456",
+              "codigoPais": "PE",
+              "codLocal": "0001"
+            },
+            "email": "cliente@example.test",
+            "telephone": "999000000"
+          }
+        ],
+        "incoterm": "FOB",
+        "agenteVentas": {
+          "$class": "Client",
+          "tipoDoc": "1",
+          "numDoc": "00000009",
+          "rznSocial": "AGENTE SINTETICO",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "medioPago": {
+          "$class": "MedioPago",
+          "codigo": "003",
+          "autorizacion": "AUT-0001"
+        },
+        "direccionDestino": {
+          "$class": "Address",
+          "ubigueo": "230101",
+          "departamento": "LIMA",
+          "provincia": "LIMA",
+          "distrito": "LIMA",
+          "urbanizacion": "CERCADO",
+          "direccion": "ZOFRATACNA LOTE 5",
+          "codigoPais": "PE",
+          "codLocal": "0001"
+        }
+      },
+      "calls": [
+        "getName"
+      ]
+    },
+    {
+      "id": "note-debit-detraction",
+      "description": "Nota de débito con detracción, contrato y participantes",
+      "input": {
+        "$class": "Note",
+        "ublVersion": "2.1",
+        "tipoDoc": "08",
+        "serie": "FD01",
+        "correlativo": "46",
+        "fechaEmision": {
+          "$datetime": "2024-01-31T23:30:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "client": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000002",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "tipoMoneda": "PEN",
+        "sumOtrosCargos": {
+          "$decimal": "1.00"
+        },
+        "mtoOperGravadas": {
+          "$decimal": "200.00"
+        },
+        "mtoOperInafectas": {
+          "$decimal": "0.00"
+        },
+        "mtoOperExoneradas": {
+          "$decimal": "0.00"
+        },
+        "mtoOperExportacion": {
+          "$decimal": "0.00"
+        },
+        "mtoOperGratuitas": {
+          "$decimal": "0.00"
+        },
+        "mtoIGVGratuitas": {
+          "$decimal": "0.00"
+        },
+        "mtoIGV": {
+          "$decimal": "36.00"
+        },
+        "mtoBaseIvap": {
+          "$decimal": "0.00"
+        },
+        "mtoIvap": {
+          "$decimal": "0.00"
+        },
+        "mtoBaseIsc": {
+          "$decimal": "0.00"
+        },
+        "mtoISC": {
+          "$decimal": "0.00"
+        },
+        "mtoBaseOth": {
+          "$decimal": "0.00"
+        },
+        "mtoOtrosTributos": {
+          "$decimal": "0.00"
+        },
+        "icbper": {
+          "$decimal": "1.60"
+        },
+        "totalImpuestos": {
+          "$decimal": "37.60"
+        },
+        "redondeo": {
+          "$decimal": "-0.01"
+        },
+        "mtoImpVenta": {
+          "$decimal": "237.59"
+        },
+        "details": [
+          {
+            "$class": "SaleDetail",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "2"
+            },
+            "codProducto": "P001",
+            "codProdSunat": "10000000",
+            "codProdGS1": "7750000000000",
+            "descripcion": "PRODUCTO SINTETICO P001",
+            "mtoValorUnitario": {
+              "$decimal": "50.00"
+            },
+            "cargos": [
+              {
+                "$class": "Charge",
+                "codTipo": "47",
+                "factor": {
+                  "$decimal": "0.10"
+                },
+                "monto": {
+                  "$decimal": "10.00"
+                },
+                "montoBase": {
+                  "$decimal": "100.00"
+                }
+              }
+            ],
+            "descuentos": [
+              {
+                "$class": "Charge",
+                "codTipo": "00",
+                "factor": {
+                  "$decimal": "0.05"
+                },
+                "monto": {
+                  "$decimal": "5.00"
+                },
+                "montoBase": {
+                  "$decimal": "100.00"
+                }
+              }
+            ],
+            "descuento": {
+              "$decimal": "5.00"
+            },
+            "mtoBaseIgv": {
+              "$decimal": "100.00"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18.00"
+            },
+            "igv": {
+              "$decimal": "18.00"
+            },
+            "tipAfeIgv": "10",
+            "mtoBaseIsc": {
+              "$decimal": "0.00"
+            },
+            "porcentajeIsc": {
+              "$decimal": "0.00"
+            },
+            "isc": {
+              "$decimal": "0.00"
+            },
+            "tipSisIsc": "01",
+            "mtoBaseOth": {
+              "$decimal": "0.00"
+            },
+            "porcentajeOth": {
+              "$decimal": "0.00"
+            },
+            "otroTributo": {
+              "$decimal": "0.00"
+            },
+            "icbper": {
+              "$decimal": "0.80"
+            },
+            "factorIcbper": {
+              "$decimal": "0.40"
+            },
+            "totalImpuestos": {
+              "$decimal": "18.80"
+            },
+            "mtoPrecioUnitario": {
+              "$decimal": "59.00"
+            },
+            "mtoValorVenta": {
+              "$decimal": "100.00"
+            },
+            "mtoValorGratuito": {
+              "$decimal": "0.00"
+            },
+            "atributos": [
+              {
+                "$class": "DetailAttribute",
+                "code": "5010",
+                "name": "Numero de placa",
+                "value": "ABC-123",
+                "fecInicio": {
+                  "$datetime": "2024-03-01T08:00:00-05:00",
+                  "tz": "America/Lima",
+                  "class": "DateTime"
+                },
+                "fecFin": {
+                  "$datetime": "2024-03-02T08:00:00-05:00",
+                  "tz": "America/Lima",
+                  "class": "DateTime"
+                },
+                "duracion": 2
+              }
+            ]
+          },
+          {
+            "$class": "SaleDetail",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1.5"
+            },
+            "codProducto": "P002",
+            "codProdSunat": "10000000",
+            "codProdGS1": "7750000000000",
+            "descripcion": "PRODUCTO SINTETICO P002",
+            "mtoValorUnitario": {
+              "$decimal": "50.00"
+            },
+            "cargos": [
+              {
+                "$class": "Charge",
+                "codTipo": "47",
+                "factor": {
+                  "$decimal": "0.10"
+                },
+                "monto": {
+                  "$decimal": "10.00"
+                },
+                "montoBase": {
+                  "$decimal": "100.00"
+                }
+              }
+            ],
+            "descuentos": [
+              {
+                "$class": "Charge",
+                "codTipo": "00",
+                "factor": {
+                  "$decimal": "0.05"
+                },
+                "monto": {
+                  "$decimal": "5.00"
+                },
+                "montoBase": {
+                  "$decimal": "100.00"
+                }
+              }
+            ],
+            "descuento": {
+              "$decimal": "5.00"
+            },
+            "mtoBaseIgv": {
+              "$decimal": "100.00"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18.00"
+            },
+            "igv": {
+              "$decimal": "18.00"
+            },
+            "tipAfeIgv": "10",
+            "mtoBaseIsc": {
+              "$decimal": "0.00"
+            },
+            "porcentajeIsc": {
+              "$decimal": "0.00"
+            },
+            "isc": {
+              "$decimal": "0.00"
+            },
+            "tipSisIsc": "01",
+            "mtoBaseOth": {
+              "$decimal": "0.00"
+            },
+            "porcentajeOth": {
+              "$decimal": "0.00"
+            },
+            "otroTributo": {
+              "$decimal": "0.00"
+            },
+            "icbper": {
+              "$decimal": "0.80"
+            },
+            "factorIcbper": {
+              "$decimal": "0.40"
+            },
+            "totalImpuestos": {
+              "$decimal": "18.80"
+            },
+            "mtoPrecioUnitario": {
+              "$decimal": "59.00"
+            },
+            "mtoValorVenta": {
+              "$decimal": "100.00"
+            },
+            "mtoValorGratuito": {
+              "$decimal": "0.00"
+            },
+            "atributos": [
+              {
+                "$class": "DetailAttribute",
+                "code": "5010",
+                "name": "Numero de placa",
+                "value": "ABC-123",
+                "fecInicio": {
+                  "$datetime": "2024-03-01T08:00:00-05:00",
+                  "tz": "America/Lima",
+                  "class": "DateTime"
+                },
+                "fecFin": {
+                  "$datetime": "2024-03-02T08:00:00-05:00",
+                  "tz": "America/Lima",
+                  "class": "DateTime"
+                },
+                "duracion": 2
+              }
+            ]
+          }
+        ],
+        "legends": [
+          {
+            "$class": "Legend",
+            "code": "1000",
+            "value": "SON DOSCIENTOS TREINTA Y SIETE CON 59/100 SOLES"
+          }
+        ],
+        "guias": [
+          {
+            "$class": "Document",
+            "tipoDoc": "09",
+            "nroDoc": "T001-1"
+          }
+        ],
+        "relDocs": [
+          {
+            "$class": "Document",
+            "tipoDoc": "99",
+            "nroDoc": "X-1"
+          }
+        ],
+        "compra": "OC-0001",
+        "formaPago": {
+          "$class": "FormaPagoCredito",
+          "$ctor": [
+            {
+              "$decimal": "237.59"
+            },
+            "PEN"
+          ]
+        },
+        "cuotas": [
+          {
+            "$class": "Cuota",
+            "moneda": "PEN",
+            "monto": {
+              "$decimal": "100.00"
+            },
+            "fechaPago": {
+              "$datetime": "2024-02-29T12:00:00-05:00",
+              "tz": "America/Lima",
+              "class": "DateTimeImmutable"
+            }
+          },
+          {
+            "$class": "Cuota",
+            "moneda": "PEN",
+            "monto": {
+              "$decimal": "137.59"
+            },
+            "fechaPago": {
+              "$datetime": "2024-03-31T12:00:00-05:00",
+              "tz": "America/Lima",
+              "class": "DateTimeImmutable"
+            }
+          }
+        ],
+        "codMotivo": "02",
+        "desMotivo": "AUMENTO EN EL VALOR",
+        "tipDocAfectado": "01",
+        "numDocfectado": "F001-123",
+        "detraccion": {
+          "$class": "Detraction",
+          "percent": {
+            "$decimal": "4.00"
+          },
+          "mount": {
+            "$decimal": "40.00"
+          },
+          "ctaBanco": "00-000-000000",
+          "codMedioPago": "001",
+          "codBienDetraccion": "027"
+        },
+        "contrato": {
+          "$class": "Contrato",
+          "tipo": "01",
+          "numero": "CT-2024-001",
+          "descripcion": "CONSORCIO SINTETICO",
+          "porcentaje": {
+            "$decimal": "40.00"
+          }
+        },
+        "participantes": [
+          {
+            "$class": "Client",
+            "tipoDoc": "6",
+            "numDoc": "20000000004",
+            "rznSocial": "SOCIO SINTETICO",
+            "address": {
+              "$class": "Address",
+              "ubigueo": "150122",
+              "departamento": "LIMA",
+              "provincia": "LIMA",
+              "distrito": "LIMA",
+              "urbanizacion": "CERCADO",
+              "direccion": "CALLE PRUEBA 456",
+              "codigoPais": "PE",
+              "codLocal": "0001"
+            },
+            "email": "cliente@example.test",
+            "telephone": "999000000",
+            "nombreComercial": "SOCIO"
+          }
+        ]
+      },
+      "calls": [
+        "getName"
+      ]
+    },
+    {
+      "id": "contrato-empty",
+      "description": "Contrato vacío",
+      "input": {
+        "$class": "Contrato"
+      }
+    },
+    {
+      "id": "medio-pago-empty",
+      "description": "MedioPago vacío",
+      "input": {
+        "$class": "MedioPago"
+      }
+    },
+    {
+      "id": "transporte-carga-empty",
+      "description": "TransporteCarga vacío",
+      "input": {
+        "$class": "TransporteCarga"
+      }
+    },
+    {
+      "id": "tramo-transporte-empty",
+      "description": "TramoTransporte vacío",
+      "input": {
+        "$class": "TramoTransporte"
+      }
+    },
+    {
+      "id": "vehiculo-transporte-empty",
+      "description": "VehiculoTransporte vacío",
+      "input": {
+        "$class": "VehiculoTransporte"
+      }
+    },
+    {
+      "id": "vehiculo-transporte-full",
+      "description": "VehiculoTransporte con retorno vacío",
+      "input": {
+        "$class": "VehiculoTransporte",
+        "configuracion": "T3S3",
+        "cargaUtil": {
+          "$decimal": "30.00"
+        },
+        "cargaEfectiva": {
+          "$decimal": "28.50"
+        },
+        "valorReferencialTm": {
+          "$decimal": "45.20"
+        },
+        "retornoVacio": true
+      }
+    },
+    {
+      "id": "detail-attribute-v55",
+      "description": "DetailAttribute con hora de inicio, cantidad y unidad",
+      "input": {
+        "$class": "DetailAttribute",
+        "code": "4008",
+        "name": "Hora de inicio del servicio",
+        "value": "SERVICIO",
+        "horaInicio": {
+          "$datetime": "2024-03-01T14:30:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTime"
+        },
+        "cantidad": {
+          "$decimal": "3"
+        },
+        "unidad": "DAY"
       }
     }
   ]

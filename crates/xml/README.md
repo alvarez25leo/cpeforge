@@ -15,10 +15,10 @@ fechas nulas.
 
 ## Seguridad e integridad del XML
 
-- Con `Autoescape::Html` (valor por defecto) los textos se escapan como
-  `htmlspecialchars(ENT_QUOTES)`. Con `Autoescape::Disabled` (el modo que usa
-  la fachada `cpeforge`) se insertan tal cual: un `&` o `<` produce XML mal
-  formado, así que esos textos deben llegar ya escapados. Son las dos únicas
+- Con `Autoescape::Html` (valor por defecto, también en las fachadas `See` y
+  `Api` de `cpeforge`) `& < > " '` se escriben como `&amp;`, `&lt;`, `&gt;`, `&quot;` y `&#039;`. Con `Autoescape::Disabled` se insertan tal
+  cual: un `&` o `<` produce XML mal formado, así que esos textos deben
+  llegar ya escapados. Son las dos únicas
   estrategias (contrato del crate): un XML UBL no contiene JavaScript, CSS ni
   URL que necesiten otro escape, así que no se añadirán `js`, `css` ni `url`.
 - Los textos impresos dentro de `<![CDATA[…]]>` (descripciones, razones
@@ -27,7 +27,8 @@ fechas nulas.
   conserva el texto, sin permitir inyectar elementos UBL. `tests/injection.rs`
   lo comprueba en todos los comprobantes.
 - Los importes son `Decimal` exactos; no se usa `float`.
-- La firma se referencia como `#CPEFORGE-SIGN` en `cac:Signature`.
+- La firma se referencia como `#CPEForgeSign` en `cac:Signature`, el mismo
+  `Id` de la `ds:Signature`.
 
 ## Conformidad SUNAT
 
@@ -61,10 +62,30 @@ fechas nulas.
   viaje en `Despatch/Instructions`, origen en `Despatch/DespatchAddress`
   (ubigeos con `PE:INEI`) y un `DeliveryTerms` por valor referencial
   (`01` servicio, `02` carga efectiva, `03` carga útil nominal), en soles.
-  Cada parte sale solo si tiene datos; las notas no la emiten. Los tramos y
-  los vehículos (datos 119 a 128) no están soportados. Validado con
+  Cada parte sale solo si tiene datos; las notas no la emiten. Validado con
   `xmllint` en `tests/cargo_transport.rs` y aceptado por SUNAT beta, que
-  rechaza la misma factura sin esos datos (3116).
+  rechaza la misma factura sin esos datos (3116). Los tramos
+  (`CargoTransport::tramos`, datos 119 a 128) van en
+  `Shipment/Consignment`: ubigeos de partida y llegada, descripción y valores
+  de carga efectiva y nominal; cada vehículo (`TransportHandlingUnit`) lleva
+  su configuración, la carga útil y efectiva en toneladas
+  (`MeasurementDimension` `01` y `02`), el valor referencial por TM y el
+  indicador de retorno vacío. Los tramos validan contra el XSD
+  (`tests/schema.rs`); aún no se enviaron a SUNAT beta.
+- Factura UBL 2.1 con los datos del anexo N.º 9-A que se agregaron en esta
+  versión: contrato de colaboración (`BaseSale::contrato`, en
+  `ContractDocumentReference`) y otros participantes
+  (`BaseSale::participantes`, `ShareholderParty` del adquirente), agente de
+  ventas (`Invoice::agente_ventas`, `AgentParty` del emisor), incoterm
+  (`DeliveryTerms`), medio de pago con su autorización (`Invoice::medio_pago`,
+  `PaymentMeans/PaymentID`) y dirección de destino del adquirente
+  (`PhysicalLocation`). Las notas 2.1 escriben contrato y participantes, y
+  la nota de débito, la detracción. En las líneas: código GTIN con
+  `schemeID` según su longitud (8, 12, 13 o 14), tributo `9996` para las
+  afectaciones 17 y 40 gratuitas, unidad `NIU` en la base del ICBPER,
+  porcentajes con hasta 5 decimales y, en los atributos del ítem, cantidad
+  (`ValueQuantity`) y hora de inicio (`StartTime`). Las partes vacías de un
+  domicilio no se escriben.
 - Resumen diario con las reglas SUNAT vigentes desde el 01/01/2027
   (R. S. 000048-2026/SUNAT): las operaciones gratuitas se informan
   desagregadas en `SummaryDetail` (`mto_oper_gratuitas_gravadas`,
@@ -84,6 +105,19 @@ fechas nulas.
   `cac:AccountingCustomerParty` solo si no está vacío.
   `sunat_2027_issues` informa `InvalidCustomerName` (2022) si no tiene entre
   3 y 250 caracteres, es solo espacios o lleva tabulaciones o saltos de línea.
+  Sin tipo ni número de documento del adquirente no se escribe
+  `cac:AccountingCustomerParty`.
+- `SummaryDetail::gratuitas` (`SummaryGratuitas`) agrupa las gratuitas del
+  resumen y tiene prioridad sobre los campos sueltos
+  `mto_oper_gratuitas_*`/`mto_igv_gratuitas`, que se conservan por
+  compatibilidad. El bloque `9996` se escribe solo con IGV gratuito distinto
+  de cero; unas gratuitas gravadas sin IGV no lo escriben y
+  `sunat_2027_issues` lo informa (4019).
+- Retención y percepción: `redondeo` (entre -1 y 1, regla 3303) se escribe
+  como `cbc:PayableRoundingAmount` en soles después del total. El XSD
+  2.3.0 todavía no define ese elemento, así que ese XML no valida contra él.
+  El receptor lleva nombre comercial (`PartyName`) y domicilio
+  (`PostalAddress`) si tiene datos.
 - Nota de débito por penalidades (motivo `13` del catálogo 10, desde 2027) sin
   documento modificado: no escribe `cac:BillingReference` (2524) y usa `-`
   como `cbc:ReferenceID`. Las demás notas no cambian. Validado con `xmllint`
@@ -96,8 +130,9 @@ fechas nulas.
   - los importes con límite de decimales desde `1e14` no se rellenan con
     ceros (`1000000000000000`, no `1000000000000000.0000000000`, que supera
     la precisión de `xsd:decimal` en libxml2);
-  - un cargo o descuento sin factor omite `cbc:MultiplierFactorNumeric` en
-    vez de dejarlo vacío;
+  - una percepción de la factura sin porcentaje omite
+    `cbc:MultiplierFactorNumeric` en vez de dejarlo vacío (en cargos y
+    descuentos sin factor el elemento tampoco se escribe);
   - una retención o percepción con más de un pago o cobro en un comprobante
     relacionado devuelve `XmlError::MultiplePayments`: el esquema admite un
     `cac:Payment` por comprobante, así que cada pago se informa como un

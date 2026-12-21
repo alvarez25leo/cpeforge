@@ -8,7 +8,10 @@ use cpeforge_core::model::response::StatusResult;
 use cpeforge_gre_api::{HttpTransport, Secret};
 use cpeforge_ws::WsError;
 use cpeforge_ws::cdr::resolve_type_and_filename;
-use cpeforge_ws::services::{BillSender, ExtService, SummarySender, fault_code_digits};
+use cpeforge_ws::services::{
+    BillSender, ExtService, SummarySender, UNAUTHORIZED_CODE, UNAUTHORIZED_MSG, fault_code_digits,
+    is_unauthorized_fault,
+};
 use cpeforge_ws::soap::{SoapClient, SoapStatus, WsClient};
 use cpeforge_ws::zip::ZipTime;
 use cpeforge_xml::RenderOptions;
@@ -59,6 +62,11 @@ struct ProviderClient<T> {
 impl<T: HttpTransport> ProviderClient<T> {
     /// `getErrorByCode` con proveedor: si el código tiene descripción, esa es
     /// el mensaje (sin `detail`); si no, `ws` arma el mensaje como sin proveedor.
+    ///
+    /// El fault de un HTTP 401 ([`is_unauthorized_fault`]) es siempre
+    /// [`UNAUTHORIZED_CODE`] sin `detail`: con la descripción del catálogo
+    /// para ese código o, si no hay catálogo o la descripción es vacía,
+    /// [`UNAUTHORIZED_MSG`].
     fn map_fault(&self, error: WsError) -> WsError {
         let WsError::SoapFault {
             code,
@@ -68,14 +76,17 @@ impl<T: HttpTransport> ProviderClient<T> {
         else {
             return error;
         };
+        if is_unauthorized_fault(&code, &message) {
+            return WsError::SoapFault {
+                code: UNAUTHORIZED_CODE.to_owned(),
+                message: self
+                    .describe(UNAUTHORIZED_CODE)
+                    .unwrap_or_else(|| UNAUTHORIZED_MSG.to_owned()),
+                detail: None,
+            };
+        }
         let digits = fault_code_digits(&code, &message);
-        let translated = digits.as_deref().and_then(|digits| {
-            self.provider
-                .as_ref()
-                .and_then(|provider| provider.get_value(digits))
-                // "" y "0" no sustituyen al faultstring (regla de la referencia).
-                .filter(|text| !text.is_empty() && text != "0")
-        });
+        let translated = digits.as_deref().and_then(|digits| self.describe(digits));
         match (digits, translated) {
             (Some(digits), Some(translated)) => WsError::SoapFault {
                 code: digits,
@@ -88,6 +99,17 @@ impl<T: HttpTransport> ProviderClient<T> {
                 detail,
             },
         }
+    }
+}
+
+impl<T> ProviderClient<T> {
+    /// Descripción del catálogo para `code`. `""` y `"0"` cuentan como sin
+    /// descripción (regla de la referencia).
+    fn describe(&self, code: &str) -> Option<String> {
+        self.provider
+            .as_ref()
+            .and_then(|provider| provider.get_value(code))
+            .filter(|text| !text.is_empty() && text != "0")
     }
 }
 
@@ -185,7 +207,7 @@ impl<T> std::fmt::Debug for See<T> {
 }
 
 impl<T: HttpTransport + Clone + 'static> See<T> {
-    /// Construye la fachada sin escape automático y con el endpoint SOAP beta.
+    /// Construye la fachada con escape `html` y el endpoint SOAP beta.
     #[must_use]
     pub fn new(transport: T) -> Self {
         let signer = Arc::new(RwLock::new(SignedXml::new()));

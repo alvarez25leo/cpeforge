@@ -38,8 +38,8 @@ use base64::engine::general_purpose::STANDARD;
 use cpeforge_core::model::client::Client;
 use cpeforge_core::model::company::{Address, Company};
 use cpeforge_core::model::despatch::{
-    AdditionalDoc, Despatch, DespatchDetail, Direction, Driver, Puerto, Shipment, Transportist,
-    Vehicle,
+    AdditionalDoc, Autorizacion, Contenedor, Despatch, DespatchDetail, Direction, Driver, Puerto,
+    Shipment, Transportist, Vehicle,
 };
 use cpeforge_core::model::perception::{Perception, PerceptionDetail};
 use cpeforge_core::model::response::{
@@ -48,10 +48,11 @@ use cpeforge_core::model::response::{
 };
 use cpeforge_core::model::retention::{Exchange, Payment, Retention, RetentionDetail};
 use cpeforge_core::model::sale::{
-    BaseSale, Charge, Cuota, DetailAttribute, Detraction, EmbededDespatch, Invoice, Legend, Note,
-    PaymentTerms, Prepayment, Receipt, RelatedDocument, SaleDetail, SalePerception,
+    BaseSale, CargoTransport, Charge, Contrato, Cuota, DetailAttribute, Detraction,
+    EmbededDespatch, Invoice, Legend, MedioPago, Note, PaymentTerms, Prepayment, Receipt,
+    RelatedDocument, SaleDetail, SalePerception, TramoTransporte, VehiculoTransporte,
 };
-use cpeforge_core::model::summary::{Summary, SummaryDetail, SummaryPerception};
+use cpeforge_core::model::summary::{Summary, SummaryDetail, SummaryGratuitas, SummaryPerception};
 use cpeforge_core::model::voided::{Reversion, Voided, VoidedDetail};
 use cpeforge_core::service::{BasicToken, InvalidServiceResponse};
 use cpeforge_core::{CoreError, Decimal, Document, Zoned};
@@ -176,6 +177,11 @@ fn run_case(
         "Legend" => run_root::<Legend, _>(value, calls, none),
         "Prepayment" => run_root::<Prepayment, _>(value, calls, none),
         "SalePerception" => run_root::<SalePerception, _>(value, calls, none),
+        "Contrato" => run_root::<Contrato, _>(value, calls, none),
+        "MedioPago" => run_root::<MedioPago, _>(value, calls, none),
+        "TransporteCarga" => run_root::<CargoTransport, _>(value, calls, none),
+        "TramoTransporte" => run_root::<TramoTransporte, _>(value, calls, none),
+        "VehiculoTransporte" => run_root::<VehiculoTransporte, _>(value, calls, none),
         "PaymentTerms" | "FormaPagoContado" | "FormaPagoCredito" => {
             run_root::<PaymentTerms, _>(value, calls, none)
         }
@@ -192,6 +198,8 @@ fn run_case(
         "Shipment" => run_root::<Shipment, _>(value, calls, none),
         "Transportist" => run_root::<Transportist, _>(value, calls, none),
         "Vehicle" => run_root::<Vehicle, _>(value, calls, none),
+        "Autorizacion" => run_root::<Autorizacion, _>(value, calls, none),
+        "Contenedor" => run_root::<Contenedor, _>(value, calls, none),
         "Retention" => run_root::<Retention, _>(value, calls, document_call),
         "RetentionDetail" => run_root::<RetentionDetail, _>(value, calls, none),
         "Payment" => run_root::<Payment, _>(value, calls, none),
@@ -210,6 +218,7 @@ fn run_case(
         }
         "SummaryDetail" => run_root::<SummaryDetail, _>(value, calls, none),
         "SummaryPerception" => run_root::<SummaryPerception, _>(value, calls, none),
+        "SummaryGratuitas" => run_root::<SummaryGratuitas, _>(value, calls, none),
         "Voided" => {
             run_root::<Voided, _>(value, calls, |voided: &Voided, method: &str| match method {
                 "getXmlId" => Some(voided.xml_id().map(Value::String)),

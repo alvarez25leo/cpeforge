@@ -360,7 +360,7 @@ def sale_cases() -> list[dict]:
             obj("Receipt", person=obj("Company")),
             name,
         ),
-        case("sale-detail-defaults", "SaleDetail: factorIcbper=0.3 por defecto", obj("SaleDetail")),
+        case("sale-detail-defaults", "SaleDetail: factorIcbper=0.5 por defecto", obj("SaleDetail")),
         case("sale-detail-null-factor", "factorIcbper puede ponerse en null", obj("SaleDetail", factorIcbper=None)),
         case("detail-attribute-empty", "DetailAttribute vacío", obj("DetailAttribute")),
         case(
@@ -385,7 +385,97 @@ def sale_cases() -> list[dict]:
         ),
         case("forma-pago-credito-full", "FormaPagoCredito con monto y moneda", obj("FormaPagoCredito", [dec("1500.75"), "USD"])),
         case("forma-pago-credito-monto-only", "FormaPagoCredito solo con monto", obj("FormaPagoCredito", [dec("10")])),
+        case("invoice-v55-full", "Factura con contrato, participantes, agente, incoterm, medio de pago y transporte de carga", invoice_v55(), name),
+        case(
+            "note-debit-detraction",
+            "Nota de débito con detracción, contrato y participantes",
+            obj(
+                "Note",
+                **{
+                    **sale_base_fields("08", "FD01", "46"),
+                    "codMotivo": "02",
+                    "desMotivo": "AUMENTO EN EL VALOR",
+                    "tipDocAfectado": "01",
+                    "numDocfectado": "F001-123",
+                    "detraccion": obj("Detraction", percent=dec("4.00"), mount=dec("40.00"), ctaBanco="00-000-000000", codMedioPago="001", codBienDetraccion="027"),
+                    "contrato": contrato(),
+                    "participantes": [client(tipoDoc="6", numDoc="20000000004", rznSocial="SOCIO SINTETICO", nombreComercial="SOCIO")],
+                },
+            ),
+            name,
+        ),
+        case("contrato-empty", "Contrato vacío", obj("Contrato")),
+        case("medio-pago-empty", "MedioPago vacío", obj("MedioPago")),
+        case("transporte-carga-empty", "TransporteCarga vacío", obj("TransporteCarga")),
+        case("tramo-transporte-empty", "TramoTransporte vacío", obj("TramoTransporte")),
+        case("vehiculo-transporte-empty", "VehiculoTransporte vacío", obj("VehiculoTransporte")),
+        case("vehiculo-transporte-full", "VehiculoTransporte con retorno vacío", vehiculo_transporte()),
+        case("detail-attribute-v55", "DetailAttribute con hora de inicio, cantidad y unidad", attribute_v55()),
     ]
+
+
+def contrato() -> dict:
+    return obj("Contrato", tipo="01", numero="CT-2024-001", descripcion="CONSORCIO SINTETICO", porcentaje=dec("40.00"))
+
+
+def vehiculo_transporte() -> dict:
+    return obj(
+        "VehiculoTransporte",
+        configuracion="T3S3",
+        cargaUtil=dec("30.00"),
+        cargaEfectiva=dec("28.50"),
+        valorReferencialTm=dec("45.20"),
+        retornoVacio=True,
+    )
+
+
+def attribute_v55() -> dict:
+    return obj(
+        "DetailAttribute",
+        code="4008",
+        name="Hora de inicio del servicio",
+        value="SERVICIO",
+        horaInicio=dt("2024-03-01T14:30:00-05:00", cls="DateTime"),
+        cantidad=dec("3"),
+        unidad="DAY",
+    )
+
+
+def invoice_v55() -> dict:
+    fields = sale_base_fields("01", "F001", "200")
+    transporte = obj(
+        "TransporteCarga",
+        origen=address(ubigueo="150101", direccion="AV. ORIGEN 1"),
+        destino=address(ubigueo="040101", direccion="AV. DESTINO 2"),
+        detalleViaje="CARGA GENERAL",
+        valorReferencial=dec("1100.00"),
+        valorCargaEfectiva=dec("1050.00"),
+        valorCargaUtil=dec("1200.00"),
+        tramos=[
+            obj(
+                "TramoTransporte",
+                id="1",
+                ubigeoOrigen="150101",
+                ubigeoDestino="040101",
+                descripcion="LIMA - AREQUIPA",
+                valorCargaEfectiva=dec("500.00"),
+                valorCargaNominal=dec("600.00"),
+                vehiculos=[vehiculo_transporte()],
+            )
+        ],
+    )
+    fields.update(
+        tipoOperacion="1004",
+        details=[sale_detail("S001", transporteCarga=transporte, atributos=[attribute_v55()])],
+        contrato=contrato(),
+        participantes=[client(tipoDoc="6", numDoc="20000000004", rznSocial="SOCIO SINTETICO")],
+        incoterm="FOB",
+        agenteVentas=client(tipoDoc="1", numDoc="00000009", rznSocial="AGENTE SINTETICO"),
+        medioPago=obj("MedioPago", codigo="003", autorizacion="AUT-0001"),
+        direccionDestino=address(ubigueo="230101", direccion="ZOFRATACNA LOTE 5"),
+        client=client(nombreComercial="CLIENTE COMERCIAL"),
+    )
+    return obj("Invoice", **fields)
 
 
 # --------------------------------------------------------------------------
@@ -491,6 +581,22 @@ def despatch_cases() -> list[dict]:
         case("puerto-empty", "Puerto vacío", obj("Puerto")),
         case("transportist-empty", "Transportist vacío", obj("Transportist")),
         case("despatch-detail-empty", "DespatchDetail vacío", obj("DespatchDetail")),
+        case(
+            "shipment-v55",
+            "Shipment con autorizaciones, contenedores con precinto y georreferencia",
+            obj(
+                "Shipment",
+                codTraslado="01",
+                autorizacion=obj("Autorizacion", numero="AUT-REM-1", codEmisor="06"),
+                contenedores=["CONT-1", obj("Contenedor", numero="CONT-2", precinto="PREC-2")],
+                transportista=obj("Transportist", tipoDoc="6", numDoc="20000000003", rznSocial="TRANSPORTES", autorizacion=obj("Autorizacion", numero="AUT-TRA-1", codEmisor="07")),
+                llegada=obj("Direction", ["150101", "AV. LLEGADA 1"], latitud=dec("-12.04637400"), longitud=dec("-77.04279300")),
+                partida=obj("Direction", ["150203", "AV. PARTIDA 2"], latitud=dec("0"), longitud=dec("-77.1")),
+            ),
+        ),
+        case("autorizacion-empty", "Autorizacion vacía", obj("Autorizacion")),
+        case("contenedor-empty", "Contenedor vacío", obj("Contenedor")),
+        case("despatch-detail-gtin", "DespatchDetail con código GS1", obj("DespatchDetail", codigo="P1", codProdGS1="77500000000001", cantidad=dec("2"), unidad="NIU", descripcion="PRODUCTO")),
         case(
             "additional-doc-full",
             "AdditionalDoc completo",
@@ -600,6 +706,32 @@ def summary_cases() -> list[dict]:
         ),
         case("summary-detail-empty", "SummaryDetail vacío", obj("SummaryDetail")),
         case("summary-detail-full", "SummaryDetail completo", summary_detail()),
+        case(
+            "summary-detail-v55",
+            "SummaryDetail con nombre del adquirente y gratuitas desagregadas",
+            obj(
+                "SummaryDetail",
+                tipoDoc="03",
+                serieNro="B001-9",
+                estado="1",
+                clienteTipo="1",
+                clienteNro="00000001",
+                clienteNombre="CLIENTE BOLETA",
+                total=dec("118.00"),
+                mtoOperGravadas=dec("100.00"),
+                mtoIGV=dec("18.00"),
+                porcentajeIgv=dec("18.00"),
+                gratuitas=obj(
+                    "SummaryGratuitas",
+                    mtoGravadas=dec("50.00"),
+                    mtoExoneradas=dec("5.00"),
+                    mtoInafectas=dec("3.00"),
+                    mtoExportacion=dec("0.00"),
+                    mtoIgv=dec("9.00"),
+                ),
+            ),
+        ),
+        case("summary-gratuitas-empty", "SummaryGratuitas vacía", obj("SummaryGratuitas")),
         case("summary-perception-empty", "SummaryPerception vacía", obj("SummaryPerception")),
     ]
     for key, desc, instant, tz, cls in SUMMARY_DATES:
@@ -751,6 +883,7 @@ def retention_perception_cases() -> list[dict]:
     return [
         case("retention-empty", "Retention vacía", obj("Retention")),
         case("retention-full", "Retención completa: nombre con tipo 20", retention_full(), name),
+        case("retention-redondeo", "Retención con redondeo y proveedor con nombre comercial", retention_full(redondeo=dec("-0.05"), proveedor=client(nombreComercial="PROVEEDOR")), name),
         case("retention-name-no-company", "getName sin company falla", obj("Retention", serie="R001"), name),
         case("retention-name-null-parts", "Partes nulas del nombre", obj("Retention", company=obj("Company")), name),
         case("retention-detail-empty", "RetentionDetail vacío", obj("RetentionDetail")),
@@ -759,6 +892,7 @@ def retention_perception_cases() -> list[dict]:
         case("exchange-empty", "Exchange vacío", obj("Exchange")),
         case("perception-empty", "Perception vacía", obj("Perception")),
         case("perception-full", "Percepción completa: nombre con tipo 40", perception_full(), name),
+        case("perception-redondeo", "Percepción con redondeo", perception_full(redondeo=dec("0.04")), name),
         case(
             "perception-exceptional",
             "Percepción de emisión excepcional con cobro numerado",

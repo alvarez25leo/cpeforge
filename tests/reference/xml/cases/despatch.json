@@ -4065,6 +4065,1192 @@
       }
     },
     {
+      "id": "desp2022-v55-default",
+      "description": "Guía 2022: autorizaciones, contenedores con precinto, coordenadas y GTIN [default]",
+      "builder": "DespatchBuilder",
+      "options": {},
+      "input": {
+        "$class": "Despatch",
+        "version": "2022",
+        "tipoDoc": "09",
+        "serie": "T001",
+        "correlativo": "12",
+        "observacion": "Guía sintética",
+        "fechaEmision": {
+          "$datetime": "2024-06-15T10:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "destinatario": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000002",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "tercero": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000004",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "comprador": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000005",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "envio": {
+          "$class": "Shipment",
+          "codTraslado": "01",
+          "desTraslado": "VENTA",
+          "sustentoPeso": "Sustento",
+          "indTransbordo": false,
+          "indicadores": [
+            "SUNAT_Envio_IndicadorTrasladoVehiculoM1L"
+          ],
+          "pesoItems": {
+            "$decimal": "10.5"
+          },
+          "pesoTotal": {
+            "$decimal": "12.500"
+          },
+          "undPesoTotal": "KGM",
+          "numBultos": 3,
+          "modTraslado": "02",
+          "fecTraslado": {
+            "$datetime": "2024-12-31T23:59:59-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "fecEntregaBienes": {
+            "$datetime": "2025-01-01T08:00:00-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "numContenedor": "CONT-1",
+          "contenedores": [
+            "CONT-1",
+            {
+              "$class": "Contenedor",
+              "numero": "CONT-2",
+              "precinto": "PREC-2"
+            },
+            {
+              "$class": "Contenedor",
+              "numero": "CONT-3"
+            }
+          ],
+          "codPuerto": "PECLL",
+          "puerto": {
+            "$class": "Puerto",
+            "codigo": "PECLL",
+            "nombre": "CALLAO"
+          },
+          "aeropuerto": {
+            "$class": "Puerto",
+            "codigo": "LIM",
+            "nombre": "JORGE CHAVEZ"
+          },
+          "transportista": {
+            "$class": "Transportist",
+            "tipoDoc": "6",
+            "numDoc": "20000000003",
+            "rznSocial": "TRANSPORTES",
+            "nroMtc": "",
+            "autorizacion": {
+              "$class": "Autorizacion",
+              "numero": "AUT-TRA-1",
+              "codEmisor": "07"
+            }
+          },
+          "vehiculo": {
+            "$class": "Vehicle",
+            "placa": "ABC-123",
+            "nroCirculacion": "CIRC-ABC-123",
+            "codEmisor": "MTC",
+            "nroAutorizacion": "AUT-ABC-123",
+            "secundarios": [
+              {
+                "$class": "Vehicle",
+                "placa": "DEF-456",
+                "nroCirculacion": "CIRC-DEF-456",
+                "codEmisor": "MTC",
+                "nroAutorizacion": "AUT-DEF-456",
+                "secundarios": [
+                  {
+                    "$class": "Vehicle",
+                    "placa": "GHI-789",
+                    "nroCirculacion": "CIRC-GHI-789",
+                    "codEmisor": "MTC",
+                    "nroAutorizacion": "AUT-GHI-789"
+                  }
+                ]
+              }
+            ]
+          },
+          "choferes": [
+            {
+              "$class": "Driver",
+              "tipo": "Principal",
+              "tipoDoc": "1",
+              "nroDoc": "00000002",
+              "nombres": "JUAN",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000002"
+            },
+            {
+              "$class": "Driver",
+              "tipo": "Secundario",
+              "tipoDoc": "1",
+              "nroDoc": "00000003",
+              "nombres": "ANA",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000003"
+            }
+          ],
+          "llegada": {
+            "$class": "Direction",
+            "$ctor": [
+              "150101",
+              "AV. LLEGADA 1"
+            ],
+            "latitud": {
+              "$decimal": "0"
+            },
+            "longitud": null
+          },
+          "partida": {
+            "$class": "Direction",
+            "$ctor": [
+              "150203",
+              "AV. PARTIDA 2"
+            ],
+            "latitud": {
+              "$decimal": "-12.046374123"
+            },
+            "longitud": {
+              "$decimal": "-77.042793"
+            }
+          },
+          "autorizacion": {
+            "$class": "Autorizacion",
+            "numero": "AUT-REM-1",
+            "codEmisor": "06"
+          }
+        },
+        "docBaja": {
+          "$class": "Document",
+          "tipoDoc": "09",
+          "nroDoc": "T001-1"
+        },
+        "relDoc": {
+          "$class": "Document",
+          "tipoDoc": "01",
+          "nroDoc": "F001-1"
+        },
+        "addDocs": [
+          {
+            "$class": "AdditionalDoc",
+            "tipoDesc": "Factura",
+            "tipo": "01",
+            "nro": "F001-1",
+            "emisor": "20000000001"
+          }
+        ],
+        "details": [
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G7",
+            "codProdGS1": "7777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G8",
+            "codProdGS1": "77777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G12",
+            "codProdGS1": "777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G13",
+            "codProdGS1": "7777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G14",
+            "codProdGS1": "77777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "desp2022-v55-cpeforge",
+      "description": "Guía 2022: autorizaciones, contenedores con precinto, coordenadas y GTIN [cpeforge]",
+      "builder": "DespatchBuilder",
+      "options": {
+        "autoescape": false
+      },
+      "input": {
+        "$class": "Despatch",
+        "version": "2022",
+        "tipoDoc": "09",
+        "serie": "T001",
+        "correlativo": "12",
+        "observacion": "Guía sintética",
+        "fechaEmision": {
+          "$datetime": "2024-06-15T10:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "destinatario": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000002",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "tercero": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000004",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "comprador": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000005",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "envio": {
+          "$class": "Shipment",
+          "codTraslado": "01",
+          "desTraslado": "VENTA",
+          "sustentoPeso": "Sustento",
+          "indTransbordo": false,
+          "indicadores": [
+            "SUNAT_Envio_IndicadorTrasladoVehiculoM1L"
+          ],
+          "pesoItems": {
+            "$decimal": "10.5"
+          },
+          "pesoTotal": {
+            "$decimal": "12.500"
+          },
+          "undPesoTotal": "KGM",
+          "numBultos": 3,
+          "modTraslado": "02",
+          "fecTraslado": {
+            "$datetime": "2024-12-31T23:59:59-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "fecEntregaBienes": {
+            "$datetime": "2025-01-01T08:00:00-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "numContenedor": "CONT-1",
+          "contenedores": [
+            "CONT-1",
+            {
+              "$class": "Contenedor",
+              "numero": "CONT-2",
+              "precinto": "PREC-2"
+            },
+            {
+              "$class": "Contenedor",
+              "numero": "CONT-3"
+            }
+          ],
+          "codPuerto": "PECLL",
+          "puerto": {
+            "$class": "Puerto",
+            "codigo": "PECLL",
+            "nombre": "CALLAO"
+          },
+          "aeropuerto": {
+            "$class": "Puerto",
+            "codigo": "LIM",
+            "nombre": "JORGE CHAVEZ"
+          },
+          "transportista": {
+            "$class": "Transportist",
+            "tipoDoc": "6",
+            "numDoc": "20000000003",
+            "rznSocial": "TRANSPORTES",
+            "nroMtc": "",
+            "autorizacion": {
+              "$class": "Autorizacion",
+              "numero": "AUT-TRA-1",
+              "codEmisor": "07"
+            }
+          },
+          "vehiculo": {
+            "$class": "Vehicle",
+            "placa": "ABC-123",
+            "nroCirculacion": "CIRC-ABC-123",
+            "codEmisor": "MTC",
+            "nroAutorizacion": "AUT-ABC-123",
+            "secundarios": [
+              {
+                "$class": "Vehicle",
+                "placa": "DEF-456",
+                "nroCirculacion": "CIRC-DEF-456",
+                "codEmisor": "MTC",
+                "nroAutorizacion": "AUT-DEF-456",
+                "secundarios": [
+                  {
+                    "$class": "Vehicle",
+                    "placa": "GHI-789",
+                    "nroCirculacion": "CIRC-GHI-789",
+                    "codEmisor": "MTC",
+                    "nroAutorizacion": "AUT-GHI-789"
+                  }
+                ]
+              }
+            ]
+          },
+          "choferes": [
+            {
+              "$class": "Driver",
+              "tipo": "Principal",
+              "tipoDoc": "1",
+              "nroDoc": "00000002",
+              "nombres": "JUAN",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000002"
+            },
+            {
+              "$class": "Driver",
+              "tipo": "Secundario",
+              "tipoDoc": "1",
+              "nroDoc": "00000003",
+              "nombres": "ANA",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000003"
+            }
+          ],
+          "llegada": {
+            "$class": "Direction",
+            "$ctor": [
+              "150101",
+              "AV. LLEGADA 1"
+            ],
+            "latitud": {
+              "$decimal": "0"
+            },
+            "longitud": null
+          },
+          "partida": {
+            "$class": "Direction",
+            "$ctor": [
+              "150203",
+              "AV. PARTIDA 2"
+            ],
+            "latitud": {
+              "$decimal": "-12.046374123"
+            },
+            "longitud": {
+              "$decimal": "-77.042793"
+            }
+          },
+          "autorizacion": {
+            "$class": "Autorizacion",
+            "numero": "AUT-REM-1",
+            "codEmisor": "06"
+          }
+        },
+        "docBaja": {
+          "$class": "Document",
+          "tipoDoc": "09",
+          "nroDoc": "T001-1"
+        },
+        "relDoc": {
+          "$class": "Document",
+          "tipoDoc": "01",
+          "nroDoc": "F001-1"
+        },
+        "addDocs": [
+          {
+            "$class": "AdditionalDoc",
+            "tipoDesc": "Factura",
+            "tipo": "01",
+            "nro": "F001-1",
+            "emisor": "20000000001"
+          }
+        ],
+        "details": [
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G7",
+            "codProdGS1": "7777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G8",
+            "codProdGS1": "77777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G12",
+            "codProdGS1": "777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G13",
+            "codProdGS1": "7777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G14",
+            "codProdGS1": "77777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "desp2022-v55-tests",
+      "description": "Guía 2022: autorizaciones, contenedores con precinto, coordenadas y GTIN [tests]",
+      "builder": "DespatchBuilder",
+      "options": {
+        "cache": false,
+        "strict_variables": true,
+        "autoescape": false
+      },
+      "input": {
+        "$class": "Despatch",
+        "version": "2022",
+        "tipoDoc": "09",
+        "serie": "T001",
+        "correlativo": "12",
+        "observacion": "Guía sintética",
+        "fechaEmision": {
+          "$datetime": "2024-06-15T10:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "destinatario": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000002",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "tercero": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000004",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "comprador": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000005",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "envio": {
+          "$class": "Shipment",
+          "codTraslado": "01",
+          "desTraslado": "VENTA",
+          "sustentoPeso": "Sustento",
+          "indTransbordo": false,
+          "indicadores": [
+            "SUNAT_Envio_IndicadorTrasladoVehiculoM1L"
+          ],
+          "pesoItems": {
+            "$decimal": "10.5"
+          },
+          "pesoTotal": {
+            "$decimal": "12.500"
+          },
+          "undPesoTotal": "KGM",
+          "numBultos": 3,
+          "modTraslado": "02",
+          "fecTraslado": {
+            "$datetime": "2024-12-31T23:59:59-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "fecEntregaBienes": {
+            "$datetime": "2025-01-01T08:00:00-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "numContenedor": "CONT-1",
+          "contenedores": [
+            "CONT-1",
+            {
+              "$class": "Contenedor",
+              "numero": "CONT-2",
+              "precinto": "PREC-2"
+            },
+            {
+              "$class": "Contenedor",
+              "numero": "CONT-3"
+            }
+          ],
+          "codPuerto": "PECLL",
+          "puerto": {
+            "$class": "Puerto",
+            "codigo": "PECLL",
+            "nombre": "CALLAO"
+          },
+          "aeropuerto": {
+            "$class": "Puerto",
+            "codigo": "LIM",
+            "nombre": "JORGE CHAVEZ"
+          },
+          "transportista": {
+            "$class": "Transportist",
+            "tipoDoc": "6",
+            "numDoc": "20000000003",
+            "rznSocial": "TRANSPORTES",
+            "nroMtc": "",
+            "autorizacion": {
+              "$class": "Autorizacion",
+              "numero": "AUT-TRA-1",
+              "codEmisor": "07"
+            }
+          },
+          "vehiculo": {
+            "$class": "Vehicle",
+            "placa": "ABC-123",
+            "nroCirculacion": "CIRC-ABC-123",
+            "codEmisor": "MTC",
+            "nroAutorizacion": "AUT-ABC-123",
+            "secundarios": [
+              {
+                "$class": "Vehicle",
+                "placa": "DEF-456",
+                "nroCirculacion": "CIRC-DEF-456",
+                "codEmisor": "MTC",
+                "nroAutorizacion": "AUT-DEF-456",
+                "secundarios": [
+                  {
+                    "$class": "Vehicle",
+                    "placa": "GHI-789",
+                    "nroCirculacion": "CIRC-GHI-789",
+                    "codEmisor": "MTC",
+                    "nroAutorizacion": "AUT-GHI-789"
+                  }
+                ]
+              }
+            ]
+          },
+          "choferes": [
+            {
+              "$class": "Driver",
+              "tipo": "Principal",
+              "tipoDoc": "1",
+              "nroDoc": "00000002",
+              "nombres": "JUAN",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000002"
+            },
+            {
+              "$class": "Driver",
+              "tipo": "Secundario",
+              "tipoDoc": "1",
+              "nroDoc": "00000003",
+              "nombres": "ANA",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000003"
+            }
+          ],
+          "llegada": {
+            "$class": "Direction",
+            "$ctor": [
+              "150101",
+              "AV. LLEGADA 1"
+            ],
+            "latitud": {
+              "$decimal": "0"
+            },
+            "longitud": null
+          },
+          "partida": {
+            "$class": "Direction",
+            "$ctor": [
+              "150203",
+              "AV. PARTIDA 2"
+            ],
+            "latitud": {
+              "$decimal": "-12.046374123"
+            },
+            "longitud": {
+              "$decimal": "-77.042793"
+            }
+          },
+          "autorizacion": {
+            "$class": "Autorizacion",
+            "numero": "AUT-REM-1",
+            "codEmisor": "06"
+          }
+        },
+        "docBaja": {
+          "$class": "Document",
+          "tipoDoc": "09",
+          "nroDoc": "T001-1"
+        },
+        "relDoc": {
+          "$class": "Document",
+          "tipoDoc": "01",
+          "nroDoc": "F001-1"
+        },
+        "addDocs": [
+          {
+            "$class": "AdditionalDoc",
+            "tipoDesc": "Factura",
+            "tipo": "01",
+            "nro": "F001-1",
+            "emisor": "20000000001"
+          }
+        ],
+        "details": [
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G7",
+            "codProdGS1": "7777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G8",
+            "codProdGS1": "77777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G12",
+            "codProdGS1": "777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G13",
+            "codProdGS1": "7777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "G14",
+            "codProdGS1": "77777777777777",
+            "descripcion": "GS1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "desp2022-v55-empty-auth-default",
+      "description": "Guía 2022: autorización sin número y transportista sin autorización [default]",
+      "builder": "DespatchBuilder",
+      "options": {},
+      "input": {
+        "$class": "Despatch",
+        "version": "2022",
+        "tipoDoc": "09",
+        "serie": "T001",
+        "correlativo": "12",
+        "observacion": "Guía sintética",
+        "fechaEmision": {
+          "$datetime": "2024-06-15T10:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "destinatario": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000002",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "tercero": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000004",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "comprador": {
+          "$class": "Client",
+          "tipoDoc": "6",
+          "numDoc": "20000000005",
+          "rznSocial": "CLIENTE SINTETICO S.A.",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150122",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "CALLE PRUEBA 456",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "cliente@example.test",
+          "telephone": "999000000"
+        },
+        "envio": {
+          "$class": "Shipment",
+          "codTraslado": "01",
+          "desTraslado": "VENTA",
+          "sustentoPeso": "Sustento",
+          "indTransbordo": false,
+          "indicadores": [
+            "SUNAT_Envio_IndicadorTrasladoVehiculoM1L"
+          ],
+          "pesoItems": {
+            "$decimal": "10.5"
+          },
+          "pesoTotal": {
+            "$decimal": "12.500"
+          },
+          "undPesoTotal": "KGM",
+          "numBultos": 3,
+          "modTraslado": "02",
+          "fecTraslado": {
+            "$datetime": "2024-12-31T23:59:59-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "fecEntregaBienes": {
+            "$datetime": "2025-01-01T08:00:00-05:00",
+            "tz": "America/Lima",
+            "class": "DateTime"
+          },
+          "numContenedor": "CONT-1",
+          "contenedores": [
+            "CONT-1",
+            "CONT-2"
+          ],
+          "codPuerto": "PECLL",
+          "puerto": {
+            "$class": "Puerto",
+            "codigo": "PECLL",
+            "nombre": "CALLAO"
+          },
+          "aeropuerto": {
+            "$class": "Puerto",
+            "codigo": "LIM",
+            "nombre": "JORGE CHAVEZ"
+          },
+          "transportista": {
+            "$class": "Transportist",
+            "tipoDoc": "6",
+            "numDoc": "20000000003",
+            "rznSocial": "TRANSPORTES SINTETICOS",
+            "nroMtc": null,
+            "placa": "ABC-123",
+            "choferTipoDoc": "1",
+            "choferDoc": "00000002"
+          },
+          "vehiculo": {
+            "$class": "Vehicle",
+            "placa": "ABC-123",
+            "nroCirculacion": "CIRC-ABC-123",
+            "codEmisor": "MTC",
+            "nroAutorizacion": "AUT-ABC-123",
+            "secundarios": [
+              {
+                "$class": "Vehicle",
+                "placa": "DEF-456",
+                "nroCirculacion": "CIRC-DEF-456",
+                "codEmisor": "MTC",
+                "nroAutorizacion": "AUT-DEF-456",
+                "secundarios": [
+                  {
+                    "$class": "Vehicle",
+                    "placa": "GHI-789",
+                    "nroCirculacion": "CIRC-GHI-789",
+                    "codEmisor": "MTC",
+                    "nroAutorizacion": "AUT-GHI-789"
+                  }
+                ]
+              }
+            ]
+          },
+          "choferes": [
+            {
+              "$class": "Driver",
+              "tipo": "Principal",
+              "tipoDoc": "1",
+              "nroDoc": "00000002",
+              "nombres": "JUAN",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000002"
+            },
+            {
+              "$class": "Driver",
+              "tipo": "Secundario",
+              "tipoDoc": "1",
+              "nroDoc": "00000003",
+              "nombres": "ANA",
+              "apellidos": "PRUEBA",
+              "licencia": "Q0000003"
+            }
+          ],
+          "llegada": {
+            "$class": "Direction",
+            "$ctor": [
+              "150101",
+              "AV. LLEGADA 1"
+            ],
+            "codLocal": "0002",
+            "ruc": "20000000001"
+          },
+          "partida": {
+            "$class": "Direction",
+            "$ctor": [
+              "150203",
+              "AV. PARTIDA 2"
+            ],
+            "codLocal": "0001",
+            "ruc": "20000000001"
+          },
+          "autorizacion": {
+            "$class": "Autorizacion",
+            "codEmisor": "06"
+          }
+        },
+        "docBaja": {
+          "$class": "Document",
+          "tipoDoc": "09",
+          "nroDoc": "T001-1"
+        },
+        "relDoc": {
+          "$class": "Document",
+          "tipoDoc": "01",
+          "nroDoc": "F001-1"
+        },
+        "addDocs": [
+          {
+            "$class": "AdditionalDoc",
+            "tipoDesc": "Factura",
+            "tipo": "01",
+            "nro": "F001-1",
+            "emisor": "20000000001"
+          }
+        ],
+        "details": [
+          {
+            "$class": "DespatchDetail",
+            "codigo": "P001",
+            "descripcion": "ITEM 1",
+            "unidad": "NIU",
+            "cantidad": {
+              "$decimal": "2"
+            },
+            "codProdSunat": "10000000",
+            "atributos": [
+              {
+                "$class": "DetailAttribute",
+                "code": "7000",
+                "name": "Partida",
+                "value": "0000"
+              }
+            ]
+          },
+          {
+            "$class": "DespatchDetail",
+            "codigo": "P002",
+            "descripcion": "ITEM 2",
+            "unidad": "KGM",
+            "cantidad": {
+              "$decimal": "0.125"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "desp2022-special-default",
       "description": "Texto especial en guía 2022 [default]",
       "builder": "DespatchBuilder",

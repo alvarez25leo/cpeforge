@@ -27,7 +27,7 @@ trap cleanup EXIT
 chmod 700 "$cpeforge_work"
 
 cd "$cpeforge_root"
-test "$(git -C target/reference/v5.4.0 rev-parse HEAD)" = '866ba448a6436143eff59d77c790bd0decc0d5f4'
+test "$(git -C target/reference/v5.5.0 rev-parse HEAD)" = '8c1f95ec148365af810dc9d8c9286174d6953bd5'
 scripts/lite_upstream_safe.sh
 scripts/cpeforge_local_contract.sh
 if ! "${cpeforge_php[@]}" php -r 'exit(@fsockopen("192.0.2.1", 80, $n, $s, 1) ? 1 : 0);'; then

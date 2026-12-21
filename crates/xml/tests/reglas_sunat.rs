@@ -107,6 +107,7 @@ fn perception(ind_excepcional: Option<&str>, numero: Option<i64>) -> Perception 
         imp_percibido: d(2_000, 2),
         imp_cobrado: d(102_000, 2),
         observacion: s("PERCEPCION DEMO"),
+        redondeo: None,
         ind_excepcional: ind_excepcional.map(str::to_owned),
         details: Some(vec![PerceptionDetail {
             tipo_doc: s("01"),
@@ -135,6 +136,7 @@ fn retention(numero: Option<i64>) -> Retention {
         imp_retenido: d(3_000, 2),
         imp_pagado: d(97_000, 2),
         observacion: s("RETENCION DEMO"),
+        redondeo: None,
         details: Some(vec![RetentionDetail {
             tipo_doc: s("01"),
             num_doc: s("F001-1"),

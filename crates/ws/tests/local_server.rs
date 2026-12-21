@@ -24,7 +24,9 @@ use base64::Engine as _;
 use cpeforge_gre_api::ReqwestTransport;
 use cpeforge_ws::WsError;
 use cpeforge_ws::outcome::TaxStatus;
-use cpeforge_ws::services::{BillSender, ConsultCdrService, ExtService, SummarySender};
+use cpeforge_ws::services::{
+    BillSender, ConsultCdrService, ExtService, SummarySender, UNAUTHORIZED_CODE, UNAUTHORIZED_MSG,
+};
 use cpeforge_ws::soap::SoapClient;
 use cpeforge_ws::zip::{compress, decompress};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -148,6 +150,7 @@ impl Server {
             200 => "OK",
             401 => "Unauthorized",
             404 => "Not Found",
+            503 => "Service Unavailable",
             _ => "Internal Server Error",
         };
         let head = format!(
@@ -456,6 +459,14 @@ async fn http_and_transport_failures_are_typed() {
             },
         ),
         (
+            "html-503",
+            Reply::Http {
+                status: 503,
+                content_type: "text/html",
+                body: b"<html><body>Service Unavailable</body></html>".to_vec(),
+            },
+        ),
+        (
             "empty",
             Reply::Http {
                 status: 200,
@@ -485,10 +496,22 @@ async fn http_and_transport_failures_are_typed() {
         }
     };
 
-    // Un 401 con HTML es un fault HTTP del cliente SOAP, no un pánico.
+    // Un 401 con HTML es el error de credenciales `0102`, no un pánico. Al
+    // ser un código de excepción, SUNAT no procesó el envío: antes se
+    // informaba con el código `HTTP` y quedaba indeterminado.
     let unauthorized = send(transport.clone(), "html-401").await.unwrap();
-    assert!(unauthorized.base.error.is_some());
-    assert_eq!(TaxStatus::of_bill(&unauthorized), TaxStatus::Indeterminate);
+    let error = unauthorized.base.error.as_ref().unwrap();
+    assert_eq!(error.code.as_deref(), Some(UNAUTHORIZED_CODE));
+    assert_eq!(error.message.as_deref(), Some(UNAUTHORIZED_MSG));
+    assert_eq!(TaxStatus::of_bill(&unauthorized), TaxStatus::Exception);
+
+    // Cualquier otro estado HTTP sin sobre SOAP conserva el código `HTTP` y
+    // queda indeterminado.
+    let unavailable = send(transport.clone(), "html-503").await.unwrap();
+    let error = unavailable.base.error.as_ref().unwrap();
+    assert_eq!(error.code.as_deref(), Some("HTTP"));
+    assert_eq!(error.message.as_deref(), Some("Service Unavailable"));
+    assert_eq!(TaxStatus::of_bill(&unavailable), TaxStatus::Indeterminate);
 
     // Respuesta vacía: sin CDR.
     let empty = send(transport.clone(), "empty").await.unwrap();

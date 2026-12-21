@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/core/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "timezone_db": "2025.2",
@@ -75,6 +75,7 @@
                 "details": [
                     {
                         "$class": "SummaryDetail",
+                        "clienteNombre": null,
                         "clienteNro": "00000001",
                         "clienteTipo": "1",
                         "docReferencia": {
@@ -83,6 +84,7 @@
                             "tipoDoc": "03"
                         },
                         "estado": "1",
+                        "gratuitas": null,
                         "mtoIGV": {
                             "$float": "18.0"
                         },
@@ -143,10 +145,12 @@
                     },
                     {
                         "$class": "SummaryDetail",
+                        "clienteNombre": null,
                         "clienteNro": null,
                         "clienteTipo": null,
                         "docReferencia": null,
                         "estado": "3",
+                        "gratuitas": null,
                         "mtoIGV": null,
                         "mtoISC": null,
                         "mtoIcbper": null,
@@ -263,10 +267,12 @@
             "calls": {},
             "snapshot": {
                 "$class": "SummaryDetail",
+                "clienteNombre": null,
                 "clienteNro": null,
                 "clienteTipo": null,
                 "docReferencia": null,
                 "estado": null,
+                "gratuitas": null,
                 "mtoIGV": null,
                 "mtoISC": null,
                 "mtoIcbper": null,
@@ -289,6 +295,7 @@
             "calls": {},
             "snapshot": {
                 "$class": "SummaryDetail",
+                "clienteNombre": null,
                 "clienteNro": "00000001",
                 "clienteTipo": "1",
                 "docReferencia": {
@@ -297,6 +304,7 @@
                     "tipoDoc": "03"
                 },
                 "estado": "1",
+                "gratuitas": null,
                 "mtoIGV": {
                     "$float": "18.0"
                 },
@@ -354,6 +362,70 @@
                 "total": {
                     "$float": "118.0"
                 }
+            }
+        },
+        "summary-detail-v55": {
+            "calls": {},
+            "snapshot": {
+                "$class": "SummaryDetail",
+                "clienteNombre": "CLIENTE BOLETA",
+                "clienteNro": "00000001",
+                "clienteTipo": "1",
+                "docReferencia": null,
+                "estado": "1",
+                "gratuitas": {
+                    "$class": "SummaryGratuitas",
+                    "mtoExoneradas": {
+                        "$float": "5.0"
+                    },
+                    "mtoExportacion": {
+                        "$float": "0.0"
+                    },
+                    "mtoGravadas": {
+                        "$float": "50.0"
+                    },
+                    "mtoIgv": {
+                        "$float": "9.0"
+                    },
+                    "mtoInafectas": {
+                        "$float": "3.0"
+                    }
+                },
+                "mtoIGV": {
+                    "$float": "18.0"
+                },
+                "mtoISC": null,
+                "mtoIcbper": null,
+                "mtoIvap": null,
+                "mtoOperExoneradas": null,
+                "mtoOperExportacion": null,
+                "mtoOperGratuitas": null,
+                "mtoOperGravadas": {
+                    "$float": "100.0"
+                },
+                "mtoOperInafectas": null,
+                "mtoOtrosCargos": null,
+                "mtoOtrosTributos": null,
+                "percepcion": null,
+                "porcentajeIgv": {
+                    "$float": "18.0"
+                },
+                "serieNro": "B001-9",
+                "tipoDoc": "03",
+                "total": {
+                    "$float": "118.0"
+                }
+            }
+        },
+        "summary-gratuitas-empty": {
+            "calls": {},
+            "snapshot": {
+                "$class": "SummaryGratuitas",
+                "mtoExoneradas": null,
+                "mtoExportacion": null,
+                "mtoGravadas": null,
+                "mtoIgv": null,
+                "mtoInafectas": null
             }
         },
         "summary-perception-empty": {

@@ -82,7 +82,8 @@ fn penalty_without_reference(doc: &Note, kind: Kind) -> bool {
             .is_none_or(|number| number.trim().is_empty())
 }
 
-fn discrepancy(out: &mut Out<'_>, doc: &Note, kind: Kind) {
+/// `cac:DiscrepancyResponse`; en UBL 2.1 el motivo va en CDATA.
+fn discrepancy(out: &mut Out<'_>, doc: &Note, kind: Kind, cdata: bool) {
     let reference = if penalty_without_reference(doc, kind) {
         Some("-")
     } else {
@@ -92,9 +93,15 @@ fn discrepancy(out: &mut Out<'_>, doc: &Note, kind: Kind) {
         .text(reference)
         .raw("</cbc:ReferenceID><cbc:ResponseCode>")
         .text(doc.cod_motivo.as_deref())
-        .raw("</cbc:ResponseCode><cbc:Description>")
-        .text(doc.des_motivo.as_deref())
-        .raw("</cbc:Description></cac:DiscrepancyResponse>");
+        .raw("</cbc:ResponseCode><cbc:Description>");
+    if cdata {
+        out.raw("<![CDATA[")
+            .cdata(doc.des_motivo.as_deref())
+            .raw("]]>");
+    } else {
+        out.text(doc.des_motivo.as_deref());
+    }
+    out.raw("</cbc:Description></cac:DiscrepancyResponse>");
 }
 
 fn billing_reference(out: &mut Out<'_>, doc: &Note, kind: Kind) {
@@ -133,13 +140,13 @@ pub(crate) fn render_21(
         out.raw("<cbc:Note languageLocaleID=\"")
             .text(leg.code.as_deref())
             .raw("\"><![CDATA[")
-            .text(leg.value.as_deref())
+            .cdata(leg.value.as_deref())
             .raw("]]></cbc:Note>");
     }
     out.raw("<cbc:DocumentCurrencyCode>")
         .text(currency)
         .raw("</cbc:DocumentCurrencyCode>");
-    discrepancy(&mut out, doc, kind);
+    discrepancy(&mut out, doc, kind, true);
     if truthy_str(base.compra.as_deref()) {
         out.raw("<cac:OrderReference><cbc:ID>")
             .text(base.compra.as_deref())
@@ -147,6 +154,7 @@ pub(crate) fn render_21(
     }
     billing_reference(&mut out, doc, kind);
     shared::document_references(&mut out, "DespatchDocumentReference", base.guias.as_ref());
+    shared::contract(&mut out, base.contrato.as_ref());
     shared::document_references(
         &mut out,
         "AdditionalDocumentReference",
@@ -154,73 +162,85 @@ pub(crate) fn render_21(
     );
     let emp = base.company.as_ref();
     shared::signature(&mut out, emp)?;
-    shared::supplier_21(&mut out, emp, false)?;
-    shared::party_21(&mut out, "AccountingCustomerParty", base.client.as_ref())?;
-    if kind == Kind::Credit {
-        payment_terms_21(&mut out, base)?;
+    shared::supplier_21(&mut out, emp, None)?;
+    let customer = shared::CustomerExtras {
+        direccion_destino: None,
+        participantes: base.participantes.as_ref(),
+    };
+    shared::party_21(
+        &mut out,
+        "AccountingCustomerParty",
+        base.client.as_ref(),
+        &customer,
+    )?;
+    match kind {
+        Kind::Credit => payment_terms_21(&mut out, base)?,
+        Kind::Debit => {
+            if let Some(detr) = doc.detraccion.as_ref() {
+                shared::detraction(&mut out, detr);
+            }
+        }
     }
     out.raw("<cac:TaxTotal><cbc:TaxAmount currencyID=\"")
         .text(currency)
         .raw("\">")
         .amount(base.total_impuestos)
         .raw("</cbc:TaxAmount>");
-    let subtotals: [(
-        Option<Decimal>,
-        Option<Decimal>,
-        TaxAmount<'_>,
-        &shared::Scheme,
-    ); 8] = [
+    // ISC, IVAP y otros tributos se escriben si son verdaderos; las
+    // operaciones gravadas, inafectas, exoneradas, gratuitas y de exportación
+    // si no son nulas (un cero también se informa).
+    let subtotals: [(bool, Option<Decimal>, TaxAmount<'_>, &shared::Scheme); 8] = [
         (
-            base.mto_isc,
+            truthy_num(base.mto_isc),
             base.mto_base_isc,
             TaxAmount::Amount(base.mto_isc),
             &ISC,
         ),
         (
-            base.mto_oper_gravadas,
+            base.mto_oper_gravadas.is_some(),
             base.mto_oper_gravadas,
             TaxAmount::Amount(base.mto_igv),
             &IGV,
         ),
         (
-            base.mto_oper_inafectas,
+            base.mto_oper_inafectas.is_some(),
             base.mto_oper_inafectas,
             TaxAmount::Literal(ZERO_TAX),
             &INA,
         ),
         (
-            base.mto_oper_exoneradas,
+            base.mto_oper_exoneradas.is_some(),
             base.mto_oper_exoneradas,
             TaxAmount::Literal(ZERO_TAX),
             &EXO,
         ),
         (
-            base.mto_oper_gratuitas,
+            base.mto_oper_gratuitas.is_some(),
             base.mto_oper_gratuitas,
             TaxAmount::Amount(base.mto_igv_gratuitas),
             &GRA,
         ),
         (
-            base.mto_oper_exportacion,
+            base.mto_oper_exportacion.is_some(),
             base.mto_oper_exportacion,
             TaxAmount::Literal(ZERO_TAX),
             &EXP,
         ),
         (
-            base.mto_ivap,
+            truthy_num(base.mto_ivap),
             base.mto_base_ivap,
             TaxAmount::Amount(base.mto_ivap),
             &IVAP,
         ),
         (
-            base.mto_otros_tributos,
+            truthy_num(base.mto_otros_tributos),
             base.mto_base_oth,
             TaxAmount::Amount(base.mto_otros_tributos),
             &OTROS,
         ),
     ];
-    for (condition, taxable, tax, scheme) in &subtotals {
-        if truthy_num(*condition) {
+    for (emit, taxable, tax, scheme) in &subtotals {
+        if *emit {
             shared::tax_subtotal(&mut out, currency, *taxable, tax, scheme);
         }
     }
@@ -259,8 +279,7 @@ pub(crate) fn render_21(
         line_tag,
         quantity_tag,
         charges: false,
-        icbper_fixed_unit: false,
-        attribute_value_not_null: false,
+        invoice_attributes: false,
         cargo_transport: false,
     };
     shared::lines_21(&mut out, base.details.as_ref(), currency, &lines)?;
@@ -310,7 +329,7 @@ pub(crate) fn render_20(
         .raw("</cbc:IssueTime><cbc:DocumentCurrencyCode>")
         .text(currency)
         .raw("</cbc:DocumentCurrencyCode>");
-    discrepancy(&mut out, doc, kind);
+    discrepancy(&mut out, doc, kind, false);
     billing_reference(&mut out, doc, kind);
     if kind == Kind::Credit {
         shared::document_references(&mut out, "DespatchDocumentReference", base.guias.as_ref());

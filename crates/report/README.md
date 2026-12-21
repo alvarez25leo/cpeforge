@@ -30,7 +30,7 @@ plantillas, CSS y QR SVG). Recibe los modelos de `cpeforge-core`.
 ## Seguridad
 
 - `user.header` y `user.footer` se imprimen sin escapar: son `TrustedHtml`.
-  El resto de textos se escapa como `htmlspecialchars(ENT_QUOTES)`.
+  En el resto de textos `& < > " '` se escriben como `&amp;`, `&lt;`, `&gt;`, `&quot;` y `&#039;`.
 - Las plantillas propias no pueden salir de su carpeta (`..`, rutas absolutas
   o con unidad, enlaces simbólicos), deben ser archivos regulares, tienen
   tamaño máximo (1 MiB) y el motor no ofrece acceso a archivos, red ni

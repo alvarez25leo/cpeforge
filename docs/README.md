@@ -1,7 +1,7 @@
 # Equivalencias con Greenter
 
 CPEForge es un proyecto independiente que tomó como referencia funcional el
-SDK PHP [Greenter](https://github.com/thegreenter/greenter) v5.4.0 (MIT). Esta
+SDK PHP [Greenter](https://github.com/thegreenter/greenter) v5.5.0 (MIT). Esta
 página sirve solo para orientarse si se viene de ese proyecto: indica qué
 crate de CPEForge cubre cada paquete y qué identificadores cambiaron. CPEForge
 no está afiliado a Greenter ni a SUNAT.
@@ -34,7 +34,7 @@ existen en crates.io; sus sucesores son los `cpeforge-*` de la tabla.
 | Antes | CPEForge |
 | --- | --- |
 | Id de la firma `GreenterSign` | `CPEForgeSign` |
-| Referencia UBL `#GREENTER-SIGN` | `#CPEFORGE-SIGN` |
+| Referencia UBL `#GreenterSign` | `#CPEForgeSign` |
 | User-Agent `Greenter-Client/1.0.0/PHP` (API GRE) | `CPEForge/0.1.0` |
 | Nombres de clase `Greenter\Model\…`, `Greenter\Sunat\GRE\…` en errores y en `DocumentKind::from_class_name` | `CPEForge\Model\…`, `CPEForge\Sunat\GRE\…` |
 | Función XSLT `Greenter\Validator\Xml\XsltFunctions::matches` | `CPEForge\Validator\Xml\XsltFunctions::matches` |
@@ -68,6 +68,39 @@ compensar el orden anterior debe volver a asignarlos a su campo real. Los
 parsers de retención y percepción siguen leyendo `cbc:CityName` como
 departamento, igual que la referencia.
 
+## Cambios incorporados de la versión 5.5.0
+
+| Cambio | Crates | Detalle |
+| --- | --- | --- |
+| Factura: contrato, participantes, agente de ventas, incoterm, medio de pago y dirección de destino | `core`, `xml`, `xml-parser` | `BaseSale::contrato` y `participantes`, `Invoice::agente_ventas`, `incoterm`, `medio_pago` y `direccion_destino`. Las notas 2.1 llevan contrato y participantes; la nota de débito, detracción (`Note::detraccion`). |
+| Transporte de carga con tramos y vehículos (datos 119 a 128) | `core`, `xml`, `xml-parser`, `report` | `CargoTransport` cambia: `origen` y `destino` son `Address`, los valores se llaman `valor_referencial`, `valor_carga_efectiva` y `valor_carga_util` (los nombres JSON anteriores siguen aceptándose) y se agregan `tramos` (`TramoTransporte`, `VehiculoTransporte`). |
+| Línea del comprobante | `core`, `xml` | GTIN con `schemeID` por longitud, tributo `9996` en las afectaciones 17 y 40 gratuitas, `NIU` en la base del ICBPER, porcentajes con 5 decimales y atributos con cantidad y hora de inicio. `SaleDetail::factor_icbper` vale `0.5` por defecto. |
+| Resumen diario: gratuitas agrupadas | `core`, `xml`, `validator` | `SummaryDetail::gratuitas` (`SummaryGratuitas`) tiene prioridad sobre los campos sueltos; el bloque `9996` sale solo con IGV gratuito. Sin documento del adquirente no se escribe `AccountingCustomerParty`. El validador exige gratuitas no negativas y un nombre de adquirente de 3 a 250 caracteres. |
+| Retención y percepción: redondeo y receptor | `core`, `xml`, `validator` | `redondeo` (entre -1 y 1) como `cbc:PayableRoundingAmount`, que el XSD 2.3.0 aún no define. El receptor lleva nombre comercial (`Client::nombre_comercial`, hasta 1500 caracteres) y domicilio. |
+| Domicilios y razón social | `xml` | Las partes vacías de un domicilio no se escriben; el nombre comercial del emisor solo si tiene valor; leyendas, observación y motivo de la nota 2.1 en CDATA. |
+| Escape por defecto en las fachadas | `cpeforge`, `xml` | `See` y `Api` escapan los textos (`Autoescape::Html`). Quien enviaba los textos ya escapados debe fijar `Autoescape::Disabled`. |
+| Credenciales SOL rechazadas | `ws`, `cpeforge` | Un HTTP 401 de SUNAT se informa como el código `0102` (usuario o clave incorrectos). |
+| GRE 2022 | `core`, `xml`, `report` | Autorización especial del vehículo y del transportista, contenedores con precinto, coordenadas de partida y llegada, y código GS1 del bien. |
+| Códigos de error | `xcodes` | La referencia ya busca el código como clave literal (antes admitía inyección XPath); se retiró esa diferencia registrada. |
+
+**Compatibilidad:** los literales exhaustivos de los modelos de `core` deben
+agregar los campos nuevos (o usar `..Default::default()`), y quien construya
+`CargoTransport` debe pasar a `Address` y a los nombres nuevos de los valores.
+Una plantilla de reporte propia que lea `valorRefServicio`,
+`valorRefCargaEfectiva`, `valorRefCargaUtil` o `codLocal`/`ruc` del origen o
+destino del transporte de carga imprime vacío: debe usar `valorReferencial`,
+`valorCargaEfectiva`, `valorCargaUtil` y los campos de `Address`.
+
+Mejora propia de CPEForge en la misma versión (no viene de la referencia):
+`cpeforge-xmldsig` rechaza una firma con más de un `ds:SignedInfo`
+(CVE-2019-3465), tanto en el perfil SUNAT (`SignedXml::verify_xml` da
+`false`) como en `XmlSecurityDsig::validate_reference`
+(`Error::MultipleSignedInfo`).
+
+No aplican en CPEForge: el registro de builders por subclase y los avisos de
+métodos obsoletos de la fachada, porque los modelos de Rust no tienen
+herencia.
+
 ## Herramienta de contraste
 
 `oracle/`, `example/php/` y los `scripts/*_parity.sh` ejecutan la referencia
@@ -75,6 +108,6 @@ PHP sobre los mismos casos que Rust. Se conservan como herramienta de
 contraste; no forman parte de los crates publicados. La salida de la
 referencia se traduce a la identidad CPEForge antes de compararla
 (`oracle/identidad.py`), y en los oráculos que firman de extremo a extremo la
-referencia firma ya con `CPEForgeSign`/`#CPEFORGE-SIGN`
+referencia firma ya con `CPEForgeSign`/`#CPEForgeSign`
 (`oracle/php/identidad.php`), así que firmas, digest y ZIP se siguen
 comparando byte a byte.

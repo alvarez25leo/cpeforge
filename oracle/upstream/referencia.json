@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/thegreenter/greenter.git",
   "local_path": "greenter-php",
-  "baseline_tag": "v5.4.0",
-  "baseline_commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+  "baseline_tag": "v5.5.0",
+  "baseline_commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
 }

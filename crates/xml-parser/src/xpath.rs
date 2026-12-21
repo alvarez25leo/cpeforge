@@ -128,12 +128,26 @@ impl<'q> Path<'q> {
         context: Node<'a>,
         registered: &[(&str, &str)],
     ) -> Eval<'a> {
+        self.evaluate_scoped(document, context, context, registered)
+    }
+
+    /// Como [`Self::evaluate`], pero los prefijos se resuelven en el ámbito
+    /// de `scope` y no en el de `context`: así se evalúa una parte de una
+    /// consulta mayor (un predicado) cuyos prefijos pertenecen al nodo de
+    /// contexto original.
+    pub(crate) fn evaluate_scoped<'a>(
+        &self,
+        document: &'a XmlDocument,
+        context: Node<'a>,
+        scope: Node<'a>,
+        registered: &[(&str, &str)],
+    ) -> Eval<'a> {
         // Todos los prefijos se resuelven antes de evaluar, aunque el conjunto
         // de contexto quede vacío en un paso anterior: un prefijo indefinido
         // en cualquier paso deja la consulta sin resultado.
         let mut first_name = None;
         for (index, step) in self.steps.iter().enumerate() {
-            match resolve(step.test, context, registered) {
+            match resolve(step.test, scope, registered) {
                 Err(prefix) => return Eval::Undefined(prefix.to_owned()),
                 Ok(name) if index == 0 => first_name = name,
                 Ok(_) => {}
@@ -149,7 +163,7 @@ impl<'q> Path<'q> {
         }
         let mut next: Vec<Node<'a>> = Vec::new();
         for step in steps {
-            let name = resolve(step.test, context, registered).unwrap_or(None);
+            let name = resolve(step.test, scope, registered).unwrap_or(None);
             next.clear();
             for &origin in &current {
                 extend_step(&mut next, document, Some(origin), step, name);

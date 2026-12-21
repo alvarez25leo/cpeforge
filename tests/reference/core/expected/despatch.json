@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/core/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "timezone_db": "2025.2",
@@ -77,6 +77,7 @@
                         "urbanizacion": "CERCADO"
                     },
                     "email": "cliente@example.test",
+                    "nombreComercial": null,
                     "numDoc": "20000000005",
                     "rznSocial": "CLIENTE SINTETICO S.A.",
                     "telephone": "999000000",
@@ -97,6 +98,7 @@
                         "urbanizacion": "CERCADO"
                     },
                     "email": "cliente@example.test",
+                    "nombreComercial": null,
                     "numDoc": "20000000002",
                     "rznSocial": "CLIENTE SINTETICO S.A.",
                     "telephone": "999000000",
@@ -108,17 +110,21 @@
                         "atributos": [
                             {
                                 "$class": "DetailAttribute",
+                                "cantidad": null,
                                 "code": "7000",
                                 "duracion": null,
                                 "fecFin": null,
                                 "fecInicio": null,
+                                "horaInicio": null,
                                 "name": "Partida",
+                                "unidad": null,
                                 "value": "0000"
                             }
                         ],
                         "cantidad": {
                             "$float": "2.0"
                         },
+                        "codProdGS1": null,
                         "codProdSunat": "10000000",
                         "codigo": "P001",
                         "descripcion": "ITEM 1",
@@ -130,6 +136,7 @@
                         "cantidad": {
                             "$float": "0.125"
                         },
+                        "codProdGS1": null,
                         "codProdSunat": null,
                         "codigo": "P002",
                         "descripcion": "ITEM 2",
@@ -148,6 +155,7 @@
                         "codigo": "LIM",
                         "nombre": "JORGE CHAVEZ"
                     },
+                    "autorizacion": null,
                     "choferes": [
                         {
                             "$class": "Driver",
@@ -202,6 +210,8 @@
                         "$class": "Direction",
                         "codLocal": "0002",
                         "direccion": "AV. LLEGADA 1",
+                        "latitud": null,
+                        "longitud": null,
                         "ruc": "20000000001",
                         "ubigueo": "150101"
                     },
@@ -212,6 +222,8 @@
                         "$class": "Direction",
                         "codLocal": "0001",
                         "direccion": "AV. PARTIDA 2",
+                        "latitud": null,
+                        "longitud": null,
                         "ruc": "20000000001",
                         "ubigueo": "150203"
                     },
@@ -229,6 +241,7 @@
                     "sustentoPeso": "Sustento",
                     "transportista": {
                         "$class": "Transportist",
+                        "autorizacion": null,
                         "choferDoc": "00000002",
                         "choferTipoDoc": "1",
                         "nroMtc": "MTC-1",
@@ -297,6 +310,7 @@
                         "urbanizacion": "CERCADO"
                     },
                     "email": "cliente@example.test",
+                    "nombreComercial": null,
                     "numDoc": "20000000004",
                     "rznSocial": "CLIENTE SINTETICO S.A.",
                     "telephone": "999000000",
@@ -354,6 +368,7 @@
                         "urbanizacion": "CERCADO"
                     },
                     "email": "cliente@example.test",
+                    "nombreComercial": null,
                     "numDoc": "20000000005",
                     "rznSocial": "CLIENTE SINTETICO S.A.",
                     "telephone": "999000000",
@@ -374,6 +389,7 @@
                         "urbanizacion": "CERCADO"
                     },
                     "email": "cliente@example.test",
+                    "nombreComercial": null,
                     "numDoc": "20000000002",
                     "rznSocial": "CLIENTE SINTETICO S.A.",
                     "telephone": "999000000",
@@ -385,17 +401,21 @@
                         "atributos": [
                             {
                                 "$class": "DetailAttribute",
+                                "cantidad": null,
                                 "code": "7000",
                                 "duracion": null,
                                 "fecFin": null,
                                 "fecInicio": null,
+                                "horaInicio": null,
                                 "name": "Partida",
+                                "unidad": null,
                                 "value": "0000"
                             }
                         ],
                         "cantidad": {
                             "$float": "2.0"
                         },
+                        "codProdGS1": null,
                         "codProdSunat": "10000000",
                         "codigo": "P001",
                         "descripcion": "ITEM 1",
@@ -407,6 +427,7 @@
                         "cantidad": {
                             "$float": "0.125"
                         },
+                        "codProdGS1": null,
                         "codProdSunat": null,
                         "codigo": "P002",
                         "descripcion": "ITEM 2",
@@ -425,6 +446,7 @@
                         "codigo": "LIM",
                         "nombre": "JORGE CHAVEZ"
                     },
+                    "autorizacion": null,
                     "choferes": [
                         {
                             "$class": "Driver",
@@ -479,6 +501,8 @@
                         "$class": "Direction",
                         "codLocal": "0002",
                         "direccion": "AV. LLEGADA 1",
+                        "latitud": null,
+                        "longitud": null,
                         "ruc": "20000000001",
                         "ubigueo": "150101"
                     },
@@ -489,6 +513,8 @@
                         "$class": "Direction",
                         "codLocal": "0001",
                         "direccion": "AV. PARTIDA 2",
+                        "latitud": null,
+                        "longitud": null,
                         "ruc": "20000000001",
                         "ubigueo": "150203"
                     },
@@ -506,6 +532,7 @@
                     "sustentoPeso": "Sustento",
                     "transportista": {
                         "$class": "Transportist",
+                        "autorizacion": null,
                         "choferDoc": "00000002",
                         "choferTipoDoc": "1",
                         "nroMtc": "MTC-1",
@@ -574,6 +601,7 @@
                         "urbanizacion": "CERCADO"
                     },
                     "email": "cliente@example.test",
+                    "nombreComercial": null,
                     "numDoc": "20000000004",
                     "rznSocial": "CLIENTE SINTETICO S.A.",
                     "telephone": "999000000",
@@ -647,6 +675,7 @@
             "snapshot": {
                 "$class": "Shipment",
                 "aeropuerto": null,
+                "autorizacion": null,
                 "choferes": null,
                 "codPuerto": null,
                 "codTraslado": null,
@@ -679,6 +708,7 @@
                     "codigo": "LIM",
                     "nombre": "JORGE CHAVEZ"
                 },
+                "autorizacion": null,
                 "choferes": [
                     {
                         "$class": "Driver",
@@ -733,6 +763,8 @@
                     "$class": "Direction",
                     "codLocal": "0002",
                     "direccion": "AV. LLEGADA 1",
+                    "latitud": null,
+                    "longitud": null,
                     "ruc": "20000000001",
                     "ubigueo": "150101"
                 },
@@ -743,6 +775,8 @@
                     "$class": "Direction",
                     "codLocal": "0001",
                     "direccion": "AV. PARTIDA 2",
+                    "latitud": null,
+                    "longitud": null,
                     "ruc": "20000000001",
                     "ubigueo": "150203"
                 },
@@ -760,6 +794,7 @@
                 "sustentoPeso": "Sustento",
                 "transportista": {
                     "$class": "Transportist",
+                    "autorizacion": null,
                     "choferDoc": "00000002",
                     "choferTipoDoc": "1",
                     "nroMtc": "MTC-1",
@@ -803,6 +838,7 @@
             "snapshot": {
                 "$class": "Shipment",
                 "aeropuerto": null,
+                "autorizacion": null,
                 "choferes": null,
                 "codPuerto": null,
                 "codTraslado": null,
@@ -832,6 +868,8 @@
                 "$class": "Direction",
                 "codLocal": null,
                 "direccion": null,
+                "latitud": null,
+                "longitud": null,
                 "ruc": null,
                 "ubigueo": null
             }
@@ -842,6 +880,8 @@
                 "$class": "Direction",
                 "codLocal": null,
                 "direccion": "AV. 1",
+                "latitud": null,
+                "longitud": null,
                 "ruc": null,
                 "ubigueo": "150101"
             }
@@ -892,6 +932,7 @@
             "calls": {},
             "snapshot": {
                 "$class": "Transportist",
+                "autorizacion": null,
                 "choferDoc": null,
                 "choferTipoDoc": null,
                 "nroMtc": null,
@@ -907,10 +948,120 @@
                 "$class": "DespatchDetail",
                 "atributos": null,
                 "cantidad": null,
+                "codProdGS1": null,
                 "codProdSunat": null,
                 "codigo": null,
                 "descripcion": null,
                 "unidad": null
+            }
+        },
+        "shipment-v55": {
+            "calls": {},
+            "snapshot": {
+                "$class": "Shipment",
+                "aeropuerto": null,
+                "autorizacion": {
+                    "$class": "Autorizacion",
+                    "codEmisor": "06",
+                    "numero": "AUT-REM-1"
+                },
+                "choferes": null,
+                "codPuerto": null,
+                "codTraslado": "01",
+                "contenedores": [
+                    "CONT-1",
+                    {
+                        "$class": "Contenedor",
+                        "numero": "CONT-2",
+                        "precinto": "PREC-2"
+                    }
+                ],
+                "desTraslado": null,
+                "fecEntregaBienes": null,
+                "fecTraslado": null,
+                "indicadores": null,
+                "llegada": {
+                    "$class": "Direction",
+                    "codLocal": null,
+                    "direccion": "AV. LLEGADA 1",
+                    "latitud": {
+                        "$float": "-12.046374"
+                    },
+                    "longitud": {
+                        "$float": "-77.042793"
+                    },
+                    "ruc": null,
+                    "ubigueo": "150101"
+                },
+                "modTraslado": null,
+                "numBultos": null,
+                "numContenedor": null,
+                "partida": {
+                    "$class": "Direction",
+                    "codLocal": null,
+                    "direccion": "AV. PARTIDA 2",
+                    "latitud": {
+                        "$float": "0.0"
+                    },
+                    "longitud": {
+                        "$float": "-77.1"
+                    },
+                    "ruc": null,
+                    "ubigueo": "150203"
+                },
+                "pesoItems": null,
+                "pesoTotal": null,
+                "puerto": null,
+                "sustentoPeso": null,
+                "transportista": {
+                    "$class": "Transportist",
+                    "autorizacion": {
+                        "$class": "Autorizacion",
+                        "codEmisor": "07",
+                        "numero": "AUT-TRA-1"
+                    },
+                    "choferDoc": null,
+                    "choferTipoDoc": null,
+                    "nroMtc": null,
+                    "numDoc": "20000000003",
+                    "placa": null,
+                    "rznSocial": "TRANSPORTES",
+                    "tipoDoc": "6"
+                },
+                "undPesoTotal": null,
+                "vehiculo": null,
+                "indTransbordo": null
+            }
+        },
+        "autorizacion-empty": {
+            "calls": {},
+            "snapshot": {
+                "$class": "Autorizacion",
+                "codEmisor": null,
+                "numero": null
+            }
+        },
+        "contenedor-empty": {
+            "calls": {},
+            "snapshot": {
+                "$class": "Contenedor",
+                "numero": null,
+                "precinto": null
+            }
+        },
+        "despatch-detail-gtin": {
+            "calls": {},
+            "snapshot": {
+                "$class": "DespatchDetail",
+                "atributos": null,
+                "cantidad": {
+                    "$float": "2.0"
+                },
+                "codProdGS1": "77500000000001",
+                "codProdSunat": null,
+                "codigo": "P1",
+                "descripcion": "PRODUCTO",
+                "unidad": "NIU"
             }
         },
         "additional-doc-full": {

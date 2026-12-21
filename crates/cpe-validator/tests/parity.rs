@@ -306,7 +306,7 @@ fn rust_matches_reference_oracle() -> TestResult {
     let commit = expected["reference"]["commit"].as_str();
     assert_eq!(
         commit,
-        Some("866ba448a6436143eff59d77c790bd0decc0d5f4"),
+        Some("8c1f95ec148365af810dc9d8c9286174d6953bd5"),
         "oráculo de otra referencia"
     );
 

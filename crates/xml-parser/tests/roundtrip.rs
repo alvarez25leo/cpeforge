@@ -450,6 +450,7 @@ fn retention_and_perception_roundtrip() -> TestResult {
         imp_retenido: Some(dec("3")),
         imp_pagado: Some(dec("97")),
         observacion: Some("NOTA".into()),
+        redondeo: None,
         details: Some(vec![RetentionDetail {
             tipo_doc: Some("01".into()),
             num_doc: Some("F001-1".into()),
@@ -502,6 +503,7 @@ fn retention_and_perception_roundtrip() -> TestResult {
         imp_percibido: Some(dec("2")),
         imp_cobrado: Some(dec("102")),
         observacion: Some("NOTA".into()),
+        redondeo: None,
         ind_excepcional: Some("01".into()),
         details: Some(vec![PerceptionDetail {
             tipo_doc: Some("01".into()),

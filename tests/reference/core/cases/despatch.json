@@ -760,6 +760,92 @@
       }
     },
     {
+      "id": "shipment-v55",
+      "description": "Shipment con autorizaciones, contenedores con precinto y georreferencia",
+      "input": {
+        "$class": "Shipment",
+        "codTraslado": "01",
+        "autorizacion": {
+          "$class": "Autorizacion",
+          "numero": "AUT-REM-1",
+          "codEmisor": "06"
+        },
+        "contenedores": [
+          "CONT-1",
+          {
+            "$class": "Contenedor",
+            "numero": "CONT-2",
+            "precinto": "PREC-2"
+          }
+        ],
+        "transportista": {
+          "$class": "Transportist",
+          "tipoDoc": "6",
+          "numDoc": "20000000003",
+          "rznSocial": "TRANSPORTES",
+          "autorizacion": {
+            "$class": "Autorizacion",
+            "numero": "AUT-TRA-1",
+            "codEmisor": "07"
+          }
+        },
+        "llegada": {
+          "$class": "Direction",
+          "$ctor": [
+            "150101",
+            "AV. LLEGADA 1"
+          ],
+          "latitud": {
+            "$decimal": "-12.04637400"
+          },
+          "longitud": {
+            "$decimal": "-77.04279300"
+          }
+        },
+        "partida": {
+          "$class": "Direction",
+          "$ctor": [
+            "150203",
+            "AV. PARTIDA 2"
+          ],
+          "latitud": {
+            "$decimal": "0"
+          },
+          "longitud": {
+            "$decimal": "-77.1"
+          }
+        }
+      }
+    },
+    {
+      "id": "autorizacion-empty",
+      "description": "Autorizacion vacía",
+      "input": {
+        "$class": "Autorizacion"
+      }
+    },
+    {
+      "id": "contenedor-empty",
+      "description": "Contenedor vacío",
+      "input": {
+        "$class": "Contenedor"
+      }
+    },
+    {
+      "id": "despatch-detail-gtin",
+      "description": "DespatchDetail con código GS1",
+      "input": {
+        "$class": "DespatchDetail",
+        "codigo": "P1",
+        "codProdGS1": "77500000000001",
+        "cantidad": {
+          "$decimal": "2"
+        },
+        "unidad": "NIU",
+        "descripcion": "PRODUCTO"
+      }
+    },
+    {
       "id": "additional-doc-full",
       "description": "AdditionalDoc completo",
       "input": {

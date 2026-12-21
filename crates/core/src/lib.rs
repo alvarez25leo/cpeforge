@@ -22,7 +22,7 @@
 //!   indistinguibles y ambos se representan con `None`. Una cadena vacía, un
 //!   cero o una lista vacía son `Some(..)` y se conservan.
 //! - Los valores por defecto (`ublVersion = "2.0"`, `codigoPais = "PE"`,
-//!   `factorIcbper = 0.3`, …) los aplica [`Default`].
+//!   `factorIcbper = 0.5`, …) los aplica [`Default`].
 //! - Los importes y cantidades usan [`Decimal`] en lugar de `float`; se
 //!   conservan signo y escala sin pérdida.
 //! - Las fechas usan [`Zoned`] (instante + zona horaria IANA o desfase fijo).

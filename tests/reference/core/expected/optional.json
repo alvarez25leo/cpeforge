@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/core/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "timezone_db": "2025.2",
@@ -83,6 +83,7 @@
             "snapshot": {
                 "$class": "Shipment",
                 "aeropuerto": null,
+                "autorizacion": null,
                 "choferes": null,
                 "codPuerto": null,
                 "codTraslado": null,
@@ -110,16 +111,19 @@
             "calls": {},
             "snapshot": {
                 "$class": "Invoice",
+                "agenteVentas": null,
                 "anticipos": null,
                 "cargos": null,
                 "client": null,
                 "company": null,
                 "compra": null,
+                "contrato": null,
                 "correlativo": null,
                 "cuotas": null,
                 "descuentos": null,
                 "details": null,
                 "detraccion": null,
+                "direccionDestino": null,
                 "direccionEntrega": null,
                 "fecVencimiento": null,
                 "fechaEmision": null,
@@ -127,7 +131,9 @@
                 "guiaEmbebida": null,
                 "guias": null,
                 "icbper": null,
+                "incoterm": null,
                 "legends": null,
+                "medioPago": null,
                 "mtoBaseIsc": null,
                 "mtoBaseIvap": null,
                 "mtoBaseOth": null,
@@ -145,6 +151,7 @@
                 "mtoOperInafectas": null,
                 "mtoOtrosTributos": null,
                 "observacion": null,
+                "participantes": null,
                 "perception": null,
                 "redondeo": null,
                 "relDocs": null,

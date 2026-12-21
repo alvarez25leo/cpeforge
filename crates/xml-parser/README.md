@@ -5,7 +5,10 @@ Lectura de comprobantes electrónicos SUNAT en XML a los modelos de
 `DespatchParser`, `ReceiptParser`, `SummaryParser`, `VoidedParser` (devuelve
 `Voided` o `Reversion` según el prefijo `RA`), `RetentionParser` y
 `PerceptionParser`. Todos implementan `cpeforge_core::ports::DocumentParser`
-con entrada `[u8]` y aceptan además un `XmlDocument` ya analizado.
+con entrada `[u8]` y aceptan además un `XmlDocument` ya analizado. La
+factura lee también incoterm, agente de ventas, medio de pago con su
+autorización, contrato, otros participantes y el transporte de carga de cada
+línea con sus tramos y vehículos; la nota, contrato y participantes.
 `XmlReader` ofrece, como contrato, el subconjunto de XPath que usan los
 parsers: rutas absolutas (`/a:b/c:d`) y relativas (`a:b/c:d`), descendientes
 (`//a:b`, `a//b`), comodín `*` y un `@atributo` final. Funciones (`count()`,

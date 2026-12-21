@@ -105,7 +105,7 @@ def main() -> None:
     out = ["# Matriz de inventario y casos — cpeforge-xml 0.1.0", ""]
     out.append(
         "Generada con `python3 oracle/cases/xml/build_matrix.py` a partir de `tests/reference/xml/`. Resultados PHP de "
-        "Greenter v5.4.0 (`866ba448a6436143eff59d77c790bd0decc0d5f4`) con PHP 8.4.17 y Twig 3.30.0, un proceso por caso. "
+        "Greenter v5.5.0 (`8c1f95ec148365af810dc9d8c9286174d6953bd5`) con PHP 8.4.17 y Twig 3.30.0, un proceso por caso. "
         "Pruebas Rust: `crates/xml/tests/parity.rs` (bytes y errores) y `crates/xml/tests/schema.rs` (XSD con xmllint, "
         "salida PHP y Rust)."
     )

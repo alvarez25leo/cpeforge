@@ -213,6 +213,7 @@ fn run_case(case: Case) -> ResultRow {
             "SummaryDetail" => check!(summary::SummaryDetail),
             "Summary" => check!(summary::Summary),
             "SummaryPerception" => check!(summary::SummaryPerception),
+            "SummaryGratuitas" => check!(summary::SummaryGratuitas),
             "Transportist" => check!(despatch::Transportist),
             "VoidedDetail" => check!(voided::VoidedDetail),
             "Voided" => check!(voided::Voided),

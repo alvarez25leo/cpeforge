@@ -48,6 +48,7 @@ fn parse(xml: &Lookup<'_>, dates: &DateContext) -> Result<Perception, XmlParserE
         imp_percibido: Some(imp_percibido),
         imp_cobrado: Some(imp_cobrado),
         observacion: Some(observacion),
+        redondeo: None,
         ind_excepcional,
         details: Some(details),
     })

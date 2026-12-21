@@ -17,7 +17,7 @@ use std::process::Command;
 
 use cpeforge_core::Decimal;
 use cpeforge_core::model::company::Company;
-use cpeforge_core::model::summary::{Summary, SummaryDetail, SummaryRuleIssue};
+use cpeforge_core::model::summary::{Summary, SummaryDetail, SummaryGratuitas, SummaryRuleIssue};
 use cpeforge_xml::{RenderOptions, SummaryBuilder};
 use roxmltree::{Document, Node};
 
@@ -341,6 +341,41 @@ fn igv_gratuito_con_tolerancia_de_uno() {
 }
 
 #[test]
+fn gratuitas_gravadas_sin_igv_no_escriben_9996_y_se_informan() {
+    let detail = SummaryDetail {
+        mto_oper_gratuitas_gravadas: d(10000, 2),
+        mto_igv_gratuitas: None,
+        ..boleta("B001-3")
+    };
+    assert!(!detail.has_free_igv());
+    let names: Vec<String> = tax_totals(&render(&summary(vec![detail.clone()])))[0]
+        .iter()
+        .map(|(id, ..)| id.clone())
+        .collect();
+    assert_eq!(names, vec!["1000".to_owned()]);
+    assert_eq!(detail.sunat_2027_issues()[0].code(), "4019");
+}
+
+#[test]
+fn las_gratuitas_agrupadas_tienen_prioridad_sobre_los_campos_sueltos() {
+    let detail = SummaryDetail {
+        mto_oper_gratuitas_gravadas: d(1, 0),
+        mto_igv_gratuitas: d(1, 0),
+        gratuitas: Some(SummaryGratuitas {
+            mto_gravadas: d(10000, 2),
+            mto_igv: d(1800, 2),
+            ..SummaryGratuitas::default()
+        }),
+        ..boleta("B001-4")
+    };
+    let xml = render(&summary(vec![detail.clone()]));
+    assert_valid_xsd(&xml, "gratuitas-agrupadas");
+    assert_eq!(billing_payments(&xml), vec![vec![pair("06", "100.00")]]);
+    assert_eq!(tax_totals(&xml)[0][1].2, "18.00");
+    assert!(detail.sunat_2027_issues().is_empty());
+}
+
+#[test]
 fn issues_del_resumen_indican_el_item() {
     let doc = summary(vec![
         boleta("B001-1"),
@@ -471,6 +506,7 @@ fn el_nombre_del_adquirente_va_y_vuelve_en_json() {
     assert_eq!(json["clienteNombre"], serde_json::json!("ANA PÉREZ"));
     let back: SummaryDetail = serde_json::from_value(json).unwrap();
     assert_eq!(back, detail);
+    // Como el resto de propiedades, sin valor se serializa `null`.
     let empty = serde_json::to_value(boleta("B001-1")).unwrap();
-    assert!(empty.get("clienteNombre").is_none());
+    assert!(empty["clienteNombre"].is_null());
 }

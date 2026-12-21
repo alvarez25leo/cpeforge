@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/core/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "timezone_db": "2025.2",
@@ -307,6 +307,7 @@
             "snapshot": {
                 "$class": "Shipment",
                 "aeropuerto": null,
+                "autorizacion": null,
                 "choferes": null,
                 "codPuerto": null,
                 "codTraslado": null,
@@ -335,6 +336,7 @@
             "snapshot": {
                 "$class": "Shipment",
                 "aeropuerto": null,
+                "autorizacion": null,
                 "choferes": null,
                 "codPuerto": null,
                 "codTraslado": null,
@@ -362,11 +364,14 @@
             "calls": {},
             "snapshot": {
                 "$class": "DetailAttribute",
+                "cantidad": null,
                 "code": null,
                 "duracion": 0,
                 "fecFin": null,
                 "fecInicio": null,
+                "horaInicio": null,
                 "name": null,
+                "unidad": null,
                 "value": null
             }
         }

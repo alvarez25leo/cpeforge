@@ -155,6 +155,26 @@ pub(crate) fn evaluate<'a>(
     })
 }
 
+/// Como [`evaluate`], con los prefijos resueltos en el ámbito de `scope`.
+pub(crate) fn evaluate_scoped<'a>(
+    document: &'a XmlDocument,
+    query: &str,
+    context: Node<'a>,
+    scope: Node<'a>,
+    registered: &[(&str, &str)],
+) -> Result<Option<Vec<Node<'a>>>, XmlParserError> {
+    let path = Path::compile(query).map_err(|message| XmlParserError::Query {
+        query: query.to_owned(),
+        message,
+    })?;
+    Ok(
+        match path.evaluate_scoped(document, context, scope, registered) {
+            Eval::Nodes(nodes) => Some(nodes),
+            Eval::Undefined(_) => None,
+        },
+    )
+}
+
 /// Consultas de los parsers sobre un documento: valor con cadena vacía por
 /// defecto, nodo opcional y lista de nodos.
 pub(crate) struct Lookup<'a> {

@@ -5,15 +5,15 @@
       "id": "see_unknown_error_message",
       "classification": "DIFERENCIA_DELIBERADA",
       "motivo": "tipado-estatico",
-      "reason": "La referencia resuelve el builder con un nombre de clase arbitrario y lanza Error «Class \"UnknownBuilder\" not found»; Rust solo acepta DocumentKind y devuelve CpeForgeError::UnsupportedDocument.",
-      "compatibility_note": "Un tipo de documento desconocido falla igual en ambos; Rust no tiene nombres de clase dinámicos."
+      "reason": "La referencia lanza DocumentNoSupportException «No existe un XML builder para <clase>» al resolver un nombre de clase arbitrario; Rust solo acepta DocumentKind y devuelve CpeForgeError::UnsupportedDocument («tipo de documento no admitido»).",
+      "compatibility_note": "Un tipo de documento desconocido falla igual en ambos, con un error propio del tipo no soportado; solo cambia el texto."
     },
     {
       "id": "see_invalid_xml_error_message",
       "classification": "DIFERENCIA_DELIBERADA",
       "motivo": "rechazo-explicito",
-      "reason": "Con XML mal formado en sendXmlFile la referencia emite avisos de DOM y luego XmlReaderException «UBL version  no soportada.»; Rust rechaza el XML en el parser de ws con un error tipado.",
-      "compatibility_note": "El fallo ocurre en el mismo método; Rust informa la causa real (XML mal formado)."
+      "reason": "Con XML mal formado en sendXmlFile la referencia lanza XmlReaderException «El contenido no es un XML válido.»; Rust rechaza el XML en el parser de ws con un error tipado que describe la causa.",
+      "compatibility_note": "El fallo ocurre en el mismo método y antes de cualquier envío; solo cambia el texto del error."
     },
     {
       "id": "see_call_1_zip_hash",

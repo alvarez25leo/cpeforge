@@ -62,20 +62,16 @@ const REFERENCE_ONLY_INVALID: &[(&str, &str)] = &[
 /// (diferencias `conformidad-xsd` de `differences.json`).
 const REFERENCE_ONLY_INVALID_FIXED: &[(&str, &str)] = &[
     (
+        "inv21-v55-partial-default",
+        "percepción sin porcentaje: MultiplierFactorNumeric vacío en la referencia; Rust lo omite",
+    ),
+    (
         "inv20-amounts-default",
         "cantidades como 1.0E-6/1.0E+14 en la referencia; Rust usa notación posicional",
     ),
     (
         "inv21-amounts-default",
         "cantidades y porcentajes con exponente en la referencia; Rust usa notación posicional",
-    ),
-    (
-        "inv21-charges-default",
-        "MultiplierFactorNumeric vacío en la referencia; Rust omite el elemento sin factor",
-    ),
-    (
-        "inv21-charges-tests",
-        "MultiplierFactorNumeric vacío en la referencia; Rust omite el elemento sin factor",
     ),
     (
         "inv21-precision-default",
@@ -110,6 +106,22 @@ const RUST_REJECTS: &[(&str, &str)] = &[
 
 /// Casos cuyo XML (la referencia y Rust) no debe validar, con el motivo.
 const EXPECTED_INVALID: &[(&str, &str)] = &[
+    (
+        "perception-v55-cpeforge",
+        "cbc:PayableRoundingAmount (redondeo, validaciones SUNAT del 26.08.2026) aún no está en el XSD ubl-validator 2.3.0",
+    ),
+    (
+        "perception-v55-default",
+        "cbc:PayableRoundingAmount (redondeo, validaciones SUNAT del 26.08.2026) aún no está en el XSD ubl-validator 2.3.0",
+    ),
+    (
+        "retention-v55-cpeforge",
+        "cbc:PayableRoundingAmount (redondeo, validaciones SUNAT del 26.08.2026) aún no está en el XSD ubl-validator 2.3.0",
+    ),
+    (
+        "retention-v55-default",
+        "cbc:PayableRoundingAmount (redondeo, validaciones SUNAT del 26.08.2026) aún no está en el XSD ubl-validator 2.3.0",
+    ),
     (
         "cr20-empty-default",
         "documento vacío: importes obligatorios vacíos",
@@ -366,7 +378,7 @@ fn xml_validates_against_xsd() -> TestResult {
 }
 
 /// Frontera con `xmldsig`: el XML sin firma deja libre el contenedor de la
-/// firma y referencia `#CPEFORGE-SIGN`, y los fixtures conservan bytes intactos.
+/// firma y referencia `#CPEForgeSign`, y los fixtures conservan bytes intactos.
 #[test]
 fn unsigned_xml_reserves_signature_slot() -> TestResult {
     let reference = workspace().join("tests/reference/xml/expected");
@@ -393,7 +405,7 @@ fn unsigned_xml_reserves_signature_slot() -> TestResult {
                 file.path().display()
             );
             assert!(
-                xml.contains("<cbc:URI>#CPEFORGE-SIGN</cbc:URI>"),
+                xml.contains("<cbc:URI>#CPEForgeSign</cbc:URI>"),
                 "{}",
                 file.path().display()
             );

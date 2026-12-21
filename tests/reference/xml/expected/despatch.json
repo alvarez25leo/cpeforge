@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/xml/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "twig_version": "v3.30.0",
@@ -10,232 +10,208 @@
     "cases_file": "despatch.json",
     "results": {
         "desp2022-full-default": {
-            "now": 1794356315,
-            "sha256": "4f4b152ba6ced462254054f11d1a28a9ec548d9d62f0f9fdcbf4f55b044e3c83",
-            "bytes": 8676,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "0f048a8dbb26600641a1665f21a16c9923e5018a05abb3844d5a8ff1a93a3845",
+            "bytes": 8675,
+            "deprecations": []
         },
         "desp2022-full-cpeforge": {
-            "now": 1794356315,
-            "sha256": "4f4b152ba6ced462254054f11d1a28a9ec548d9d62f0f9fdcbf4f55b044e3c83",
-            "bytes": 8676,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "0f048a8dbb26600641a1665f21a16c9923e5018a05abb3844d5a8ff1a93a3845",
+            "bytes": 8675,
+            "deprecations": []
         },
         "desp2022-full-tests": {
-            "now": 1794356315,
-            "sha256": "4f4b152ba6ced462254054f11d1a28a9ec548d9d62f0f9fdcbf4f55b044e3c83",
-            "bytes": 8676,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "0f048a8dbb26600641a1665f21a16c9923e5018a05abb3844d5a8ff1a93a3845",
+            "bytes": 8675,
+            "deprecations": []
         },
         "desp-full-default": {
-            "now": 1794356315,
-            "sha256": "b4a2c24b2cf5d52a9a1527ce02db856a92bda0261632c8ca3de1f33765b2b723",
-            "bytes": 4853,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "55e3373e8deda3fbceed8636b72fd6d42c71505888df2571d5351ea94b024118",
+            "bytes": 4852,
+            "deprecations": []
         },
         "desp-full-cpeforge": {
-            "now": 1794356315,
-            "sha256": "b4a2c24b2cf5d52a9a1527ce02db856a92bda0261632c8ca3de1f33765b2b723",
-            "bytes": 4853,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "55e3373e8deda3fbceed8636b72fd6d42c71505888df2571d5351ea94b024118",
+            "bytes": 4852,
+            "deprecations": []
         },
         "desp-full-tests": {
-            "now": 1794356315,
-            "sha256": "b4a2c24b2cf5d52a9a1527ce02db856a92bda0261632c8ca3de1f33765b2b723",
-            "bytes": 4853,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "55e3373e8deda3fbceed8636b72fd6d42c71505888df2571d5351ea94b024118",
+            "bytes": 4852,
+            "deprecations": []
         },
         "desp-version-null-default": {
-            "now": 1794356315,
-            "sha256": "b4a2c24b2cf5d52a9a1527ce02db856a92bda0261632c8ca3de1f33765b2b723",
-            "bytes": 4853,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "55e3373e8deda3fbceed8636b72fd6d42c71505888df2571d5351ea94b024118",
+            "bytes": 4852,
+            "deprecations": []
         },
         "desp-version-space-default": {
-            "now": 1794356315,
-            "sha256": "b4a2c24b2cf5d52a9a1527ce02db856a92bda0261632c8ca3de1f33765b2b723",
-            "bytes": 4853,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "55e3373e8deda3fbceed8636b72fd6d42c71505888df2571d5351ea94b024118",
+            "bytes": 4852,
+            "deprecations": []
         },
         "desp-version-2023-default": {
-            "now": 1794356315,
-            "sha256": "b4a2c24b2cf5d52a9a1527ce02db856a92bda0261632c8ca3de1f33765b2b723",
-            "bytes": 4853,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "55e3373e8deda3fbceed8636b72fd6d42c71505888df2571d5351ea94b024118",
+            "bytes": 4852,
+            "deprecations": []
         },
         "desp2022-minimal-default": {
-            "now": 1794356316,
-            "sha256": "7db62a5e144a5474f41cf273a850b1d47d54902161b9126cc7a71fe95c5ecc51",
-            "bytes": 3405,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "b6306b6901a438bd41df434a8fc71bcad239130ae71d086befded301d0b21c5f",
+            "bytes": 3404,
+            "deprecations": []
         },
         "desp2022-minimal-tests": {
-            "now": 1794356316,
-            "sha256": "7db62a5e144a5474f41cf273a850b1d47d54902161b9126cc7a71fe95c5ecc51",
-            "bytes": 3405,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "b6306b6901a438bd41df434a8fc71bcad239130ae71d086befded301d0b21c5f",
+            "bytes": 3404,
+            "deprecations": []
         },
         "desp-minimal-default": {
-            "now": 1794356316,
-            "sha256": "2c97fb165fede51f815fa9d3e738a5d65d1f9ffe06d4df2e53d4c8747e89ea47",
-            "bytes": 2742,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "171071e00e82729b8357d3c809eb480e8353ac07fa228453d8afca281e29bedc",
+            "bytes": 2741,
+            "deprecations": []
         },
         "desp-minimal-tests": {
-            "now": 1794356316,
-            "sha256": "2c97fb165fede51f815fa9d3e738a5d65d1f9ffe06d4df2e53d4c8747e89ea47",
-            "bytes": 2742,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "171071e00e82729b8357d3c809eb480e8353ac07fa228453d8afca281e29bedc",
+            "bytes": 2741,
+            "deprecations": []
         },
         "desp2022-airport-default": {
-            "now": 1794356316,
-            "sha256": "f8e7717a6f1f28f830953cf92e6fccf79e32fc28abb0049d1e698c415e7179f3",
-            "bytes": 8637,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "91713e7463e148aa33c1b4bec441221afdb7c91276c6921bbe8c185026fca74f",
+            "bytes": 8636,
+            "deprecations": []
         },
         "desp-airport-default": {
-            "now": 1794356316,
-            "sha256": "123365686e651ca90d03a0948cc10b5f64e4c566c8b05da3517d098716061706",
-            "bytes": 4840,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "aa47bd33f807606b4d82b6919c2bb337aadb56587b43b57a8dc2be70686f28f0",
+            "bytes": 4839,
+            "deprecations": []
         },
         "desp2022-null-nro-default": {
-            "now": 1794356316,
+            "now": 1797886489,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Despatch\\AdditionalDoc::getNro(): Return value must be of type string, null returned\") in \"despatch2022.xml.twig\" at line 20.",
+                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Despatch\\AdditionalDoc::getNro(): Return value must be of type string, null returned\") in \"despatch2022.xml.twig\" at line 19.",
                 "previous": {
                     "class": "TypeError",
                     "message": "CPEForge\\Model\\Despatch\\AdditionalDoc::getNro(): Return value must be of type string, null returned"
                 }
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "desp2022-null-nro-tests": {
-            "now": 1794356316,
+            "now": 1797886489,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Despatch\\AdditionalDoc::getNro(): Return value must be of type string, null returned\") in \"despatch2022.xml.twig\" at line 20.",
+                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Despatch\\AdditionalDoc::getNro(): Return value must be of type string, null returned\") in \"despatch2022.xml.twig\" at line 19.",
                 "previous": {
                     "class": "TypeError",
                     "message": "CPEForge\\Model\\Despatch\\AdditionalDoc::getNro(): Return value must be of type string, null returned"
                 }
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "desp2022-quantities-default": {
-            "now": 1794356316,
-            "sha256": "62d07801986f6d784e0d9a9b2d52af8c520d42be57c6e6eac61c4f0577ab417e",
-            "bytes": 9030,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886489,
+            "sha256": "19467dc0dab8806d39048ebe95932631ea8e4c07b5d2be15d114f263c54e3a91",
+            "bytes": 9029,
+            "deprecations": []
+        },
+        "desp2022-v55-default": {
+            "now": 1797886489,
+            "sha256": "55fd6ed55da0da5401f864235fe21b5230f66ed59c0204f4e4cb079c62a09e6d",
+            "bytes": 10590,
+            "deprecations": []
+        },
+        "desp2022-v55-cpeforge": {
+            "now": 1797886489,
+            "sha256": "55fd6ed55da0da5401f864235fe21b5230f66ed59c0204f4e4cb079c62a09e6d",
+            "bytes": 10590,
+            "deprecations": []
+        },
+        "desp2022-v55-tests": {
+            "now": 1797886490,
+            "sha256": "55fd6ed55da0da5401f864235fe21b5230f66ed59c0204f4e4cb079c62a09e6d",
+            "bytes": 10590,
+            "deprecations": []
+        },
+        "desp2022-v55-empty-auth-default": {
+            "now": 1797886490,
+            "sha256": "3ea058d1fc3ef065da14bbbfcad633eeba0d3a2521e96c30c9b55950574326f1",
+            "bytes": 8678,
+            "deprecations": []
         },
         "desp2022-special-default": {
-            "now": 1794356316,
-            "sha256": "e5162f837b38e866a1a8764847d86b3b8d0c30c6d202d4f5c1c8a3b593b23fc3",
-            "bytes": 8708,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "a5c461f59834e5c3a6fc0fe387ac7cf86a772dd61b29068915a46671b1f1bc68",
+            "bytes": 8707,
+            "deprecations": []
         },
         "desp2022-special-cpeforge": {
-            "now": 1794356316,
-            "sha256": "e5162f837b38e866a1a8764847d86b3b8d0c30c6d202d4f5c1c8a3b593b23fc3",
-            "bytes": 8708,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "a5c461f59834e5c3a6fc0fe387ac7cf86a772dd61b29068915a46671b1f1bc68",
+            "bytes": 8707,
+            "deprecations": []
         },
         "desp-empty-default": {
-            "now": 1794356316,
-            "sha256": "17f9950e0859b93f1fbb004ef7fdff2222c34b9062160e7f057190c21bfd9d55",
-            "bytes": 2254,
+            "now": 1797886490,
+            "sha256": "971016dbe290fb8a3379bc8455033705cccb1da5e2d16f5d3dbd14408d4a558c",
+            "bytes": 2253,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "desp-empty-cpeforge": {
-            "now": 1794356316,
-            "sha256": "17f9950e0859b93f1fbb004ef7fdff2222c34b9062160e7f057190c21bfd9d55",
-            "bytes": 2254,
+            "now": 1797886490,
+            "sha256": "971016dbe290fb8a3379bc8455033705cccb1da5e2d16f5d3dbd14408d4a558c",
+            "bytes": 2253,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "desp-empty-tests": {
-            "now": 1794356316,
+            "now": 1797886490,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"despatch.xml.twig\" at line 32."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "desp2022-empty-default": {
-            "now": 1794356316,
-            "sha256": "56a3cf477ba14c829e6518664ed62d51a73a6ca1193c9fbbd5639914bbb037d9",
-            "bytes": 2903,
+            "now": 1797886490,
+            "sha256": "f801bd27f774abf35841936b755f65a35a4b5374b599c67870dcb7a1919004a6",
+            "bytes": 2902,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "desp2022-empty-cpeforge": {
-            "now": 1794356316,
-            "sha256": "56a3cf477ba14c829e6518664ed62d51a73a6ca1193c9fbbd5639914bbb037d9",
-            "bytes": 2903,
+            "now": 1797886490,
+            "sha256": "f801bd27f774abf35841936b755f65a35a4b5374b599c67870dcb7a1919004a6",
+            "bytes": 2902,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "desp2022-empty-tests": {
-            "now": 1794356316,
+            "now": 1797886490,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"despatch2022.xml.twig\" at line 34."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/despatch2022.xml.twig at line 1."
-            ]
+            "deprecations": []
         }
     }
 }

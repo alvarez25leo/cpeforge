@@ -37,6 +37,7 @@ pub fn documento(c: &Contexto) -> Resultado {
         company: empresa(),
         proveedor: cliente(),
         observacion: s("NOTA /><!-- HI -->"),
+        redondeo: None,
         imp_retenido: d(10, 0),
         imp_pagado: d(200, 0),
         regimen: s("01"),

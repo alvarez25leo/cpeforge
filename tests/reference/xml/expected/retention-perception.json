@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/xml/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "twig_version": "v3.30.0",
@@ -10,224 +10,212 @@
     "cases_file": "retention-perception.json",
     "results": {
         "retention-full-default": {
-            "now": 1794356884,
-            "sha256": "0b5a9944759105007d2123037465692f651f09a496d47422f43e2c6635b85a2f",
-            "bytes": 3467,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "5532a568929a72700a8e1ced1b7368942076425a7a61a9289db69b7872fe8f3f",
+            "bytes": 3868,
+            "deprecations": []
         },
         "retention-full-cpeforge": {
-            "now": 1794356884,
-            "sha256": "8164186f4d1c54c4411f32a2c1ddcda4618a3ba29bdf53b0b035a39ec219d454",
-            "bytes": 3437,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "5532a568929a72700a8e1ced1b7368942076425a7a61a9289db69b7872fe8f3f",
+            "bytes": 3868,
+            "deprecations": []
         },
         "retention-full-tests": {
-            "now": 1794356884,
-            "sha256": "8164186f4d1c54c4411f32a2c1ddcda4618a3ba29bdf53b0b035a39ec219d454",
-            "bytes": 3437,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "5532a568929a72700a8e1ced1b7368942076425a7a61a9289db69b7872fe8f3f",
+            "bytes": 3868,
+            "deprecations": []
         },
         "retention-partial-default": {
-            "now": 1794356884,
-            "sha256": "820a446f91b5913185d23a1d93e995cb7c6007ad79a2ce333e539f3f35f1f021",
-            "bytes": 3521,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "a062abc8f5cfbc149181e34c5d4f48464413ecfa84bce9af07d1fafb35ea2d5c",
+            "bytes": 3952,
+            "deprecations": []
         },
         "retention-partial-tests": {
-            "now": 1794356884,
-            "sha256": "820a446f91b5913185d23a1d93e995cb7c6007ad79a2ce333e539f3f35f1f021",
-            "bytes": 3521,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "a062abc8f5cfbc149181e34c5d4f48464413ecfa84bce9af07d1fafb35ea2d5c",
+            "bytes": 3952,
+            "deprecations": []
         },
         "retention-empty-default": {
-            "now": 1794356884,
-            "sha256": "451b901e86541b35d6301cda46b35e12a1e2a263cdb2db6bba25fdbf2d359990",
-            "bytes": 2203,
+            "now": 1797886496,
+            "sha256": "1f5e68d14ccbddb52909c9a0d149a3f066ca511f975f5d84c287fe8b917f63f1",
+            "bytes": 1858,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "retention-empty-cpeforge": {
-            "now": 1794356884,
-            "sha256": "451b901e86541b35d6301cda46b35e12a1e2a263cdb2db6bba25fdbf2d359990",
-            "bytes": 2203,
+            "now": 1797886496,
+            "sha256": "1f5e68d14ccbddb52909c9a0d149a3f066ca511f975f5d84c287fe8b917f63f1",
+            "bytes": 1858,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "retention-empty-tests": {
-            "now": 1794356884,
+            "now": 1797886496,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"retention.xml.twig\" at line 13."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "retention-no-provider-default": {
-            "now": 1794356884,
-            "sha256": "85772d90867b6f807112a96fa6fadf95cff0a0fb97865001147f526aa8e70f15",
-            "bytes": 3390,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "30f92202899be735a4d77b2155f1b016f2e4e66c199ff72f8b460bb845ac92e0",
+            "bytes": 3447,
+            "deprecations": []
         },
         "retention-no-provider-cpeforge": {
-            "now": 1794356885,
-            "sha256": "85772d90867b6f807112a96fa6fadf95cff0a0fb97865001147f526aa8e70f15",
-            "bytes": 3390,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "30f92202899be735a4d77b2155f1b016f2e4e66c199ff72f8b460bb845ac92e0",
+            "bytes": 3447,
+            "deprecations": []
         },
         "retention-no-provider-tests": {
-            "now": 1794356885,
+            "now": 1797886496,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"tipoDoc\") on a null variable in \"retention.xml.twig\" at line 55."
+                "message": "Impossible to access an attribute (\"tipoDoc\") on a null variable in \"retention.xml.twig\" at line 59."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "deprecations": []
+        },
+        "retention-v55-default": {
+            "now": 1797886496,
+            "sha256": "05a55cef869f662fae7bd2ba5cfe63f2472a991c98212c9fc5f8d458ed3f1f2c",
+            "bytes": 3301,
+            "deprecations": []
+        },
+        "retention-v55-cpeforge": {
+            "now": 1797886496,
+            "sha256": "05a55cef869f662fae7bd2ba5cfe63f2472a991c98212c9fc5f8d458ed3f1f2c",
+            "bytes": 3301,
+            "deprecations": []
+        },
+        "retention-v55-no-address-default": {
+            "now": 1797886496,
+            "sha256": "c0fe609f2160ac49696358cec5582ab4e3fc0b8940bd393d55d594dc90a29f4b",
+            "bytes": 2746,
+            "deprecations": []
         },
         "retention-v540-default": {
-            "now": 1794356885,
-            "sha256": "18af250f518760be8cd3ccef1a5a373fbb994054480647a7e5f91c5f5e724891",
-            "bytes": 3065,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "4accf6a149ad9099368511f32a0259a3ad5b33dccce5d1e07e3e861c9bc832d0",
+            "bytes": 3496,
+            "deprecations": []
         },
         "retention-v540-tests": {
-            "now": 1794356885,
-            "sha256": "18af250f518760be8cd3ccef1a5a373fbb994054480647a7e5f91c5f5e724891",
-            "bytes": 3065,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/retention.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "4accf6a149ad9099368511f32a0259a3ad5b33dccce5d1e07e3e861c9bc832d0",
+            "bytes": 3496,
+            "deprecations": []
         },
         "perception-full-default": {
-            "now": 1794356885,
-            "sha256": "01612b1e01c295936109fe3e5f93745afa12edde5357c8b8e0195113b548f61d",
-            "bytes": 3324,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "2274fc417bb55fb793dd05a77b3308497203e7d329f662d8cc18720ae9abdd35",
+            "bytes": 3755,
+            "deprecations": []
         },
         "perception-full-cpeforge": {
-            "now": 1794356885,
-            "sha256": "01612b1e01c295936109fe3e5f93745afa12edde5357c8b8e0195113b548f61d",
-            "bytes": 3324,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "2274fc417bb55fb793dd05a77b3308497203e7d329f662d8cc18720ae9abdd35",
+            "bytes": 3755,
+            "deprecations": []
         },
         "perception-full-tests": {
-            "now": 1794356885,
-            "sha256": "01612b1e01c295936109fe3e5f93745afa12edde5357c8b8e0195113b548f61d",
-            "bytes": 3324,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "2274fc417bb55fb793dd05a77b3308497203e7d329f662d8cc18720ae9abdd35",
+            "bytes": 3755,
+            "deprecations": []
         },
         "perception-partial-default": {
-            "now": 1794356885,
-            "sha256": "694099c4cbbd9275b102e2f20561d1a9640911cb186ea6fef8991b80413d8920",
-            "bytes": 3549,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "fa99caccaa32f0a4efbbecbb2db8163785931f6185299d31370be5a32b2ff142",
+            "bytes": 3980,
+            "deprecations": []
         },
         "perception-partial-tests": {
-            "now": 1794356885,
-            "sha256": "694099c4cbbd9275b102e2f20561d1a9640911cb186ea6fef8991b80413d8920",
-            "bytes": 3549,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "fa99caccaa32f0a4efbbecbb2db8163785931f6185299d31370be5a32b2ff142",
+            "bytes": 3980,
+            "deprecations": []
         },
         "perception-empty-default": {
-            "now": 1794356885,
-            "sha256": "1d6e8831b6d0082df4bb23d796e0b4d9c718cf029086f9cd9326bd3ad91f392f",
-            "bytes": 2214,
+            "now": 1797886497,
+            "sha256": "d6beceb05d241b4328eb806bdb66c093a1acbb950ce051dfc5643c8da64f0286",
+            "bytes": 1869,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "perception-empty-cpeforge": {
-            "now": 1794356885,
-            "sha256": "1d6e8831b6d0082df4bb23d796e0b4d9c718cf029086f9cd9326bd3ad91f392f",
-            "bytes": 2214,
+            "now": 1797886497,
+            "sha256": "d6beceb05d241b4328eb806bdb66c093a1acbb950ce051dfc5643c8da64f0286",
+            "bytes": 1869,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "perception-empty-tests": {
-            "now": 1794356885,
+            "now": 1797886497,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"perception.xml.twig\" at line 13."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "perception-no-provider-default": {
-            "now": 1794356885,
-            "sha256": "dc7f2c8634f9056c3e65b7bfe12341b2dae1067e516127e0512a517c76496270",
-            "bytes": 3277,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "2f9f583c018b6ede8e185c22f11dd927e84391b4a9e60baa142c80a39f758a39",
+            "bytes": 3334,
+            "deprecations": []
         },
         "perception-no-provider-cpeforge": {
-            "now": 1794356885,
-            "sha256": "dc7f2c8634f9056c3e65b7bfe12341b2dae1067e516127e0512a517c76496270",
-            "bytes": 3277,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "2f9f583c018b6ede8e185c22f11dd927e84391b4a9e60baa142c80a39f758a39",
+            "bytes": 3334,
+            "deprecations": []
         },
         "perception-no-provider-tests": {
-            "now": 1794356885,
+            "now": 1797886497,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"tipoDoc\") on a null variable in \"perception.xml.twig\" at line 58."
+                "message": "Impossible to access an attribute (\"tipoDoc\") on a null variable in \"perception.xml.twig\" at line 62."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "deprecations": []
+        },
+        "perception-v55-default": {
+            "now": 1797886497,
+            "sha256": "edeb1a48c405485e9f6bdc8259b928eaadf22d331f6ded4bf06e1bee2b941821",
+            "bytes": 3326,
+            "deprecations": []
+        },
+        "perception-v55-cpeforge": {
+            "now": 1797886497,
+            "sha256": "edeb1a48c405485e9f6bdc8259b928eaadf22d331f6ded4bf06e1bee2b941821",
+            "bytes": 3326,
+            "deprecations": []
+        },
+        "perception-v55-no-address-default": {
+            "now": 1797886497,
+            "sha256": "2b3f454d7b981942fbed4b056436e59290f29f85d2e9fa0a168f471d1efd9a06",
+            "bytes": 2771,
+            "deprecations": []
         },
         "perception-v540-default": {
-            "now": 1794356885,
-            "sha256": "ea2f2e8e6c53816281f7c9cec872b37260b103ef137f00046b495e4bcc51d030",
-            "bytes": 3145,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "4b08b91a738935fb5239fbd35400b4902c619c8f99a12d792dc7b835df858d1c",
+            "bytes": 3576,
+            "deprecations": []
         },
         "perception-v540-tests": {
-            "now": 1794356885,
-            "sha256": "ea2f2e8e6c53816281f7c9cec872b37260b103ef137f00046b495e4bcc51d030",
-            "bytes": 3145,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/perception.xml.twig at line 1."
-            ]
+            "now": 1797886497,
+            "sha256": "4b08b91a738935fb5239fbd35400b4902c619c8f99a12d792dc7b835df858d1c",
+            "bytes": 3576,
+            "deprecations": []
         }
     }
 }

@@ -1682,6 +1682,343 @@
           }
         ]
       }
+    },
+    {
+      "id": "summary-v55-default",
+      "description": "Resumen con gratuitas agrupadas, nombre del adquirente y boleta sin adquirente [default]",
+      "builder": "SummaryBuilder",
+      "options": {},
+      "input": {
+        "$class": "Summary",
+        "correlativo": "001",
+        "fecGeneracion": {
+          "$datetime": "2024-01-31T20:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "fecResumen": {
+          "$datetime": "2024-02-01T03:00:00+00:00",
+          "tz": "UTC",
+          "class": "DateTimeImmutable"
+        },
+        "moneda": "PEN",
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "details": [
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-10",
+            "estado": "1",
+            "total": {
+              "$decimal": "0"
+            },
+            "mtoIGV": {
+              "$decimal": "0"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18"
+            },
+            "clienteTipo": "1",
+            "clienteNro": "00000001",
+            "clienteNombre": "A & B <S.A.> \"comillas\" 'apostrofe'",
+            "gratuitas": {
+              "$class": "SummaryGratuitas",
+              "mtoGravadas": {
+                "$decimal": "50"
+              },
+              "mtoExoneradas": {
+                "$decimal": "5"
+              },
+              "mtoInafectas": {
+                "$decimal": "3"
+              },
+              "mtoExportacion": {
+                "$decimal": "0"
+              },
+              "mtoIgv": {
+                "$decimal": "9"
+              }
+            }
+          },
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-11",
+            "estado": "1",
+            "total": {
+              "$decimal": "15"
+            },
+            "mtoOperGravadas": {
+              "$decimal": "0"
+            },
+            "mtoIGV": {
+              "$decimal": "0"
+            },
+            "gratuitas": {
+              "$class": "SummaryGratuitas",
+              "mtoInafectas": {
+                "$decimal": "15"
+              }
+            }
+          },
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-12",
+            "estado": "1",
+            "total": {
+              "$decimal": "10"
+            },
+            "mtoOperGravadas": {
+              "$decimal": "10"
+            },
+            "mtoIGV": {
+              "$decimal": "1.8"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18"
+            },
+            "clienteTipo": "0",
+            "clienteNro": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary-v55-cpeforge",
+      "description": "Resumen con gratuitas agrupadas, nombre del adquirente y boleta sin adquirente [cpeforge]",
+      "builder": "SummaryBuilder",
+      "options": {
+        "autoescape": false
+      },
+      "input": {
+        "$class": "Summary",
+        "correlativo": "001",
+        "fecGeneracion": {
+          "$datetime": "2024-01-31T20:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "fecResumen": {
+          "$datetime": "2024-02-01T03:00:00+00:00",
+          "tz": "UTC",
+          "class": "DateTimeImmutable"
+        },
+        "moneda": "PEN",
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "details": [
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-10",
+            "estado": "1",
+            "total": {
+              "$decimal": "0"
+            },
+            "mtoIGV": {
+              "$decimal": "0"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18"
+            },
+            "clienteTipo": "1",
+            "clienteNro": "00000001",
+            "clienteNombre": "A & B <S.A.> \"comillas\" 'apostrofe'",
+            "gratuitas": {
+              "$class": "SummaryGratuitas",
+              "mtoGravadas": {
+                "$decimal": "50"
+              },
+              "mtoExoneradas": {
+                "$decimal": "5"
+              },
+              "mtoInafectas": {
+                "$decimal": "3"
+              },
+              "mtoExportacion": {
+                "$decimal": "0"
+              },
+              "mtoIgv": {
+                "$decimal": "9"
+              }
+            }
+          },
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-11",
+            "estado": "1",
+            "total": {
+              "$decimal": "15"
+            },
+            "mtoOperGravadas": {
+              "$decimal": "0"
+            },
+            "mtoIGV": {
+              "$decimal": "0"
+            },
+            "gratuitas": {
+              "$class": "SummaryGratuitas",
+              "mtoInafectas": {
+                "$decimal": "15"
+              }
+            }
+          },
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-12",
+            "estado": "1",
+            "total": {
+              "$decimal": "10"
+            },
+            "mtoOperGravadas": {
+              "$decimal": "10"
+            },
+            "mtoIGV": {
+              "$decimal": "1.8"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18"
+            },
+            "clienteTipo": "0",
+            "clienteNro": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary-v55-export-default",
+      "description": "Resumen: gratuitas de exportación (09) y adquirente sin tipo [default]",
+      "builder": "SummaryBuilder",
+      "options": {},
+      "input": {
+        "$class": "Summary",
+        "correlativo": "001",
+        "fecGeneracion": {
+          "$datetime": "2024-01-31T20:00:00-05:00",
+          "tz": "America/Lima",
+          "class": "DateTimeImmutable"
+        },
+        "fecResumen": {
+          "$datetime": "2024-02-01T03:00:00+00:00",
+          "tz": "UTC",
+          "class": "DateTimeImmutable"
+        },
+        "moneda": "PEN",
+        "company": {
+          "$class": "Company",
+          "ruc": "20000000001",
+          "razonSocial": "EMPRESA SINTETICA S.A.C.",
+          "nombreComercial": "SINTETICA",
+          "address": {
+            "$class": "Address",
+            "ubigueo": "150101",
+            "departamento": "LIMA",
+            "provincia": "LIMA",
+            "distrito": "LIMA",
+            "urbanizacion": "CERCADO",
+            "direccion": "AV. FICTICIA 123",
+            "codigoPais": "PE",
+            "codLocal": "0001"
+          },
+          "email": "facturacion@example.test",
+          "telephone": "01-0000000"
+        },
+        "details": [
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-13",
+            "estado": "1",
+            "total": {
+              "$decimal": "0"
+            },
+            "mtoIGV": {
+              "$decimal": "0"
+            },
+            "porcentajeIgv": {
+              "$decimal": "18"
+            },
+            "clienteTipo": "1",
+            "clienteNro": "00000001",
+            "gratuitas": {
+              "$class": "SummaryGratuitas",
+              "mtoExportacion": {
+                "$decimal": "25"
+              },
+              "mtoIgv": {
+                "$decimal": "0"
+              }
+            }
+          },
+          {
+            "$class": "SummaryDetail",
+            "tipoDoc": "03",
+            "serieNro": "B001-14",
+            "estado": "1",
+            "total": {
+              "$decimal": "0"
+            },
+            "mtoIGV": {
+              "$decimal": "0"
+            },
+            "clienteTipo": "",
+            "clienteNro": "00000002",
+            "porcentajeIgv": {
+              "$decimal": "18"
+            },
+            "gratuitas": {
+              "$class": "SummaryGratuitas",
+              "mtoGravadas": {
+                "$decimal": "10"
+              },
+              "mtoExportacion": {
+                "$decimal": "12"
+              },
+              "mtoIgv": {
+                "$decimal": "1.8"
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }

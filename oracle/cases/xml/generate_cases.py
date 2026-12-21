@@ -21,7 +21,7 @@ dec, dt, obj = core.dec, core.dt, core.obj
 
 # Opciones de Twig observadas en el código y pruebas de Greenter.
 DEFAULT = {}  # TwigBuilder sin opciones: autoescape "html", strict_variables false.
-CPEFORGE = {"autoescape": False}  # Fachadas See y Api (cpeforge y la referencia).
+CPEFORGE = {"autoescape": False}  # Escape desactivado explícito (las fachadas escapan desde v5.5.0).
 TESTS = {"cache": False, "strict_variables": True, "autoescape": False}  # pruebas PHP del paquete.
 STRICT_HTML = {"strict_variables": True}
 
@@ -361,6 +361,53 @@ def invoice_cases():
     )
     cases += with_options("inv21-empty-lists", "Listas vacías", b, minimal_invoice("2.1", details=[], legends=[], guias=[], relDocs=[], cuotas=[], cargos=[], descuentos=[], anticipos=[]), ("default",))
 
+    # v5.5.0: contrato, participantes, agente de ventas, incoterm, medio de
+    # pago, dirección de destino y transporte de carga con tramos.
+    v55 = core.invoice_v55()
+    v55["ublVersion"] = "2.1"
+    cases += with_options("inv21-v55", "Factura 2.1 con las extensiones de la v5.5.0", b, v55)
+    lines = [
+        line("G17", "17", mtoValorGratuito=dec("50"), porcentajeIgv=dec("4")),
+        line("G40", "40", mtoValorGratuito=dec("50"), igv=dec("0")),
+        line("E40", "40", igv=dec("0")),
+        line("G13", "13", mtoValorGratuito=dec("50")),
+        line("GT8", "10", codProdGS1="77500001"),
+        line("GT12", "10", codProdGS1="775000000001"),
+        line("GT14", "10", codProdGS1="17750000000001"),
+        line("GT7", "10", codProdGS1="7750000"),
+        line("PCT", "10", porcentajeIgv=dec("0.00001"), isc=dec("1"), mtoBaseIsc=dec("10"), porcentajeIsc=dec("12.123456"), tipSisIsc="01",
+             otroTributo=dec("1"), mtoBaseOth=dec("10"), porcentajeOth=dec("1.0E-5")),
+        line("BOL", "10", icbper=dec("1.00"), unidad="BG"),
+        line("ATR", "10", atributos=[
+            obj("DetailAttribute", code="4009", name="Cantidad", value="X", cantidad=dec("2.5"), unidad="KGM"),
+            obj("DetailAttribute", code="4010", name="Sin unidad", cantidad=dec("0")),
+            obj("DetailAttribute", code="4011", name="Hora", horaInicio=dt("2024-03-01T07:05:09-05:00", cls="DateTime"), fecFin=dt("2024-03-02T00:00:00-05:00", cls="DateTime")),
+        ]),
+    ]
+    sparse = minimal_invoice(
+        "2.1",
+        details=lines,
+        company=core.company(nombreComercial="", address=obj("Address", codLocal="0000", codigoPais="PE")),
+        client=core.client(address=core.address(urbanizacion="URB. SINTETICA", provincia="CALLAO", departamento="CALLAO", distrito="BELLAVISTA")),
+        formaPago=obj("FormaPagoCredito", [dec("118")]),
+        cuotas=[obj("Cuota", monto=dec("100"), fechaPago=dt("2024-04-15T00:00:00-05:00")), obj("Cuota", monto=dec("18"))],
+        legends=[obj("Legend", code="1000", value=SPECIAL)],
+        observacion=SPECIAL,
+        direccionEntrega=obj("Address", codigoPais="US"),
+    )
+    cases += with_options(
+        "inv21-v55-partial",
+        "Medio de pago sin autorización y percepción sin porcentaje",
+        b,
+        minimal_invoice(
+            "2.1",
+            medioPago=obj("MedioPago", codigo="001"),
+            perception=obj("SalePerception", codReg="01", mtoBase=dec("100"), mto=dec("2"), mtoTotal=dec("102")),
+        ),
+        ("default",),
+    )
+    cases += with_options("inv21-v55-lines", "Tributo 9996 en 17/40 gratuitos, GTIN, Percent, ICBPER, atributos y direcciones parciales", b, sparse, ("default", "cpeforge"))
+
     # Selección de plantilla.
     for key, version in [("v22", "2.2"), ("vnull", None), ("vempty", ""), ("vspace", "2.1 "), ("v2", "2"), ("vtraversal", "2.1.xml.twig/../invoice2.0")]:
         cases.append(case(f"inv-version-{key}", f"ublVersion {version!r} no tiene plantilla", b, minimal_invoice(version)))
@@ -405,6 +452,30 @@ def note_cases():
         )
         cases += with_options(f"cr{tag}-taxes", f"Tributos de nota de crédito {version}", b, taxes, ("default",))
         cases += with_options(f"db{tag}-taxes", f"Tributos de nota de débito {version}", b, set_fields(taxes, tipoDoc="08"), ("default",))
+    v55_note = note(
+        "08",
+        "2.1",
+        detraccion=obj("Detraction", percent=dec("4.00"), mount=dec("40.00"), ctaBanco="00-000-000000", codMedioPago="001", codBienDetraccion="027"),
+        contrato=core.contrato(),
+        participantes=[core.client(tipoDoc="6", numDoc="20000000004", rznSocial="SOCIO SINTETICO")],
+        legends=[obj("Legend", code="1000", value=SPECIAL)],
+        desMotivo=SPECIAL,
+        company=core.company(nombreComercial=None),
+    )
+    cases += with_options("db21-v55", "Nota de débito 2.1 con detracción, contrato, participantes y motivo en CDATA", b, v55_note, ("default", "cpeforge"))
+    cases += with_options("cr21-v55", "Nota de crédito 2.1 con contrato, participantes y cuota sin fecha", b,
+                          set_fields(v55_note, tipoDoc="07", serie="FC01", detraccion=None, formaPago=obj("FormaPagoCredito", [dec("10")]), cuotas=[obj("Cuota", monto=dec("10"))]),
+                          ("default", "cpeforge"))
+    free_lines = [
+        line("G17", "17", mtoValorGratuito=dec("50"), porcentajeIgv=dec("4")),
+        line("G40", "40", mtoValorGratuito=dec("50"), igv=dec("0")),
+        line("E40", "40", igv=dec("0")),
+        line("BOL", "10", icbper=dec("1.00"), unidad="BG"),
+    ]
+    cases += with_options("cr21-v55-lines", "Nota de crédito 2.1: tributo 9996 en 17/40 gratuitos, ICBPER y contrato parcial", b,
+                          note("07", "2.1", details=free_lines, contrato=obj("Contrato", tipo="1", numero="CT-2")), ("default",))
+    cases += with_options("db21-v55-lines", "Nota de débito 2.1: líneas gratuitas y contrato con descripción sin porcentaje", b,
+                          note("08", "2.1", details=free_lines, contrato=obj("Contrato", tipo="1", numero="CT-3", descripcion="CONSORCIO")), ("default",))
     cases += with_options("db21-no-totals", "Nota de débito sin valorVenta ni subTotal", b, note("08", "2.1", valorVenta=None, subTotal=None, sumOtrosCargos=None, redondeo=dec("0.01")), ("default",))
     cases += with_options("cr21-special", "Texto especial en nota de crédito", b, note("07", "2.1", desMotivo=SPECIAL, numDocfectado="F001-<1>"), ("default", "cpeforge"))
     for key, tipo in [("tipo01", "01"), ("tipo7", "7"), ("tiponull", None), ("tipo07space", "07 ")]:
@@ -478,6 +549,26 @@ def despatch_cases():
         core.despatch_full(details=[obj("DespatchDetail", codigo="Q", descripcion="Q", unidad="KGM", cantidad=dec(v)) for v in ("1", "0.12345678901", "1e-6", "123.4567")]),
         ("default",),
     )
+    v55_shipment = set_fields(
+        core.shipment(),
+        autorizacion=obj("Autorizacion", numero="AUT-REM-1", codEmisor="06"),
+        contenedores=["CONT-1", obj("Contenedor", numero="CONT-2", precinto="PREC-2"), obj("Contenedor", numero="CONT-3")],
+        transportista=obj("Transportist", tipoDoc="6", numDoc="20000000003", rznSocial="TRANSPORTES", nroMtc="",
+                          autorizacion=obj("Autorizacion", numero="AUT-TRA-1", codEmisor="07")),
+        llegada=obj("Direction", ["150101", "AV. LLEGADA 1"], latitud=dec("0"), longitud=None),
+        partida=obj("Direction", ["150203", "AV. PARTIDA 2"], latitud=dec("-12.046374123"), longitud=dec("-77.042793")),
+    )
+    gtin = [obj("DespatchDetail", codigo=f"G{n}", codProdGS1="7" * n, descripcion="GS1", unidad="NIU", cantidad=dec("1")) for n in (7, 8, 12, 13, 14)]
+    cases += with_options("desp2022-v55", "Guía 2022: autorizaciones, contenedores con precinto, coordenadas y GTIN", b,
+                          core.despatch_full(envio=v55_shipment, details=gtin))
+    cases += with_options(
+        "desp2022-v55-empty-auth",
+        "Guía 2022: autorización sin número y transportista sin autorización",
+        b,
+        core.despatch_full(envio=set_fields(core.shipment(), autorizacion=obj("Autorizacion", codEmisor="06"),
+                                            transportista=set_fields(core.shipment()["transportista"], nroMtc=None))),
+        ("default",),
+    )
     cases += with_options("desp2022-special", "Texto especial en guía 2022", b, core.despatch_full(observacion=SPECIAL, destinatario=core.client(rznSocial=SPECIAL)), ("default", "cpeforge"))
     cases += with_options("desp-empty", "Despatch vacío: plantilla antigua", b, obj("Despatch"))
     cases += with_options("desp2022-empty", "Despatch 2022 vacío", b, obj("Despatch", version="2022"))
@@ -511,6 +602,31 @@ def summary_cases():
     cases += with_options("summary-empty-details", "Sin líneas", b, set_fields(full, details=[]), ("default",))
     cases += with_options("summary-no-company", "Sin emisor", b, set_fields(full, company=None))
     cases += with_options("summary-empty-line", "Línea vacía: mtoIGV nulo en n_format", b, set_fields(full, details=[obj("SummaryDetail")]))
+    gratuitas = set_fields(
+        full,
+        details=[
+            obj("SummaryDetail", tipoDoc="03", serieNro="B001-10", estado="1", total=dec("0"), mtoIGV=dec("0"), porcentajeIgv=dec("18"),
+                clienteTipo="1", clienteNro="00000001", clienteNombre=SPECIAL,
+                gratuitas=obj("SummaryGratuitas", mtoGravadas=dec("50"), mtoExoneradas=dec("5"), mtoInafectas=dec("3"), mtoExportacion=dec("0"), mtoIgv=dec("9"))),
+            obj("SummaryDetail", tipoDoc="03", serieNro="B001-11", estado="1", total=dec("15"), mtoOperGravadas=dec("0"), mtoIGV=dec("0"),
+                gratuitas=obj("SummaryGratuitas", mtoInafectas=dec("15"))),
+            obj("SummaryDetail", tipoDoc="03", serieNro="B001-12", estado="1", total=dec("10"), mtoOperGravadas=dec("10"), mtoIGV=dec("1.8"), porcentajeIgv=dec("18"),
+                clienteTipo="0", clienteNro="0"),
+        ],
+    )
+    cases += with_options("summary-v55", "Resumen con gratuitas agrupadas, nombre del adquirente y boleta sin adquirente", b, gratuitas, ("default", "cpeforge"))
+    export = set_fields(
+        full,
+        details=[
+            obj("SummaryDetail", tipoDoc="03", serieNro="B001-13", estado="1", total=dec("0"), mtoIGV=dec("0"), porcentajeIgv=dec("18"),
+                clienteTipo="1", clienteNro="00000001",
+                gratuitas=obj("SummaryGratuitas", mtoExportacion=dec("25"), mtoIgv=dec("0"))),
+            obj("SummaryDetail", tipoDoc="03", serieNro="B001-14", estado="1", total=dec("0"), mtoIGV=dec("0"),
+                clienteTipo="", clienteNro="00000002", porcentajeIgv=dec("18"),
+                gratuitas=obj("SummaryGratuitas", mtoGravadas=dec("10"), mtoExportacion=dec("12"), mtoIgv=dec("1.8"))),
+        ],
+    )
+    cases += with_options("summary-v55-export", "Resumen: gratuitas de exportación (09) y adquirente sin tipo", b, export, ("default",))
     return cases
 
 
@@ -575,6 +691,20 @@ def retention_cases():
             ],
             **extra,
         )
+        single = [
+            obj(detail_class, tipoDoc="01", numDoc="F001-20", fechaEmision=dt("2024-04-01T10:00:00-05:00"), impTotal=dec("1000.00"), moneda="PEN",
+                **{pay_field: [core.payment("PEN", "1000.00")], amount_a: dec("30.00"), amount_b: dec("970.00"),
+                   date_field: dt("2024-04-15T10:00:00-05:00")}),
+        ]
+        rounded = maker(
+            details=single,
+            redondeo=dec("-0.05"),
+            company=core.company(nombreComercial="", address=obj("Address", ubigueo="150101", codigoPais="")),
+            proveedor=core.client(nombreComercial="PROVEEDOR " + SPECIAL, address=core.address(urbanizacion="URB. RECEPTOR")),
+        )
+        cases += with_options(f"{name}-v55", f"{name}: redondeo, nombre comercial y dirección del receptor", builder, rounded, ("default", "cpeforge"))
+        cases += with_options(f"{name}-v55-no-address", f"{name}: emisor y receptor sin dirección", builder,
+                              maker(details=single, company=core.company(address=None), proveedor=core.client(address=None)), ("default",))
         cases += with_options(f"{name}-v540", f"{name}: provincia/departamento, pago numerado e indicador excepcional", builder, numbered, ("default", "tests"))
     return cases
 

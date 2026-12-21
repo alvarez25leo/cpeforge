@@ -1,9 +1,7 @@
 //! `retention.xml.twig` y `perception.xml.twig`.
 //!
-//! Las dos plantillas son iguales salvo nombres de nodos, el indicador de
-//! emisión excepcional (solo percepción) y un detalle de escape: en retención
-//! el nombre del receptor dentro de `CDATA` se imprime **con** escape (sin
-//! `|raw`); en percepción, sin escape.
+//! Las dos plantillas son iguales salvo nombres de nodos y el indicador de
+//! emisión excepcional (solo percepción).
 
 use cpeforge_core::Decimal;
 use cpeforge_core::Zoned;
@@ -15,7 +13,7 @@ use cpeforge_core::model::retention::{Exchange, Payment, Retention};
 use super::shared::{self, EMPTY_EXTENSIONS, XML_DECLARATION};
 use crate::XmlError;
 use crate::options::RenderOptions;
-use crate::render::{Ctx, Out, Result, truthy_list, truthy_num, truthy_str};
+use crate::render::{Out, Result, truthy_list, truthy_num, truthy_str};
 
 pub(crate) const RETENTION_TEMPLATE: &str = "retention.xml.twig";
 pub(crate) const PERCEPTION_TEMPLATE: &str = "perception.xml.twig";
@@ -30,7 +28,6 @@ struct Names {
     amount: &'static str,
     date: &'static str,
     net_total: &'static str,
-    receiver_raw: bool,
 }
 
 const RETENTION: Names = Names {
@@ -43,7 +40,6 @@ const RETENTION: Names = Names {
     amount: "SUNATRetentionAmount",
     date: "SUNATRetentionDate",
     net_total: "SUNATNetTotalPaid",
-    receiver_raw: false,
 };
 
 const PERCEPTION: Names = Names {
@@ -56,7 +52,6 @@ const PERCEPTION: Names = Names {
     amount: "SUNATPerceptionAmount",
     date: "SUNATPerceptionDate",
     net_total: "SUNATNetTotalCashed",
-    receiver_raw: true,
 };
 
 /// Comprobante relacionado, común a ambos detalles.
@@ -85,6 +80,8 @@ struct Header<'a> {
     total: Option<Decimal>,
     paid: Option<Decimal>,
     observacion: Option<&'a str>,
+    /// Redondeo del importe total (`cbc:PayableRoundingAmount`).
+    redondeo: Option<Decimal>,
     /// `sac:ExceptionalIndicator`; solo existe en percepción.
     ind_excepcional: Option<&'a str>,
 }
@@ -101,6 +98,7 @@ pub(crate) fn render_retention(doc: &Retention, options: &RenderOptions) -> Resu
         total: doc.imp_retenido,
         paid: doc.imp_pagado,
         observacion: doc.observacion.as_deref(),
+        redondeo: doc.redondeo,
         ind_excepcional: None,
     };
     let details: Vec<Detail<'_>> = doc
@@ -135,6 +133,7 @@ pub(crate) fn render_perception(doc: &Perception, options: &RenderOptions) -> Re
         total: doc.imp_percibido,
         paid: doc.imp_cobrado,
         observacion: doc.observacion.as_deref(),
+        redondeo: doc.redondeo,
         ind_excepcional: doc.ind_excepcional.as_deref(),
     };
     let details: Vec<Detail<'_>> = doc
@@ -192,25 +191,33 @@ fn render(
     }
     out.raw("<cac:AgentParty><cac:PartyIdentification><cbc:ID schemeID=\"6\">")
         .text(c.get(emp, "ruc", |e| e.ruc.as_deref())?)
-        .raw("</cbc:ID></cac:PartyIdentification><cac:PartyName><cbc:Name><![CDATA[")
-        .cdata(c.get(emp, "nombreComercial", |e| e.nombre_comercial.as_deref())?)
-        .raw("]]></cbc:Name></cac:PartyName>");
-    let addr = c.obj(emp, "address", |e| e.address.as_ref())?;
-    agent_postal_address(&mut out, c, addr)?;
+        .raw("</cbc:ID></cac:PartyIdentification>");
+    party_name(
+        &mut out,
+        c.get(emp, "nombreComercial", |e| e.nombre_comercial.as_deref())?,
+    );
+    if let Some(addr) = c.obj(emp, "address", |e| e.address.as_ref())? {
+        postal_address(&mut out, addr);
+    }
     out.raw("<cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
         .cdata(c.get(emp, "razonSocial", |e| e.razon_social.as_deref())?)
         .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:AgentParty><cac:ReceiverParty><cac:PartyIdentification><cbc:ID schemeID=\"")
         .text(c.get(doc.proveedor, "tipoDoc", |p| p.tipo_doc.as_deref())?)
         .raw("\">")
         .text(c.get(doc.proveedor, "numDoc", |p| p.num_doc.as_deref())?)
-        .raw("</cbc:ID></cac:PartyIdentification><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[");
-    let receiver = c.get(doc.proveedor, "rznSocial", |p| p.rzn_social.as_deref())?;
-    if names.receiver_raw {
-        out.cdata(receiver);
-    } else {
-        out.text(receiver);
+        .raw("</cbc:ID></cac:PartyIdentification>");
+    party_name(
+        &mut out,
+        c.get(doc.proveedor, "nombreComercial", |p| {
+            p.nombre_comercial.as_deref()
+        })?,
+    );
+    if let Some(addr) = c.obj(doc.proveedor, "address", |p| p.address.as_ref())? {
+        postal_address(&mut out, addr);
     }
-    out.raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:ReceiverParty><sac:")
+    out.raw("<cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
+        .cdata(c.get(doc.proveedor, "rznSocial", |p| p.rzn_social.as_deref())?)
+        .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:ReceiverParty><sac:")
         .raw(names.system_code)
         .raw(">")
         .text(doc.regimen)
@@ -237,6 +244,11 @@ fn render(
         .raw("</sac:")
         .raw(names.total_paid)
         .raw(">");
+    if truthy_num(doc.redondeo) {
+        out.raw("<cbc:PayableRoundingAmount currencyID=\"PEN\">")
+            .amount(doc.redondeo)
+            .raw("</cbc:PayableRoundingAmount>");
+    }
     for (position, det) in details.iter().enumerate() {
         let count = det.payments.map_or(0, Vec::len);
         if count > 1 {
@@ -317,22 +329,50 @@ fn render(
     Ok(out.finish())
 }
 
-/// Dirección del agente (`cac:AgentParty/cac:PostalAddress`). Según las
-/// reglas de SUNAT, `cbc:CityName` es la provincia y `cbc:CountrySubentity`
-/// el departamento (a diferencia de la plantilla de factura UBL 2.0).
-fn agent_postal_address(out: &mut Out<'_>, c: Ctx, addr: Option<&Address>) -> Result<()> {
-    out.raw("<cac:PostalAddress><cbc:ID>")
-        .text(c.get(addr, "ubigueo", |a| a.ubigueo.as_deref())?)
-        .raw("</cbc:ID><cbc:StreetName><![CDATA[")
-        .cdata(c.get(addr, "direccion", |a| a.direccion.as_deref())?)
-        .raw("]]></cbc:StreetName><cbc:CityName>")
-        .text(c.get(addr, "provincia", |a| a.provincia.as_deref())?)
-        .raw("</cbc:CityName><cbc:CountrySubentity>")
-        .text(c.get(addr, "departamento", |a| a.departamento.as_deref())?)
-        .raw("</cbc:CountrySubentity><cbc:District>")
-        .text(c.get(addr, "distrito", |a| a.distrito.as_deref())?)
-        .raw("</cbc:District><cac:Country><cbc:IdentificationCode>")
-        .text(c.get(addr, "codigoPais", |a| a.codigo_pais.as_deref())?)
-        .raw("</cbc:IdentificationCode></cac:Country></cac:PostalAddress>");
-    Ok(())
+/// `cac:PostalAddress` del agente o del receptor: cada parte solo si tiene
+/// valor. Según las reglas de SUNAT, `cbc:CityName` es la provincia y
+/// `cbc:CountrySubentity` el departamento.
+fn postal_address(out: &mut Out<'_>, addr: &Address) {
+    out.raw("<cac:PostalAddress>");
+    if truthy_str(addr.ubigueo.as_deref()) {
+        out.raw("<cbc:ID>")
+            .text(addr.ubigueo.as_deref())
+            .raw("</cbc:ID>");
+    }
+    if truthy_str(addr.direccion.as_deref()) {
+        out.raw("<cbc:StreetName><![CDATA[")
+            .cdata(addr.direccion.as_deref())
+            .raw("]]></cbc:StreetName>");
+    }
+    for (tag, value) in [
+        ("CitySubdivisionName", addr.urbanizacion.as_deref()),
+        ("CityName", addr.provincia.as_deref()),
+        ("CountrySubentity", addr.departamento.as_deref()),
+        ("District", addr.distrito.as_deref()),
+    ] {
+        if truthy_str(value) {
+            out.raw("<cbc:")
+                .raw(tag)
+                .raw(">")
+                .text(value)
+                .raw("</cbc:")
+                .raw(tag)
+                .raw(">");
+        }
+    }
+    if truthy_str(addr.codigo_pais.as_deref()) {
+        out.raw("<cac:Country><cbc:IdentificationCode>")
+            .text(addr.codigo_pais.as_deref())
+            .raw("</cbc:IdentificationCode></cac:Country>");
+    }
+    out.raw("</cac:PostalAddress>");
+}
+
+/// `cac:PartyName` solo si hay nombre comercial.
+fn party_name(out: &mut Out<'_>, name: Option<&str>) {
+    if truthy_str(name) {
+        out.raw("<cac:PartyName><cbc:Name><![CDATA[")
+            .cdata(name)
+            .raw("]]></cbc:Name></cac:PartyName>");
+    }
 }

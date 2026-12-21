@@ -43,6 +43,7 @@ pub fn documento(c: &Contexto) -> Resultado {
         regimen: s("01"),
         tasa: d(2, 0),
         ind_excepcional: None,
+        redondeo: None,
         details: Some(vec![detail]),
     }))
 }

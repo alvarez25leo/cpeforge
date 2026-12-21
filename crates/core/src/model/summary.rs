@@ -63,7 +63,6 @@ pub struct SummaryDetail {
     /// opcional desde 2027). Vacío o `None` no se escribe; si se informa debe
     /// tener entre 3 y 250 caracteres, sin tabulaciones ni saltos de línea
     /// (ERR-2022).
-    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub cliente_nombre: Option<String>,
     /// Documento de referencia (notas).
     pub doc_referencia: Option<RelatedDocument>,
@@ -92,12 +91,17 @@ pub struct SummaryDetail {
     /// Operaciones gratuitas sin desagregar: `InstructionID` 05 del catálogo 11.
     ///
     /// SUNAT da de baja el código 05 desde el 01/01/2027. Desde esa fecha se
-    /// informan los campos desagregados (`mto_oper_gratuitas_gravadas` y
-    /// siguientes) y este campo queda para resúmenes anteriores. Los campos
-    /// desagregados y `mto_igv_gratuitas` no se serializan si no tienen valor.
+    /// informan las gratuitas desagregadas en [`Self::gratuitas`] y este campo
+    /// queda para resúmenes anteriores.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub mto_oper_gratuitas: Option<Decimal>,
+    /// Operaciones gratuitas desagregadas (catálogo 11: 06 a 09) e IGV
+    /// gratuito (tributo 9996). Tiene prioridad sobre los campos planos
+    /// `mto_oper_gratuitas_*` y `mto_igv_gratuitas`, que se mantienen por
+    /// compatibilidad y no se serializan si no tienen valor.
+    pub gratuitas: Option<SummaryGratuitas>,
     /// Operaciones gratuitas gravadas: `InstructionID` 06 del catálogo 11.
+    /// Forma plana de [`SummaryGratuitas::mto_gravadas`].
     #[cfg_attr(
         feature = "serde",
         serde(
@@ -107,6 +111,7 @@ pub struct SummaryDetail {
     )]
     pub mto_oper_gratuitas_gravadas: Option<Decimal>,
     /// Operaciones gratuitas exoneradas: `InstructionID` 07 del catálogo 11.
+    /// Forma plana de [`SummaryGratuitas::mto_exoneradas`].
     #[cfg_attr(
         feature = "serde",
         serde(
@@ -116,6 +121,7 @@ pub struct SummaryDetail {
     )]
     pub mto_oper_gratuitas_exoneradas: Option<Decimal>,
     /// Operaciones gratuitas inafectas: `InstructionID` 08 del catálogo 11.
+    /// Forma plana de [`SummaryGratuitas::mto_inafectas`].
     #[cfg_attr(
         feature = "serde",
         serde(
@@ -125,6 +131,7 @@ pub struct SummaryDetail {
     )]
     pub mto_oper_gratuitas_inafectas: Option<Decimal>,
     /// Operaciones gratuitas de exportación: `InstructionID` 09 del catálogo 11.
+    /// Forma plana de [`SummaryGratuitas::mto_exportacion`].
     #[cfg_attr(
         feature = "serde",
         serde(
@@ -134,7 +141,8 @@ pub struct SummaryDetail {
     )]
     pub mto_oper_gratuitas_exportacion: Option<Decimal>,
     /// IGV de las operaciones gratuitas gravadas (tributo 9996 «GRA»):
-    /// gratuitas gravadas × `porcentaje_igv`.
+    /// gratuitas gravadas × `porcentaje_igv`. Forma plana de
+    /// [`SummaryGratuitas::mto_igv`].
     #[cfg_attr(feature = "serde", serde(rename = "mtoIGVGratuitas"))]
     #[cfg_attr(
         feature = "serde",
@@ -164,6 +172,32 @@ pub struct SummaryDetail {
     /// ICBPER.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub mto_icbper: Option<Decimal>,
+}
+
+/// Operaciones gratuitas de un ítem del resumen, desagregadas por tipo
+/// (catálogo 11) desde el 01/01/2027.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(
+    feature = "serde",
+    serde(default, rename_all = "camelCase", deny_unknown_fields)
+)]
+pub struct SummaryGratuitas {
+    /// Gratuitas gravadas: `InstructionID` 06.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub mto_gravadas: Option<Decimal>,
+    /// Gratuitas exoneradas: `InstructionID` 07.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub mto_exoneradas: Option<Decimal>,
+    /// Gratuitas inafectas: `InstructionID` 08.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub mto_inafectas: Option<Decimal>,
+    /// Gratuitas de exportación: `InstructionID` 09.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub mto_exportacion: Option<Decimal>,
+    /// IGV de las gratuitas gravadas (tributo 9996 «GRA»).
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub mto_igv: Option<Decimal>,
 }
 
 /// Percepción de un ítem del resumen.
@@ -310,10 +344,24 @@ fn outside_tolerance(base: Decimal, percent: Decimal, actual: Decimal) -> Option
 
 impl SummaryDetail {
     /// `true` si la plantilla escribe el bloque de IGV gratuito (tributo
-    /// 9996): hay IGV gratuito o gratuitas gravadas distintos de cero.
+    /// 9996): hay IGV gratuito distinto de cero. Unas gratuitas gravadas sin
+    /// IGV no escriben el bloque; [`Self::sunat_2027_issues`] lo informa.
     #[must_use]
     pub fn has_free_igv(&self) -> bool {
-        non_zero(self.mto_igv_gratuitas) || non_zero(self.mto_oper_gratuitas_gravadas)
+        non_zero(self.free_operations().mto_igv)
+    }
+
+    /// Gratuitas desagregadas que escribe la plantilla: [`Self::gratuitas`] si
+    /// viene; si no, los campos planos.
+    #[must_use]
+    pub fn free_operations(&self) -> SummaryGratuitas {
+        self.gratuitas.clone().unwrap_or(SummaryGratuitas {
+            mto_gravadas: self.mto_oper_gratuitas_gravadas,
+            mto_exoneradas: self.mto_oper_gratuitas_exoneradas,
+            mto_inafectas: self.mto_oper_gratuitas_inafectas,
+            mto_exportacion: self.mto_oper_gratuitas_exportacion,
+            mto_igv: self.mto_igv_gratuitas,
+        })
     }
 
     /// Nombre del adquirente que la plantilla escribe: el informado si no está
@@ -337,11 +385,12 @@ impl SummaryDetail {
         {
             issues.push(SummaryRuleIssue::InvalidCustomerName);
         }
+        let free = self.free_operations();
         let split = [
-            self.mto_oper_gratuitas_gravadas,
-            self.mto_oper_gratuitas_exoneradas,
-            self.mto_oper_gratuitas_inafectas,
-            self.mto_oper_gratuitas_exportacion,
+            free.mto_gravadas,
+            free.mto_exoneradas,
+            free.mto_inafectas,
+            free.mto_exportacion,
         ]
         .into_iter()
         .any(non_zero);
@@ -354,7 +403,9 @@ impl SummaryDetail {
         }
         // Sin IVAP la plantilla siempre escribe el bloque del IGV (1000).
         let igv_block = !non_zero(self.mto_ivap);
-        let free_block = self.has_free_igv();
+        // El IGV gratuito se contrasta también si hay gratuitas gravadas sin
+        // él: SUNAT espera gravadas × tasa (4019).
+        let free_block = non_zero(free.mto_igv) || non_zero(free.mto_gravadas);
         let Some(percent) = self.porcentaje_igv else {
             if igv_block || free_block {
                 issues.push(SummaryRuleIssue::MissingIgvPercent);
@@ -370,8 +421,8 @@ impl SummaryDetail {
             }
         }
         if free_block {
-            let base = self.mto_oper_gratuitas_gravadas.unwrap_or_default();
-            let actual = self.mto_igv_gratuitas.unwrap_or_default();
+            let base = free.mto_gravadas.unwrap_or_default();
+            let actual = free.mto_igv.unwrap_or_default();
             if let Some(expected) = outside_tolerance(base, percent, actual) {
                 issues.push(SummaryRuleIssue::FreeIgvMismatch { expected, actual });
             }

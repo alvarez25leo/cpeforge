@@ -58,6 +58,7 @@ pub fn documento(c: &Contexto) -> Resultado {
                 ..DetailAttribute::default()
             },
         ]),
+        ..DespatchDetail::default()
     };
     Ok(Documento::Despatch(Despatch {
         version: s("2022"),

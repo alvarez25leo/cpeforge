@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/xml/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "twig_version": "v3.30.0",
@@ -10,655 +10,573 @@
     "cases_file": "invoice.json",
     "results": {
         "inv21-full-default": {
-            "now": 1794356878,
-            "sha256": "311a8cdde855645feb43af2fe59a82af9b24a436efe49db203d3421cba5c5a3b",
-            "bytes": 14727,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "29b470e5ea9a2f00b9ad25ba1a832ef65078f8f55b860c385eb33cd7941fcdc1",
+            "bytes": 15134,
+            "deprecations": []
         },
         "inv21-full-cpeforge": {
-            "now": 1794356879,
-            "sha256": "311a8cdde855645feb43af2fe59a82af9b24a436efe49db203d3421cba5c5a3b",
-            "bytes": 14727,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "29b470e5ea9a2f00b9ad25ba1a832ef65078f8f55b860c385eb33cd7941fcdc1",
+            "bytes": 15134,
+            "deprecations": []
         },
         "inv21-full-tests": {
-            "now": 1794356879,
-            "sha256": "311a8cdde855645feb43af2fe59a82af9b24a436efe49db203d3421cba5c5a3b",
-            "bytes": 14727,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "29b470e5ea9a2f00b9ad25ba1a832ef65078f8f55b860c385eb33cd7941fcdc1",
+            "bytes": 15134,
+            "deprecations": []
         },
         "inv20-full-default": {
-            "now": 1794356879,
-            "sha256": "c820ee35a7a07cd04fb7aa515cf6089d3db0c2aee12dd9e96be3f2ea910f47ff",
-            "bytes": 10532,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "fcf49e6ed2808c6f0710da709081599c1853e039e9c113c24258fc0487c98391",
+            "bytes": 10531,
+            "deprecations": []
         },
         "inv20-full-cpeforge": {
-            "now": 1794356879,
-            "sha256": "c820ee35a7a07cd04fb7aa515cf6089d3db0c2aee12dd9e96be3f2ea910f47ff",
-            "bytes": 10532,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "fcf49e6ed2808c6f0710da709081599c1853e039e9c113c24258fc0487c98391",
+            "bytes": 10531,
+            "deprecations": []
         },
         "inv20-full-tests": {
-            "now": 1794356879,
-            "sha256": "c820ee35a7a07cd04fb7aa515cf6089d3db0c2aee12dd9e96be3f2ea910f47ff",
-            "bytes": 10532,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "fcf49e6ed2808c6f0710da709081599c1853e039e9c113c24258fc0487c98391",
+            "bytes": 10531,
+            "deprecations": []
         },
         "inv21-minimal-default": {
-            "now": 1794356879,
-            "sha256": "e9fc5acaf161652325f98864be77488fbafc352ba814e5d26a75ce70faadcbaf",
-            "bytes": 4212,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "d5917b5e623cad17d16d17cf8ac6e20a67afaa8bd0b9b219855b91bdf160cd22",
+            "bytes": 4211,
+            "deprecations": []
         },
         "inv21-minimal-cpeforge": {
-            "now": 1794356879,
-            "sha256": "e9fc5acaf161652325f98864be77488fbafc352ba814e5d26a75ce70faadcbaf",
-            "bytes": 4212,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "d5917b5e623cad17d16d17cf8ac6e20a67afaa8bd0b9b219855b91bdf160cd22",
+            "bytes": 4211,
+            "deprecations": []
         },
         "inv21-minimal-tests": {
-            "now": 1794356879,
-            "sha256": "e9fc5acaf161652325f98864be77488fbafc352ba814e5d26a75ce70faadcbaf",
-            "bytes": 4212,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886490,
+            "sha256": "d5917b5e623cad17d16d17cf8ac6e20a67afaa8bd0b9b219855b91bdf160cd22",
+            "bytes": 4211,
+            "deprecations": []
         },
         "inv20-minimal-default": {
-            "now": 1794356879,
-            "sha256": "722c4bcedb149ca3bda7694c3593eb504d8626cf0478a85872973b2070dc017f",
-            "bytes": 4689,
+            "now": 1797886490,
+            "sha256": "eea17015e0312f95e09b8fdf3a68106b73fd9d1d1f5e5a7d50a824e58e7b2665",
+            "bytes": 4688,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-minimal-cpeforge": {
-            "now": 1794356879,
-            "sha256": "722c4bcedb149ca3bda7694c3593eb504d8626cf0478a85872973b2070dc017f",
-            "bytes": 4689,
+            "now": 1797886491,
+            "sha256": "eea17015e0312f95e09b8fdf3a68106b73fd9d1d1f5e5a7d50a824e58e7b2665",
+            "bytes": 4688,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-minimal-tests": {
-            "now": 1794356879,
-            "sha256": "722c4bcedb149ca3bda7694c3593eb504d8626cf0478a85872973b2070dc017f",
-            "bytes": 4689,
+            "now": 1797886491,
+            "sha256": "eea17015e0312f95e09b8fdf3a68106b73fd9d1d1f5e5a7d50a824e58e7b2665",
+            "bytes": 4688,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "boleta21-default": {
-            "now": 1794356879,
-            "sha256": "2aa9b75d517ab42912d167b2d15cba9e27891afb2e74d64629176f82d8f6dd72",
-            "bytes": 4213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "b45d6b7c955a7c5e0f5454e44aa98c37ff027b34511716afbf24c6dce248600d",
+            "bytes": 4212,
+            "deprecations": []
         },
         "boleta21-tests": {
-            "now": 1794356879,
-            "sha256": "2aa9b75d517ab42912d167b2d15cba9e27891afb2e74d64629176f82d8f6dd72",
-            "bytes": 4213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "b45d6b7c955a7c5e0f5454e44aa98c37ff027b34511716afbf24c6dce248600d",
+            "bytes": 4212,
+            "deprecations": []
         },
         "boleta20-default": {
-            "now": 1794356879,
-            "sha256": "ba9761ffdc4965aca99b8241bf2270f3f40664acb97b3e40200c73689d84f850",
-            "bytes": 4690,
+            "now": 1797886491,
+            "sha256": "1cc79de57b4ed62f1a8c024d572b5947beb9c81d689bf2e4de669ffe90a8705a",
+            "bytes": 4689,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "boleta20-tests": {
-            "now": 1794356879,
-            "sha256": "ba9761ffdc4965aca99b8241bf2270f3f40664acb97b3e40200c73689d84f850",
-            "bytes": 4690,
+            "now": 1797886491,
+            "sha256": "1cc79de57b4ed62f1a8c024d572b5947beb9c81d689bf2e4de669ffe90a8705a",
+            "bytes": 4689,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-taxes-default": {
-            "now": 1794356879,
-            "sha256": "5a84b39b3c7349f673ed8146027965ae4746a8028fa96bcf5c5c3e2c8162c80d",
-            "bytes": 22140,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "2a9e89b58363874610ce99dd009930c4453103d68cec1681b7086dc30bae9503",
+            "bytes": 22139,
+            "deprecations": []
         },
         "inv21-taxes-tests": {
-            "now": 1794356879,
-            "sha256": "5a84b39b3c7349f673ed8146027965ae4746a8028fa96bcf5c5c3e2c8162c80d",
-            "bytes": 22140,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "2a9e89b58363874610ce99dd009930c4453103d68cec1681b7086dc30bae9503",
+            "bytes": 22139,
+            "deprecations": []
         },
         "inv20-taxes-default": {
-            "now": 1794356879,
-            "sha256": "77807ce98b99a16fa737b3dc5bb5ef761d02b83c0e77b6206ae39335b6114153",
-            "bytes": 18063,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "8ff4e96a57f4edfecee83490027865023d2038578136fe185b0efda879a1c5a0",
+            "bytes": 18062,
+            "deprecations": []
         },
         "inv20-taxes-tests": {
-            "now": 1794356879,
-            "sha256": "77807ce98b99a16fa737b3dc5bb5ef761d02b83c0e77b6206ae39335b6114153",
-            "bytes": 18063,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "8ff4e96a57f4edfecee83490027865023d2038578136fe185b0efda879a1c5a0",
+            "bytes": 18062,
+            "deprecations": []
         },
         "inv21-zero-totals-default": {
-            "now": 1794356879,
-            "sha256": "e8e7fd9670f17533421df0d16368ecbc1d9c0ac40f3af4c531219e076738ab4b",
-            "bytes": 5600,
+            "now": 1797886491,
+            "sha256": "443bef9529b8931f1b9329509d7b517a1fdc085873dc43e9c8d077c88480110b",
+            "bytes": 5599,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-zero-totals-default": {
-            "now": 1794356880,
-            "sha256": "d0693a2106966b58ad276274f5c35f875abf7d78c1f3b98f2957adc344dc5397",
-            "bytes": 4607,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "404b5317cfa2077533bbd0795a0aa9e174d9e7e2884a5a76f375047ffba49cff",
+            "bytes": 4606,
+            "deprecations": []
         },
         "inv21-null-totals-default": {
-            "now": 1794356880,
-            "sha256": "2c11aa3a2efd13dfb45560e34b4e14b8a0102428e0d66b2d712d5e16a4b73acd",
-            "bytes": 3908,
+            "now": 1797886491,
+            "sha256": "27529660584c5affb8e210f0017bafbceb39b4d842431429fe9d2f72e5bb4223",
+            "bytes": 3907,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-null-totals-tests": {
-            "now": 1794356880,
-            "sha256": "2c11aa3a2efd13dfb45560e34b4e14b8a0102428e0d66b2d712d5e16a4b73acd",
-            "bytes": 3908,
+            "now": 1797886491,
+            "sha256": "27529660584c5affb8e210f0017bafbceb39b4d842431429fe9d2f72e5bb4223",
+            "bytes": 3907,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-null-totals-default": {
-            "now": 1794356880,
-            "sha256": "ab1936e385532ea3ea31febbd1a0febe4b2e9819f2710a47f9faab37875c753f",
-            "bytes": 4543,
+            "now": 1797886491,
+            "sha256": "6368115a1bcbb1edad1a295ab728779edafac323a1fe8e84b3b7f9ab833f1a71",
+            "bytes": 4542,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-null-totals-tests": {
-            "now": 1794356880,
-            "sha256": "ab1936e385532ea3ea31febbd1a0febe4b2e9819f2710a47f9faab37875c753f",
-            "bytes": 4543,
+            "now": 1797886491,
+            "sha256": "6368115a1bcbb1edad1a295ab728779edafac323a1fe8e84b3b7f9ab833f1a71",
+            "bytes": 4542,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-credit-default": {
-            "now": 1794356880,
-            "sha256": "ba8ed0d2a471ca354be178e3a670bb6090b71721e4d1bb3db3a5c9fc69933524",
-            "bytes": 6890,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "123d6b5cf8a19820513c2fcd9b96124204b9bd4b2cb29665db48614d227b112d",
+            "bytes": 6889,
+            "deprecations": []
         },
         "inv21-credit-tests": {
-            "now": 1794356880,
-            "sha256": "ba8ed0d2a471ca354be178e3a670bb6090b71721e4d1bb3db3a5c9fc69933524",
-            "bytes": 6890,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "123d6b5cf8a19820513c2fcd9b96124204b9bd4b2cb29665db48614d227b112d",
+            "bytes": 6889,
+            "deprecations": []
         },
         "inv21-contado-default": {
-            "now": 1794356880,
-            "sha256": "6d3a676ed462346dc7269b967eeb70a1a1c65b730fa04453bb4aa161c6fcc0fd",
-            "bytes": 4323,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "321d2a1f453400c34f52ae9d24cf0b7f79fca7ac7da8bfeefb93c6706f8af25c",
+            "bytes": 4322,
+            "deprecations": []
         },
         "inv21-forma-pago-zero-default": {
-            "now": 1794356880,
-            "sha256": "d7d8e09a997639b14a03d410f27ad440816cad75dc5e07c87367e009bfefef0b",
-            "bytes": 4323,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "1b04afd3de0f5819359c93e07660026f00fee5ccb844c8163e5e313d7d7f464c",
+            "bytes": 4322,
+            "deprecations": []
         },
         "inv21-cuota-empty-currency-default": {
-            "now": 1794356880,
-            "sha256": "a2789118a07ff8ed574c6d0e535471e23a95beb21466c365313ae7cb0af540e7",
-            "bytes": 4423,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886491,
+            "sha256": "0b9b907e04b6e01cbbd125fd55a3d06c36ba2df4b689c3023c3c6e1d89a593a1",
+            "bytes": 4422,
+            "deprecations": []
         },
         "inv21-charges-default": {
-            "now": 1794356880,
-            "sha256": "7cd3946095235139765c646814fff22d832abfd413285024d1e773f18fc4b481",
-            "bytes": 6979,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "7b79daf560c5d6789ba40f6f76dd92e707331e6577e8224bd5b3a139f24a5424",
+            "bytes": 6926,
+            "deprecations": []
         },
         "inv21-charges-tests": {
-            "now": 1794356880,
-            "sha256": "7cd3946095235139765c646814fff22d832abfd413285024d1e773f18fc4b481",
-            "bytes": 6979,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "7b79daf560c5d6789ba40f6f76dd92e707331e6577e8224bd5b3a139f24a5424",
+            "bytes": 6926,
+            "deprecations": []
         },
         "inv20-charges-default": {
-            "now": 1794356880,
-            "sha256": "b51da3aec2b3daeef65f59a65ca09fb0ecd60903ee98164d198ba6aca15a13c4",
-            "bytes": 5344,
+            "now": 1797886492,
+            "sha256": "d269a0486d3a390b57fc0b4df16f81d14df45c3035331490ffda958cb25665b3",
+            "bytes": 5343,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-attributes-default": {
-            "now": 1794356880,
-            "sha256": "5c688aa75041ba46ebc30adb0d6ce53ae6c3e6a3629159c805ae9b0b0a25b984",
-            "bytes": 5342,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "0207b7fbc8f0b284be341b83e54d7f42acdef492d604b2a576ba0d4e49650636",
+            "bytes": 5341,
+            "deprecations": []
         },
         "inv21-parties-default": {
-            "now": 1794356880,
-            "sha256": "2d252cd871e4ce7c26c0d0db1937cd37debcaa60322f89194614e9c8a15510cd",
-            "bytes": 5373,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "30facf04e5bac8cebb806ed1318aed70d3abf95a38c556c734329a497699a250",
+            "bytes": 5372,
+            "deprecations": []
         },
         "inv21-parties-tests": {
-            "now": 1794356880,
-            "sha256": "2d252cd871e4ce7c26c0d0db1937cd37debcaa60322f89194614e9c8a15510cd",
-            "bytes": 5373,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "30facf04e5bac8cebb806ed1318aed70d3abf95a38c556c734329a497699a250",
+            "bytes": 5372,
+            "deprecations": []
         },
         "inv21-delivery-country-default": {
-            "now": 1794356880,
-            "sha256": "344f955d53d63c560a3e5f6a418218a589b8089b7ba761f843d466c6f5072d1d",
-            "bytes": 4493,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "20046fbe712f804885e4a8e1840a2f48259e2c975a60207ffee4d97460d36f09",
+            "bytes": 4492,
+            "deprecations": []
         },
         "inv21-delivery-country-tests": {
-            "now": 1794356880,
-            "sha256": "344f955d53d63c560a3e5f6a418218a589b8089b7ba761f843d466c6f5072d1d",
-            "bytes": 4493,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "20046fbe712f804885e4a8e1840a2f48259e2c975a60207ffee4d97460d36f09",
+            "bytes": 4492,
+            "deprecations": []
         },
         "inv21-delivery-full-default": {
-            "now": 1794356880,
-            "sha256": "cc112ccdbdc77c1418a393be3237de0d56d127eca398c1aa9bd53f97b0047f09",
-            "bytes": 4777,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "ffb8290467f7351515697431ff9bbaeb3cfc2260097abfb04ec54ee24318e8a5",
+            "bytes": 4776,
+            "deprecations": []
         },
         "inv21-delivery-full-tests": {
-            "now": 1794356881,
-            "sha256": "cc112ccdbdc77c1418a393be3237de0d56d127eca398c1aa9bd53f97b0047f09",
-            "bytes": 4777,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "ffb8290467f7351515697431ff9bbaeb3cfc2260097abfb04ec54ee24318e8a5",
+            "bytes": 4776,
+            "deprecations": []
         },
         "inv20-parties-default": {
-            "now": 1794356881,
-            "sha256": "9a51ffb4e153b57ccb065e48fb3559fcca0a98d94dbeb0438291ab4f945cae95",
-            "bytes": 5384,
+            "now": 1797886492,
+            "sha256": "c85a1875447beac716514dcb379372b4315ed23ef1c88b73267c08a63a5eb41b",
+            "bytes": 5383,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-parties-tests": {
-            "now": 1794356881,
-            "sha256": "9a51ffb4e153b57ccb065e48fb3559fcca0a98d94dbeb0438291ab4f945cae95",
-            "bytes": 5384,
+            "now": 1797886492,
+            "sha256": "c85a1875447beac716514dcb379372b4315ed23ef1c88b73267c08a63a5eb41b",
+            "bytes": 5383,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-no-contact-default": {
-            "now": 1794356881,
-            "sha256": "b21e79657cc7debee39e17bab3d12abd9e03331ce8ea101112602fcb28b16496",
-            "bytes": 4063,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "a936575660fb621526ebacf3dd43809aed6cb5c8d2da46b440e95db90435d02a",
+            "bytes": 4062,
+            "deprecations": []
         },
         "inv21-special-default": {
-            "now": 1794356881,
-            "sha256": "e4d7c1a30b61f6187727c154c4cf966c2902949792b30c4783dda2d5e0faded2",
-            "bytes": 4305,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "fa76dd585c33f6ad2dfb83ebb97b8d553085b09961849d99b87685200c4769e3",
+            "bytes": 4304,
+            "deprecations": []
         },
         "inv21-special-cpeforge": {
-            "now": 1794356881,
-            "sha256": "2cdef6c4f9a46d41d3508b62ee72020aff72b22a0dc738a092a175fd116b61ac",
-            "bytes": 4280,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "69ee59dc2170a22365fee759ec1d0e36e191761c7ace54a544fc76cfc3000307",
+            "bytes": 4279,
+            "deprecations": []
         },
         "inv21-special-tests": {
-            "now": 1794356881,
-            "sha256": "2cdef6c4f9a46d41d3508b62ee72020aff72b22a0dc738a092a175fd116b61ac",
-            "bytes": 4280,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "69ee59dc2170a22365fee759ec1d0e36e191761c7ace54a544fc76cfc3000307",
+            "bytes": 4279,
+            "deprecations": []
         },
         "inv20-special-default": {
-            "now": 1794356881,
-            "sha256": "54167104eecfd5db09ac6d443085b3d7ccd8a9646cb782c2c178d345b200ffde",
-            "bytes": 4737,
+            "now": 1797886492,
+            "sha256": "9132c6f6c4f86151f31097bb1486b91ed2238b3ed34e65aefd243e64001e912c",
+            "bytes": 4736,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-special-cpeforge": {
-            "now": 1794356881,
-            "sha256": "effedd829f08661dd5281c503c916f2b236cb75ffe62235d71db25d64f6fce5d",
-            "bytes": 4712,
+            "now": 1797886492,
+            "sha256": "4073ece1f1096d37be1ce3f6452b65236e22999c34f74249c08735ec7eac1b2a",
+            "bytes": 4711,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-dates-utc-default": {
-            "now": 1794356881,
-            "sha256": "60e830ff71d0483caef4ecef2a7d1a22d3af38ba9e80ac5ae713f2b2587b2e90",
-            "bytes": 4249,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886492,
+            "sha256": "840f922513ae7824f0aa3c74986dd954187e85d1644bcb334ef06929e2e70bda",
+            "bytes": 4248,
+            "deprecations": []
         },
         "inv20-dates-utc-default": {
-            "now": 1794356881,
-            "sha256": "d18fa740e2e159c6df63ce6f27cd8286c5bf56959a43cfb9389110d6313061f5",
-            "bytes": 4823,
+            "now": 1797886492,
+            "sha256": "dd5aa0a8586d7480e7e70b7b1cc64211e15660e3c29fe3160cb190464de03eb5",
+            "bytes": 4822,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-dates-mutable-default": {
-            "now": 1794356881,
-            "sha256": "e38b43cca715ea47e0c256157cc053acccaa9e86c03433375703737660392bcc",
-            "bytes": 4212,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "a2de4deff8677231a567eb57d260692a0855c7b44b492977e1da92521176e160",
+            "bytes": 4211,
+            "deprecations": []
         },
         "inv21-null-date-default": {
-            "now": 1794356881,
-            "sha256": "d4e614de9059744e86a80847f02318d50ad995043a5d876113369232a7b99d82",
-            "bytes": 4212,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "b2d5b26ca448e93f925721fc30ec5141c10263a924db3166258bf9a26cac5701",
+            "bytes": 4211,
+            "deprecations": []
         },
         "inv21-null-date-tests": {
-            "now": 1794356881,
-            "sha256": "d4e614de9059744e86a80847f02318d50ad995043a5d876113369232a7b99d82",
-            "bytes": 4212,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "b2d5b26ca448e93f925721fc30ec5141c10263a924db3166258bf9a26cac5701",
+            "bytes": 4211,
+            "deprecations": []
         },
         "inv21-amounts-default": {
-            "now": 1794356881,
-            "sha256": "5a55e272b3a712904365b7616e510c4604817276719ac52f075c9313513994d6",
+            "now": 1797886493,
+            "sha256": "2f8a0e6618c9a3f9ca8e0924556e5b150b0b189a2cabb4594f060164c2640f52",
             "bytes": 8655,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "inv21-precision-default": {
-            "now": 1794356881,
-            "sha256": "eaa47a7303f3e0fb7874b3ce3ccbc15d288ac971ed9db16737fb19920626f78f",
-            "bytes": 4264,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "70d17f9a52dfd8ac1bf97290c43749247fe35f8df35dbb4f6be2c44ab13818dd",
+            "bytes": 4263,
+            "deprecations": []
         },
         "inv20-amounts-default": {
-            "now": 1794356881,
-            "sha256": "d782a197bfe2171e09bc005aa3feef533fcd6731b1043a6c7ed00bba7abd50d1",
-            "bytes": 7783,
+            "now": 1797886493,
+            "sha256": "d0ef899e1c119efc83b79d60211ec7e1f270cf2eec1923f4e8758190de065bdd",
+            "bytes": 7782,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv-empty-default": {
-            "now": 1794356881,
-            "sha256": "42082b74e04bf325fc37caadbf0306703ca30f56d67b29ece483b3135f13fa90",
-            "bytes": 3160,
+            "now": 1797886493,
+            "sha256": "151620d7884a96a4fdd2012949888ab0104ce9a0fc4e023a9930ed8f3ee9ff85",
+            "bytes": 3159,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv-empty-cpeforge": {
-            "now": 1794356881,
-            "sha256": "42082b74e04bf325fc37caadbf0306703ca30f56d67b29ece483b3135f13fa90",
-            "bytes": 3160,
+            "now": 1797886493,
+            "sha256": "151620d7884a96a4fdd2012949888ab0104ce9a0fc4e023a9930ed8f3ee9ff85",
+            "bytes": 3159,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv-empty-tests": {
-            "now": 1794356881,
+            "now": 1797886493,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"invoice2.0.xml.twig\" at line 109."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-empty-default": {
-            "now": 1794356882,
-            "sha256": "ad042f70334d88d62218ccb19f66724fdefdf72f7a7681c33b7e5bfd8c5a757d",
-            "bytes": 2316,
+            "now": 1797886493,
+            "sha256": "5f396a16855cc48c8c4e8d1245de3eb809a561763057643a8d0247a3ac22cc2e",
+            "bytes": 2127,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-empty-cpeforge": {
-            "now": 1794356882,
-            "sha256": "ad042f70334d88d62218ccb19f66724fdefdf72f7a7681c33b7e5bfd8c5a757d",
-            "bytes": 2316,
+            "now": 1797886493,
+            "sha256": "5f396a16855cc48c8c4e8d1245de3eb809a561763057643a8d0247a3ac22cc2e",
+            "bytes": 2127,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-empty-tests": {
-            "now": 1794356882,
+            "now": 1797886493,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"invoice2.1.xml.twig\" at line 62."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "inv21-no-client-default": {
-            "now": 1794356882,
-            "sha256": "e9808e353326ffb0b916a7b065d1b701cb3058b34b0fae8261c778c1b1a43e00",
-            "bytes": 4193,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "6d1eff40c7c4e284e727fa5ab0f1732fdb850eca110de8400ce8695117a4348a",
+            "bytes": 4192,
+            "deprecations": []
         },
         "inv21-no-client-cpeforge": {
-            "now": 1794356882,
-            "sha256": "e9808e353326ffb0b916a7b065d1b701cb3058b34b0fae8261c778c1b1a43e00",
-            "bytes": 4193,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "6d1eff40c7c4e284e727fa5ab0f1732fdb850eca110de8400ce8695117a4348a",
+            "bytes": 4192,
+            "deprecations": []
         },
         "inv21-no-client-tests": {
-            "now": 1794356882,
+            "now": 1797886493,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"tipoDoc\") on a null variable in \"invoice2.1.xml.twig\" at line 123."
+                "message": "Impossible to access an attribute (\"tipoDoc\") on a null variable in \"partials/customer2.1.xml.twig\" at line 5."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "inv21-company-no-address-default": {
-            "now": 1794356882,
-            "sha256": "e0cecdfcd535c34f956adda3b95cc79d3b77757542a7c104ac371a69458e9e11",
-            "bytes": 4114,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "b2a0a124cd0ba289b63f548fdaf3a1df4fd3a17d849a6eda3ded110a0604938a",
+            "bytes": 3925,
+            "deprecations": []
         },
         "inv21-company-no-address-cpeforge": {
-            "now": 1794356882,
-            "sha256": "e0cecdfcd535c34f956adda3b95cc79d3b77757542a7c104ac371a69458e9e11",
-            "bytes": 4114,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "now": 1797886493,
+            "sha256": "b2a0a124cd0ba289b63f548fdaf3a1df4fd3a17d849a6eda3ded110a0604938a",
+            "bytes": 3925,
+            "deprecations": []
         },
         "inv21-company-no-address-tests": {
-            "now": 1794356882,
+            "now": 1797886493,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ubigueo\") on a null variable in \"invoice2.1.xml.twig\" at line 91."
+                "message": "Impossible to access an attribute (\"ubigueo\") on a null variable in \"invoice2.1.xml.twig\" at line 76."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "inv20-company-no-address-default": {
-            "now": 1794356882,
-            "sha256": "1d8f0eb092898f361b339fb1908a103e0473fa1b985f77c47d057e01f22a476c",
-            "bytes": 4653,
+            "now": 1797886493,
+            "sha256": "bdafa841dfe159dfffef267a413ebdb948d7507d2dfa4f51cc53be946fa9b500",
+            "bytes": 4652,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-company-no-address-cpeforge": {
-            "now": 1794356882,
-            "sha256": "1d8f0eb092898f361b339fb1908a103e0473fa1b985f77c47d057e01f22a476c",
-            "bytes": 4653,
+            "now": 1797886493,
+            "sha256": "bdafa841dfe159dfffef267a413ebdb948d7507d2dfa4f51cc53be946fa9b500",
+            "bytes": 4652,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-company-no-address-tests": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ubigueo\") on a null variable in \"invoice2.0.xml.twig\" at line 133."
+                "message": "Impossible to access an attribute (\"ubigueo\") on a null variable in \"invoice2.0.xml.twig\" at line 117."
             },
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-embedded-partial-default": {
-            "now": 1794356882,
-            "sha256": "9541cf13b47b7f04c45204005da381645f5d4aa93859cc5339ab3fabd635e969",
-            "bytes": 5641,
+            "now": 1797886494,
+            "sha256": "0aac79eca7798c1e4f61f6ea3449da100a0b02f45136163157c236950a2ec88c",
+            "bytes": 5640,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-embedded-partial-cpeforge": {
-            "now": 1794356882,
-            "sha256": "9541cf13b47b7f04c45204005da381645f5d4aa93859cc5339ab3fabd635e969",
-            "bytes": 5641,
+            "now": 1797886494,
+            "sha256": "0aac79eca7798c1e4f61f6ea3449da100a0b02f45136163157c236950a2ec88c",
+            "bytes": 5640,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv20-embedded-partial-tests": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ubigueo\") on a null variable in \"embededDespatch.xml.twig\" at line 3."
+                "message": "Impossible to access an attribute (\"ubigueo\") on a null variable in \"partials/embededDespatch.xml.twig\" at line 3."
             },
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "inv21-empty-lists-default": {
-            "now": 1794356882,
-            "sha256": "8a639cb1f212bf3cb310818881afae64822b3b9c55da0fef24c609d15c74c31f",
-            "bytes": 3119,
+            "now": 1797886494,
+            "sha256": "d043d327b1704e62dd1b426b9e306254a0fda99d7f300b7ee16e20cc61577bea",
+            "bytes": 3118,
+            "deprecations": []
+        },
+        "inv21-v55-default": {
+            "now": 1797886494,
+            "sha256": "8ed8d752413cbf1e543a79a4498ff0c667e400b0656834373e447331761ce9f6",
+            "bytes": 12588,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/invoice2.1.xml.twig at line 1."
+                "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
+        "inv21-v55-cpeforge": {
+            "now": 1797886494,
+            "sha256": "8ed8d752413cbf1e543a79a4498ff0c667e400b0656834373e447331761ce9f6",
+            "bytes": 12588,
+            "deprecations": [
+                "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
+            ]
+        },
+        "inv21-v55-tests": {
+            "now": 1797886494,
+            "sha256": "8ed8d752413cbf1e543a79a4498ff0c667e400b0656834373e447331761ce9f6",
+            "bytes": 12588,
+            "deprecations": [
+                "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
+            ]
+        },
+        "inv21-v55-partial-default": {
+            "now": 1797886494,
+            "sha256": "a418d2fbda46a78b50593604de9d0d6f0d335dba9b9e92726da9242f701488a4",
+            "bytes": 4724,
+            "deprecations": []
+        },
+        "inv21-v55-lines-default": {
+            "now": 1797886494,
+            "sha256": "4944f3266dd6fa763237487f1c511472d854178d3cda548897ad43c823aaf222",
+            "bytes": 18450,
+            "deprecations": []
+        },
+        "inv21-v55-lines-cpeforge": {
+            "now": 1797886494,
+            "sha256": "4944f3266dd6fa763237487f1c511472d854178d3cda548897ad43c823aaf222",
+            "bytes": 18450,
+            "deprecations": []
+        },
         "inv-version-v22": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"invoice2.2.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -666,7 +584,7 @@
             "deprecations": []
         },
         "inv-version-vnull": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"invoice.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -674,7 +592,7 @@
             "deprecations": []
         },
         "inv-version-vempty": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"invoice.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -682,7 +600,7 @@
             "deprecations": []
         },
         "inv-version-vspace": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"invoice2.1 .xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -690,7 +608,7 @@
             "deprecations": []
         },
         "inv-version-v2": {
-            "now": 1794356882,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"invoice2.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -698,7 +616,7 @@
             "deprecations": []
         },
         "inv-version-vtraversal": {
-            "now": 1794356883,
+            "now": 1797886494,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"invoice2.1.xml.twig/../invoice2.0.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."

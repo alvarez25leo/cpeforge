@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/cpe_validator/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "cases_sha256": "d0e0bbdef9496e5ea5da4c82323f54ebdea6b7db262838acd1e2a9205147d177",
     "classes": [

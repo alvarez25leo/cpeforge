@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-reference=target/reference/v5.4.0
+reference=target/reference/v5.5.0
 commit=$(git -C "$reference" rev-parse HEAD)
-test "$commit" = 866ba448a6436143eff59d77c790bd0decc0d5f4
+test "$commit" = 8c1f95ec148365af810dc9d8c9286174d6953bd5
 test -z "$(git -C greenter-php status --porcelain)"
 mkdir -p target/evidence
 profile='(version 1)(allow default)(deny network*)'

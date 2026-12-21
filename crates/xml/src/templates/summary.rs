@@ -8,7 +8,7 @@ use cpeforge_core::model::voided::VoidedDetail;
 use super::shared::{self, EMPTY_EXTENSIONS, GRA, ICBPER, IGV, ISC, IVAP, OTROS, XML_DECLARATION};
 use crate::format::n_format;
 use crate::options::RenderOptions;
-use crate::render::{Out, Result, truthy_num};
+use crate::render::{Out, Result, truthy_num, truthy_str};
 
 pub(crate) const SUMMARY_TEMPLATE: &str = "summary.xml.twig";
 pub(crate) const VOIDED_TEMPLATE: &str = "voided.xml.twig";
@@ -61,18 +61,23 @@ pub(crate) fn render_summary(doc: &Summary, options: &RenderOptions) -> Result<S
             .text(det.tipo_doc.as_deref())
             .raw("</cbc:DocumentTypeCode><cbc:ID>")
             .text(det.serie_nro.as_deref())
-            .raw("</cbc:ID><cac:AccountingCustomerParty><cbc:CustomerAssignedAccountID>")
-            .text(det.cliente_nro.as_deref())
-            .raw("</cbc:CustomerAssignedAccountID><cbc:AdditionalAccountID>")
-            .text(det.cliente_tipo.as_deref())
-            .raw("</cbc:AdditionalAccountID>");
-        // Campo 10.3 (desde 2027): solo si el ítem trae el nombre.
-        if let Some(name) = det.customer_name() {
-            out.raw("<cac:Party><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
-                .cdata(Some(name))
-                .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:Party>");
+            .raw("</cbc:ID>");
+        // El adquirente solo se informa si el ítem trae su documento o tipo
+        // (boletas de hasta S/ 700 sin identificar).
+        if truthy_str(det.cliente_nro.as_deref()) || truthy_str(det.cliente_tipo.as_deref()) {
+            out.raw("<cac:AccountingCustomerParty><cbc:CustomerAssignedAccountID>")
+                .text(det.cliente_nro.as_deref())
+                .raw("</cbc:CustomerAssignedAccountID><cbc:AdditionalAccountID>")
+                .text(det.cliente_tipo.as_deref())
+                .raw("</cbc:AdditionalAccountID>");
+            // Campo 10.3 (desde 2027): solo si el ítem trae el nombre.
+            if let Some(name) = det.customer_name() {
+                out.raw("<cac:Party><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
+                    .cdata(Some(name))
+                    .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:Party>");
+            }
+            out.raw("</cac:AccountingCustomerParty>");
         }
-        out.raw("</cac:AccountingCustomerParty>");
         if let Some(reference) = det.doc_referencia.as_ref() {
             out.raw("<cac:BillingReference><cac:InvoiceDocumentReference><cbc:ID>")
                 .text(reference.nro_doc.as_deref())
@@ -105,16 +110,17 @@ pub(crate) fn render_summary(doc: &Summary, options: &RenderOptions) -> Result<S
         if det.mto_oper_gravadas.is_some() {
             billing_payment(&mut out, currency, det.mto_oper_gravadas, "01");
         }
+        let free = det.free_operations();
         for (value, code) in [
             (det.mto_oper_exoneradas, "02"),
             (det.mto_oper_inafectas, "03"),
             (det.mto_oper_exportacion, "04"),
             (det.mto_oper_gratuitas, "05"),
             // Gratuitas desagregadas del catálogo 11, vigentes desde el 01/01/2027.
-            (det.mto_oper_gratuitas_gravadas, "06"),
-            (det.mto_oper_gratuitas_exoneradas, "07"),
-            (det.mto_oper_gratuitas_inafectas, "08"),
-            (det.mto_oper_gratuitas_exportacion, "09"),
+            (free.mto_gravadas, "06"),
+            (free.mto_exoneradas, "07"),
+            (free.mto_inafectas, "08"),
+            (free.mto_exportacion, "09"),
         ] {
             if truthy_num(value) {
                 billing_payment(&mut out, currency, value, code);
@@ -150,7 +156,7 @@ pub(crate) fn render_summary(doc: &Summary, options: &RenderOptions) -> Result<S
         }
         if det.has_free_igv() {
             // IGV de las gratuitas gravadas (tributo 9996), con su tasa (ERR-2992).
-            let igv = n_format(det.mto_igv_gratuitas, 2);
+            let igv = n_format(free.mto_igv, 2);
             out.raw("<cac:TaxTotal><cbc:TaxAmount currencyID=\"")
                 .text(currency)
                 .raw("\">")

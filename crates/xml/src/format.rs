@@ -409,6 +409,17 @@ pub fn tributo_by_afectacion(afectacion: Option<&str>) -> Tributo {
     tributo(Some(id)).unwrap_or(TRIBUTOS[4])
 }
 
+/// [`tributo_by_afectacion`] para una línea: en una operación gratuita
+/// (valor referencial mayor que cero), la IVAP (`17`) y la exportación (`40`)
+/// se informan con el tributo gratuito `9996`.
+#[must_use]
+pub fn tributo_by_afectacion_free(afectacion: Option<&str>, gratuito: bool) -> Tributo {
+    if gratuito && matches!(afectacion.map_or(0, int_cast), 17 | 40) {
+        return tributo(Some("9996")).unwrap_or(TRIBUTOS[4]);
+    }
+    tributo_by_afectacion(afectacion)
+}
+
 #[cfg(test)]
 mod tests {
     use std::str::FromStr;

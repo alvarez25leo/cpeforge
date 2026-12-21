@@ -16,19 +16,20 @@ use std::sync::Arc;
 use cpeforge_core::model::client::Client;
 use cpeforge_core::model::company::{Address, Company};
 use cpeforge_core::model::despatch::{
-    AdditionalDoc, Despatch, DespatchDetail, Direction, Driver, Puerto, Shipment, Transportist,
-    Vehicle,
+    AdditionalDoc, Autorizacion, Contenedor, ContenedorItem, Despatch, DespatchDetail, Direction,
+    Driver, Puerto, Shipment, Transportist, Vehicle,
 };
 use cpeforge_core::model::perception::{Perception, PerceptionDetail};
 use cpeforge_core::model::retention::{Exchange, Payment, Retention, RetentionDetail};
 use cpeforge_core::model::sale::{
-    BaseSale, CargoTransport, Charge, Cuota, DetailAttribute, Detraction, EmbededDespatch, Invoice,
-    Legend, Note, PaymentTerms, Prepayment, Receipt, RelatedDocument, SaleDetail, SalePerception,
+    BaseSale, CargoTransport, Charge, Contrato, Cuota, DetailAttribute, Detraction,
+    EmbededDespatch, Invoice, Legend, MedioPago, Note, PaymentTerms, Prepayment, Receipt,
+    RelatedDocument, SaleDetail, SalePerception, TramoTransporte, VehiculoTransporte,
 };
 use cpeforge_core::model::settlement::{
     PurchaseSettlement, SettlementDetail, SettlementPlace, SettlementSeller,
 };
-use cpeforge_core::model::summary::{Summary, SummaryDetail, SummaryPerception};
+use cpeforge_core::model::summary::{Summary, SummaryDetail, SummaryGratuitas, SummaryPerception};
 use cpeforge_core::model::voided::{Reversion, Voided, VoidedDetail};
 use cpeforge_core::{CoreError, Decimal, Document, Zoned};
 use minijinja::value::{Enumerator, Object, ObjectRepr, Value};
@@ -395,6 +396,7 @@ pub(crate) fn client(c: &Client) -> Value {
         .getter("getTipoDoc", text(c.tipo_doc.as_ref()))
         .getter("getNumDoc", text(c.num_doc.as_ref()))
         .getter("getRznSocial", text(c.rzn_social.as_ref()))
+        .getter("getNombreComercial", text(c.nombre_comercial.as_ref()))
         .getter("getAddress", object(c.address.as_ref(), address))
         .getter("getEmail", text(c.email.as_ref()))
         .getter("getTelephone", text(c.telephone.as_ref()))
@@ -432,6 +434,27 @@ fn attribute(a: &DetailAttribute) -> Value {
         .getter("getFecInicio", date(a.fec_inicio.as_ref()))
         .getter("getFecFin", date(a.fec_fin.as_ref()))
         .getter("getDuracion", a.duracion.map_or_else(null, Value::from))
+        .getter("getHoraInicio", date(a.hora_inicio.as_ref()))
+        .getter("getCantidad", amount(a.cantidad))
+        .getter("getUnidad", text(a.unidad.as_ref()))
+        .build()
+}
+
+/// Contrato de colaboración o de proyecto (`Contrato`).
+fn contract(c: &Contrato) -> Value {
+    Builder::new("Contrato")
+        .getter("getTipo", text(c.tipo.as_ref()))
+        .getter("getNumero", text(c.numero.as_ref()))
+        .getter("getDescripcion", text(c.descripcion.as_ref()))
+        .getter("getPorcentaje", amount(c.porcentaje))
+        .build()
+}
+
+/// Medio de pago de la factura (`MedioPago`).
+fn payment_means(m: &MedioPago) -> Value {
+    Builder::new("MedioPago")
+        .getter("getCodigo", text(m.codigo.as_ref()))
+        .getter("getAutorizacion", text(m.autorizacion.as_ref()))
         .build()
 }
 
@@ -515,18 +538,43 @@ fn detraction(d: &Detraction) -> Value {
         .build()
 }
 
-/// Transporte de carga sujeto a detracción (extensión de CPEForge).
+/// Transporte de carga sujeto a detracción (`TransporteCarga`).
 fn cargo_transport(c: &CargoTransport) -> Value {
-    Builder::new("CargoTransport")
-        .getter("getOrigen", object(c.origen.as_ref(), direction))
-        .getter("getDestino", object(c.destino.as_ref(), direction))
+    Builder::new("TransporteCarga")
+        .getter("getOrigen", object(c.origen.as_ref(), address))
+        .getter("getDestino", object(c.destino.as_ref(), address))
         .getter("getDetalleViaje", text(c.detalle_viaje.as_ref()))
-        .getter("getValorRefServicio", amount(c.valor_ref_servicio))
+        .getter("getValorReferencial", amount(c.valor_referencial))
+        .getter("getValorCargaEfectiva", amount(c.valor_carga_efectiva))
+        .getter("getValorCargaUtil", amount(c.valor_carga_util))
+        .getter("getTramos", list(c.tramos.as_ref(), cargo_leg))
+        .build()
+}
+
+/// Tramo del transporte de carga (`TramoTransporte`).
+fn cargo_leg(t: &TramoTransporte) -> Value {
+    Builder::new("TramoTransporte")
+        .getter("getId", text(t.id.as_ref()))
+        .getter("getUbigeoOrigen", text(t.ubigeo_origen.as_ref()))
+        .getter("getUbigeoDestino", text(t.ubigeo_destino.as_ref()))
+        .getter("getDescripcion", text(t.descripcion.as_ref()))
+        .getter("getValorCargaEfectiva", amount(t.valor_carga_efectiva))
+        .getter("getValorCargaNominal", amount(t.valor_carga_nominal))
+        .getter("getVehiculos", list(t.vehiculos.as_ref(), cargo_vehicle))
+        .build()
+}
+
+/// Vehículo de un tramo (`VehiculoTransporte`).
+fn cargo_vehicle(v: &VehiculoTransporte) -> Value {
+    Builder::new("VehiculoTransporte")
+        .getter("getConfiguracion", text(v.configuracion.as_ref()))
+        .getter("getCargaUtil", amount(v.carga_util))
+        .getter("getCargaEfectiva", amount(v.carga_efectiva))
+        .getter("getValorReferencialTm", amount(v.valor_referencial_tm))
         .getter(
-            "getValorRefCargaEfectiva",
-            amount(c.valor_ref_carga_efectiva),
+            "isRetornoVacio",
+            v.retorno_vacio.map_or_else(null, Value::from),
         )
-        .getter("getValorRefCargaUtil", amount(c.valor_ref_carga_util))
         .build()
 }
 
@@ -536,6 +584,8 @@ fn direction(d: &Direction) -> Value {
         .getter("getDireccion", text(d.direccion.as_ref()))
         .getter("getCodLocal", text(d.cod_local.as_ref()))
         .getter("getRuc", text(d.ruc.as_ref()))
+        .getter("getLatitud", amount(d.latitud))
+        .getter("getLongitud", amount(d.longitud))
         .build()
 }
 
@@ -592,6 +642,8 @@ fn base_sale(b: Builder, s: &BaseSale) -> Builder {
         .getter("getCompra", text(s.compra.as_ref()))
         .getter("getFormaPago", object(s.forma_pago.as_ref(), payment_terms))
         .getter("getCuotas", list(s.cuotas.as_ref(), cuota))
+        .getter("getContrato", object(s.contrato.as_ref(), contract))
+        .getter("getParticipantes", list(s.participantes.as_ref(), client))
 }
 
 pub(crate) fn invoice(i: &Invoice) -> Value {
@@ -622,7 +674,14 @@ pub(crate) fn invoice(i: &Invoice) -> Value {
         .getter(
             "getDireccionEntrega",
             object(i.direccion_entrega.as_ref(), address),
-        );
+        )
+        .getter(
+            "getDireccionDestino",
+            object(i.direccion_destino.as_ref(), address),
+        )
+        .getter("getIncoterm", text(i.incoterm.as_ref()))
+        .getter("getAgenteVentas", object(i.agente_ventas.as_ref(), client))
+        .getter("getMedioPago", object(i.medio_pago.as_ref(), payment_means));
     base_sale(b, &i.base)
         .getter("getName", computed(i.name()))
         .build()
@@ -639,7 +698,8 @@ pub(crate) fn note(n: &Note) -> Value {
             object(n.perception.as_ref(), sale_perception),
         )
         .getter("getValorVenta", amount(n.valor_venta))
-        .getter("getSubTotal", amount(n.sub_total));
+        .getter("getSubTotal", amount(n.sub_total))
+        .getter("getDetraccion", object(n.detraccion.as_ref(), detraction));
     base_sale(b, &n.base)
         .getter("getName", computed(n.name()))
         .build()
@@ -684,6 +744,7 @@ static DESPATCH_DETAIL: &[Getter<DespatchDetail>] = &[
     ("getUnidad", |d| text(d.unidad.as_ref())),
     ("getCantidad", |d| amount(d.cantidad)),
     ("getCodProdSunat", |d| text(d.cod_prod_sunat.as_ref())),
+    ("getCodProdGS1", |d| text(d.cod_prod_gs1.as_ref())),
     ("getAtributos", |d| list(d.atributos.as_ref(), attribute)),
 ];
 
@@ -714,6 +775,33 @@ fn transportist(t: &Transportist) -> Value {
         .getter("getPlaca", text(t.placa.as_ref()))
         .getter("getChoferTipoDoc", text(t.chofer_tipo_doc.as_ref()))
         .getter("getChoferDoc", text(t.chofer_doc.as_ref()))
+        .getter(
+            "getAutorizacion",
+            object(t.autorizacion.as_ref(), autorizacion),
+        )
+        .build()
+}
+
+fn autorizacion(a: &Autorizacion) -> Value {
+    Builder::new("Autorizacion")
+        .getter("getNumero", text(a.numero.as_ref()))
+        .getter("getCodEmisor", text(a.cod_emisor.as_ref()))
+        .build()
+}
+
+/// Un contenedor con número y precinto es un objeto `Contenedor`; uno dado
+/// solo como texto sigue siendo ese texto.
+fn contenedor_item(item: &ContenedorItem) -> Value {
+    match item {
+        ContenedorItem::Precinto(precinto) => Value::from(precinto.as_str()),
+        ContenedorItem::Contenedor(contenedor) => contenedor_object(contenedor),
+    }
+}
+
+fn contenedor_object(c: &Contenedor) -> Value {
+    Builder::new("Contenedor")
+        .getter("getNumero", text(c.numero.as_ref()))
+        .getter("getPrecinto", text(c.precinto.as_ref()))
         .build()
 }
 
@@ -745,7 +833,10 @@ fn shipment(s: &Shipment) -> Value {
         .getter("getFecTraslado", date(s.fec_traslado.as_ref()))
         .getter("getFecEntregaBienes", date(s.fec_entrega_bienes.as_ref()))
         .getter("getNumContenedor", text(s.num_contenedor.as_ref()))
-        .getter("getContenedores", texts(s.contenedores.as_ref()))
+        .getter(
+            "getContenedores",
+            list(s.contenedores.as_ref(), contenedor_item),
+        )
         .getter("getCodPuerto", text(s.cod_puerto.as_ref()))
         .getter("getPuerto", object(s.puerto.as_ref(), puerto))
         .getter("getAeropuerto", object(s.aeropuerto.as_ref(), puerto))
@@ -760,6 +851,10 @@ fn shipment(s: &Shipment) -> Value {
         .getter(
             "getSubcontratador",
             object(s.subcontratador.as_ref(), client),
+        )
+        .getter(
+            "getAutorizacion",
+            object(s.autorizacion.as_ref(), autorizacion),
         )
         .build()
 }
@@ -835,6 +930,8 @@ pub(crate) fn perception(p: &Perception) -> Value {
         .getter("getImpPercibido", amount(p.imp_percibido))
         .getter("getImpCobrado", amount(p.imp_cobrado))
         .getter("getObservacion", text(p.observacion.as_ref()))
+        .getter("getRedondeo", amount(p.redondeo))
+        .getter("getIndExcepcional", text(p.ind_excepcional.as_ref()))
         .getter(
             "getDetails",
             rows(p.details.as_ref(), "PerceptionDetail", PERCEPTION_DETAIL),
@@ -871,6 +968,7 @@ pub(crate) fn retention(r: &Retention) -> Value {
         .getter("getImpRetenido", amount(r.imp_retenido))
         .getter("getImpPagado", amount(r.imp_pagado))
         .getter("getObservacion", text(r.observacion.as_ref()))
+        .getter("getRedondeo", amount(r.redondeo))
         .getter(
             "getDetails",
             rows(r.details.as_ref(), "RetentionDetail", RETENTION_DETAIL),
@@ -889,17 +987,32 @@ fn summary_perception(p: &SummaryPerception) -> Value {
         .build()
 }
 
+/// Operaciones gratuitas de un ítem del resumen (`SummaryGratuitas`).
+fn summary_free(g: &SummaryGratuitas) -> Value {
+    Builder::new("SummaryGratuitas")
+        .getter("getMtoGravadas", amount(g.mto_gravadas))
+        .getter("getMtoExoneradas", amount(g.mto_exoneradas))
+        .getter("getMtoInafectas", amount(g.mto_inafectas))
+        .getter("getMtoExportacion", amount(g.mto_exportacion))
+        .getter("getMtoIgv", amount(g.mto_igv))
+        .build()
+}
+
 /// Getters de `SummaryDetail`, en orden; se evalúan al leerse.
 static SUMMARY_DETAIL: &[Getter<SummaryDetail>] = &[
     ("getTipoDoc", |d| text(d.tipo_doc.as_ref())),
     ("getSerieNro", |d| text(d.serie_nro.as_ref())),
     ("getClienteTipo", |d| text(d.cliente_tipo.as_ref())),
     ("getClienteNro", |d| text(d.cliente_nro.as_ref())),
+    ("getClienteNombre", |d| text(d.cliente_nombre.as_ref())),
     ("getDocReferencia", |d| {
         object(d.doc_referencia.as_ref(), related)
     }),
     ("getPercepcion", |d| {
         object(d.percepcion.as_ref(), summary_perception)
+    }),
+    ("getGratuitas", |d| {
+        object(d.gratuitas.as_ref(), summary_free)
     }),
     ("getEstado", |d| text(d.estado.as_ref())),
     ("getTotal", |d| amount(d.total)),
@@ -1202,5 +1315,40 @@ mod tests {
         });
         assert!(lookup(&s, "indTransbordo").unwrap().is_true());
         assert!(lookup(&s, "getIndTransbordo").is_none());
+    }
+
+    #[test]
+    fn despatch_containers_keep_text_and_expose_objects() {
+        let s = shipment(&Shipment {
+            contenedores: Some(vec![
+                "0000001".into(),
+                ContenedorItem::Contenedor(Contenedor {
+                    numero: Some("MSKU1234567".into()),
+                    precinto: Some("PE45879".into()),
+                }),
+            ]),
+            autorizacion: Some(Autorizacion {
+                numero: Some("AUT-1".into()),
+                cod_emisor: Some("06".into()),
+            }),
+            ..Shipment::default()
+        });
+        let items = lookup(&s, "contenedores").unwrap();
+        let first = items.get_item(&Value::from(0)).unwrap();
+        assert_eq!(first.as_str(), Some("0000001"));
+        let second = items.get_item(&Value::from(1)).unwrap();
+        assert_eq!(
+            lookup(&second, "numero").unwrap().as_str(),
+            Some("MSKU1234567")
+        );
+        assert_eq!(
+            lookup(&second, "precinto").unwrap().as_str(),
+            Some("PE45879")
+        );
+        let autorizacion = lookup(&s, "autorizacion").unwrap();
+        assert_eq!(
+            lookup(&autorizacion, "codEmisor").unwrap().as_str(),
+            Some("06")
+        );
     }
 }

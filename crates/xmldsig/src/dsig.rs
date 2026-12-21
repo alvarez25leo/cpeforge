@@ -559,6 +559,7 @@ impl XmlSecurityDsig {
         if doc.document_element() != Some(sig) && doc.parent(sig).is_some() {
             doc.remove_child(sig);
         }
+        single_signed_info(doc, sig)?;
         let refs = references(doc, sig);
         if refs.is_empty() {
             return Err(Error::ReferenceNodesNotFound);
@@ -604,7 +605,9 @@ impl XmlSecurityDsig {
         };
         let template = std::mem::take(&mut self.template);
         let refs = references(&template, sig);
-        let result = if refs.is_empty() {
+        let result = if let Err(e) = single_signed_info(&template, sig) {
+            Err(e)
+        } else if refs.is_empty() {
             Err(Error::ReferenceNodesNotFound)
         } else if refs.len() > MAX_REFERENCES {
             Err(Error::TooManyReferences(refs.len()))
@@ -1272,12 +1275,22 @@ impl XmlSecurityDsig {
     }
 }
 
-/// Referencias `./SignedInfo/Reference` de una firma.
+/// Referencias `Reference` del primer `SignedInfo` de una firma, el único
+/// que se canonicaliza y verifica.
 pub(crate) fn references(doc: &Document, sig: NodeId) -> Vec<NodeId> {
-    doc.children_ns(sig, XMLDSIGNS, "SignedInfo")
-        .into_iter()
-        .flat_map(|s| doc.children_ns(s, XMLDSIGNS, "Reference"))
-        .collect()
+    doc.child_ns(sig, XMLDSIGNS, "SignedInfo")
+        .map(|s| doc.children_ns(s, XMLDSIGNS, "Reference"))
+        .unwrap_or_default()
+}
+
+/// CVE-2019-3465: una firma con más de un `SignedInfo` se rechaza. La firma
+/// cubre solo el primero; validar las referencias de otro daría por buenos
+/// nodos que nadie firmó.
+fn single_signed_info(doc: &Document, sig: NodeId) -> Result<(), Error> {
+    match doc.children_ns(sig, XMLDSIGNS, "SignedInfo").len() {
+        0 | 1 => Ok(()),
+        n => Err(Error::MultipleSignedInfo(n)),
+    }
 }
 
 /// Prefijo `ds:` en ámbito (o vacío).

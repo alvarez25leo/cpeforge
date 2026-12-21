@@ -157,14 +157,15 @@ fn strict_variables_and_model_errors() {
         .unwrap_err();
     assert_eq!(
         err,
+        // La firma es un parcial: el error lo nombra, como en la referencia.
         XmlError::NullAttribute {
-            template: "invoice2.1.xml.twig",
+            template: "partials/signature.xml.twig",
             attribute: "ruc"
         }
     );
     assert_eq!(
         err.to_string(),
-        "Impossible to access an attribute (\"ruc\") on a null variable in \"invoice2.1.xml.twig\""
+        "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\""
     );
 
     let summary = SummaryBuilder::new(fixed())
@@ -221,7 +222,9 @@ fn builder_contract_and_voided_prefixes() {
 fn options_presets() {
     assert_eq!(RenderOptions::default().autoescape, Autoescape::Html);
     assert!(!RenderOptions::default().strict_variables);
-    assert_eq!(RenderOptions::cpeforge().autoescape, Autoescape::Disabled);
+    // Las fachadas escapan como HTML por defecto.
+    assert_eq!(RenderOptions::cpeforge().autoescape, Autoescape::Html);
+    assert_eq!(RenderOptions::cpeforge(), RenderOptions::default());
     let strict = RenderOptions::strict();
     assert!(strict.strict_variables && strict.autoescape == Autoescape::Disabled);
 }

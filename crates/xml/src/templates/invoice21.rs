@@ -43,12 +43,12 @@ pub(crate) fn render(doc: &Invoice, options: &RenderOptions) -> Result<String> {
         out.raw("<cbc:Note languageLocaleID=\"")
             .text(leg.code.as_deref())
             .raw("\"><![CDATA[")
-            .text(leg.value.as_deref())
+            .cdata(leg.value.as_deref())
             .raw("]]></cbc:Note>");
     }
     if truthy_str(doc.observacion.as_deref()) {
         out.raw("<cbc:Note><![CDATA[")
-            .text(doc.observacion.as_deref())
+            .cdata(doc.observacion.as_deref())
             .raw("]]></cbc:Note>");
     }
     out.raw("<cbc:DocumentCurrencyCode>")
@@ -60,6 +60,7 @@ pub(crate) fn render(doc: &Invoice, options: &RenderOptions) -> Result<String> {
             .raw("</cbc:ID></cac:OrderReference>");
     }
     shared::document_references(&mut out, "DespatchDocumentReference", base.guias.as_ref());
+    shared::contract(&mut out, base.contrato.as_ref());
     shared::document_references(
         &mut out,
         "AdditionalDocumentReference",
@@ -79,55 +80,51 @@ pub(crate) fn render(doc: &Invoice, options: &RenderOptions) -> Result<String> {
         }
     }
     shared::signature(&mut out, emp)?;
-    shared::supplier_21(&mut out, emp, true)?;
-    shared::party_21(&mut out, "AccountingCustomerParty", base.client.as_ref())?;
+    shared::supplier_21(&mut out, emp, doc.agente_ventas.as_ref())?;
+    let customer = shared::CustomerExtras {
+        direccion_destino: doc.direccion_destino.as_ref(),
+        participantes: base.participantes.as_ref(),
+    };
+    shared::party_21(
+        &mut out,
+        "AccountingCustomerParty",
+        base.client.as_ref(),
+        &customer,
+    )?;
     if doc.seller.is_some() {
-        shared::party_21(&mut out, "SellerSupplierParty", doc.seller.as_ref())?;
+        shared::party_21(
+            &mut out,
+            "SellerSupplierParty",
+            doc.seller.as_ref(),
+            &shared::CustomerExtras::default(),
+        )?;
     }
     if let Some(addr) = doc.direccion_entrega.as_ref() {
         // Cada parte de la dirección es opcional: la exportación de servicios
         // declara solo el país del uso del servicio (campo 15), sin la línea
         // de dirección del campo 14 (venta itinerante).
-        out.raw("<cac:Delivery><cac:DeliveryLocation><cac:Address>");
-        let parts = [
-            ("cbc:ID", addr.ubigueo.as_deref()),
-            ("cbc:CitySubdivisionName", addr.urbanizacion.as_deref()),
-            ("cbc:CityName", addr.provincia.as_deref()),
-            ("cbc:CountrySubentity", addr.departamento.as_deref()),
-            ("cbc:District", addr.distrito.as_deref()),
-        ];
-        for (tag, value) in parts {
-            if truthy_str(value) {
-                out.raw("<")
-                    .raw(tag)
-                    .raw(">")
-                    .text(value)
-                    .raw("</")
-                    .raw(tag)
-                    .raw(">");
-            }
+        out.raw("<cac:Delivery><cac:DeliveryLocation>");
+        shared::ubigeo_address(&mut out, addr);
+        out.raw("</cac:DeliveryLocation></cac:Delivery>");
+    }
+    if truthy_str(doc.incoterm.as_deref()) {
+        out.raw("<cac:DeliveryTerms><cbc:ID>")
+            .text(doc.incoterm.as_deref())
+            .raw("</cbc:ID></cac:DeliveryTerms>");
+    }
+    if let Some(medio) = doc.medio_pago.as_ref() {
+        out.raw("<cac:PaymentMeans><cbc:PaymentMeansCode>")
+            .text(medio.codigo.as_deref())
+            .raw("</cbc:PaymentMeansCode>");
+        if truthy_str(medio.autorizacion.as_deref()) {
+            out.raw("<cbc:PaymentID>")
+                .text(medio.autorizacion.as_deref())
+                .raw("</cbc:PaymentID>");
         }
-        if truthy_str(addr.direccion.as_deref()) {
-            out.raw("<cac:AddressLine><cbc:Line><![CDATA[")
-                .cdata(addr.direccion.as_deref())
-                .raw("]]></cbc:Line></cac:AddressLine>");
-        }
-        out.raw(r#"<cac:Country><cbc:IdentificationCode listID="ISO 3166-1" listAgencyName="United Nations Economic Commission for Europe" listName="Country">"#)
-            .text(addr.codigo_pais.as_deref())
-            .raw("</cbc:IdentificationCode></cac:Country></cac:Address></cac:DeliveryLocation></cac:Delivery>");
+        out.raw("</cac:PaymentMeans>");
     }
     if let Some(detr) = doc.detraccion.as_ref() {
-        out.raw("<cac:PaymentMeans><cbc:ID>Detraccion</cbc:ID><cbc:PaymentMeansCode>")
-            .text(detr.cod_medio_pago.as_deref())
-            .raw("</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>")
-            .text(detr.cta_banco.as_deref())
-            .raw("</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans><cac:PaymentTerms><cbc:ID>Detraccion</cbc:ID><cbc:PaymentMeansID>")
-            .text(detr.cod_bien_detraccion.as_deref())
-            .raw("</cbc:PaymentMeansID><cbc:PaymentPercent>")
-            .num(detr.percent)
-            .raw("</cbc:PaymentPercent><cbc:Amount currencyID=\"PEN\">")
-            .amount(detr.mount)
-            .raw("</cbc:Amount></cac:PaymentTerms>");
+        shared::detraction(&mut out, detr);
     }
     if let Some(perception) = doc.perception.as_ref() {
         out.raw("<cac:PaymentTerms><cbc:ID>Percepcion</cbc:ID><cbc:Amount currencyID=\"PEN\">")
@@ -274,8 +271,7 @@ pub(crate) fn render(doc: &Invoice, options: &RenderOptions) -> Result<String> {
         line_tag: "InvoiceLine",
         quantity_tag: "InvoicedQuantity",
         charges: true,
-        icbper_fixed_unit: true,
-        attribute_value_not_null: true,
+        invoice_attributes: true,
         cargo_transport: true,
     };
     shared::lines_21(&mut out, base.details.as_ref(), currency, &kind)?;
@@ -330,9 +326,13 @@ pub(crate) fn payment_terms_21(
                 .text(default_str(cuota.moneda.as_deref(), currency))
                 .raw("\">")
                 .amount(cuota.monto)
-                .raw("</cbc:Amount><cbc:PaymentDueDate>")
-                .date(cuota.fecha_pago.as_ref())?
-                .raw("</cbc:PaymentDueDate></cac:PaymentTerms>");
+                .raw("</cbc:Amount>");
+            if cuota.fecha_pago.is_some() {
+                out.raw("<cbc:PaymentDueDate>")
+                    .date(cuota.fecha_pago.as_ref())?
+                    .raw("</cbc:PaymentDueDate>");
+            }
+            out.raw("</cac:PaymentTerms>");
         }
     }
     Ok(())

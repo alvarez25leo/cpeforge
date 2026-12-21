@@ -49,6 +49,7 @@ fn parse(xml: &Lookup<'_>, dates: &DateContext) -> Result<Retention, XmlParserEr
         imp_retenido: Some(imp_retenido),
         imp_pagado: Some(imp_pagado),
         observacion: Some(observacion),
+        redondeo: None,
         details: Some(details),
     })
 }

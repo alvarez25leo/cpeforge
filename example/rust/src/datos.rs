@@ -100,6 +100,7 @@ pub fn cliente() -> Option<Client> {
         tipo_doc: s("6"),
         num_doc: s("20000000001"),
         rzn_social: s("EMPRESA 1 S.A.C."),
+        nombre_comercial: None,
         address: direccion(
             "JR. NIQUEL MZA. F LOTE. 3 URB.  INDUSTRIAL INFAÑTAS - LIMA - LIMA -PERU",
         ),
@@ -148,6 +149,7 @@ pub fn inicio_cliente_empresa() -> Option<Client> {
         tipo_doc: s("6"), // RUC - Catálogo 06
         num_doc: s("20123456789"),
         rzn_social: s("EMPRESA X S.A.C."),
+        nombre_comercial: None,
         address: direccion("Jr. Niquel 453, San Miguel - Lima"),
         email: s("compras@empresax.example"),
         telephone: s("01-4455667"),

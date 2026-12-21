@@ -28,6 +28,7 @@ use cpeforge_core::ports::ErrorCodeProvider;
 use serde::Serialize;
 use serde_json::Value;
 use std::borrow::Cow;
+use std::cmp::Ordering;
 use std::collections::BTreeMap;
 use std::fmt;
 
@@ -43,6 +44,11 @@ const CODE_GREATER_THAN: &str = "778b7ae0-84d3-481a-9dec-35fdb64b1d78";
 const CODE_COUNT_TOO_FEW: &str = "bef8e338-6ae5-4caf-b8e2-50e7b0579e69";
 const CODE_COUNT_TOO_MANY: &str = "756b1212-697c-468d-a9ad-50dd783bb169";
 const CODE_COUNT_EXACT: &str = "9fe5d43f-3784-4ece-a0e1-473fc02dadbc";
+const CODE_RANGE_INVALID: &str = "ad9a9798-7a99-4df7-8ce9-46e416a1e60b";
+const CODE_NOT_IN_RANGE: &str = "04b91c99-a946-4221-afc5-e65ebac401eb";
+const CODE_TOO_HIGH: &str = "2d28afcb-e32e-45fb-a815-01c431a86a69";
+const CODE_TOO_LOW: &str = "76454e69-502c-46c5-9643-f447d837c4d5";
+const CODE_GREATER_THAN_OR_EQUAL: &str = "ea4e51d1-3342-48bd-87f1-9e672cd90cad";
 const MAX_DEPTH: usize = 32;
 const MAX_NODES: usize = 100_000;
 const MAX_VIOLATIONS: usize = 10_000;
@@ -399,6 +405,55 @@ impl Validator {
                 }
             }
         }
+        if typed && model_type == "SummaryDetail" {
+            self.validate_flat_free_operations(value, prefix, state)?;
+        }
+        Ok(())
+    }
+
+    /// Las gratuitas planas de `SummaryDetail` (`mtoOperGratuitas*` y
+    /// `mtoIGVGratuitas`, propias de CPEForge) se escriben en el XML igual que
+    /// [`SummaryDetail::gratuitas`] cuando este no viene, así que se validan
+    /// con las reglas de `SummaryGratuitas`. La ruta es la del campo plano.
+    ///
+    /// [`SummaryDetail::gratuitas`]: cpeforge_core::model::summary::SummaryDetail::gratuitas
+    fn validate_flat_free_operations(
+        &self,
+        value: &Value,
+        prefix: &str,
+        state: &mut State,
+    ) -> Result<(), ValidatorError> {
+        const FLAT: [(&str, &str); 5] = [
+            ("mtoOperGratuitasGravadas", "mtoGravadas"),
+            ("mtoOperGratuitasExoneradas", "mtoExoneradas"),
+            ("mtoOperGratuitasInafectas", "mtoInafectas"),
+            ("mtoOperGratuitasExportacion", "mtoExportacion"),
+            ("mtoIGVGratuitas", "mtoIgv"),
+        ];
+        if !value.get("gratuitas").unwrap_or(&Value::Null).is_null() {
+            return Ok(());
+        }
+        let Some(metadata) = self.effective_metadata("SummaryGratuitas")? else {
+            return Ok(());
+        };
+        for (flat, grouped) in FLAT {
+            let flat_value = value.get(flat).unwrap_or(&Value::Null);
+            if flat_value.is_null() {
+                continue;
+            }
+            let path = || join_path(prefix, flat);
+            for field in metadata
+                .fields
+                .iter()
+                .filter(|field| field.field == grouped)
+            {
+                for rule in field.rules.iter().filter(|rule| rule.name != "Valid") {
+                    if let Some(violation) = self.check_rule(rule, flat_value, &path, true)? {
+                        state.push(violation)?;
+                    }
+                }
+            }
+        }
         Ok(())
     }
 
@@ -411,6 +466,28 @@ impl Validator {
     ) -> Result<Option<Violation>, ValidatorError> {
         let option = |key: &str| rule.options.get(key);
         let mut parameters = BTreeMap::new();
+        // Un importe del modelo tipado llega como texto (`Decimal`); la
+        // referencia lo compara y lo informa como `float`.
+        let as_float;
+        let value = match value {
+            Value::String(text)
+                if typed
+                    && matches!(
+                        rule.name.as_str(),
+                        "Range" | "PositiveOrZero" | "GreaterThanOrEqual"
+                    )
+                    && is_numeric(text) =>
+            {
+                as_float = text
+                    .trim()
+                    .parse::<f64>()
+                    .ok()
+                    .and_then(serde_json::Number::from_f64)
+                    .map_or_else(|| value.clone(), Value::Number);
+                &as_float
+            }
+            _ => value,
+        };
         let (template, code) = match rule.name.as_str() {
             "NotBlank" => {
                 if option("allowNull").and_then(Value::as_bool) == Some(true) && value.is_null()
@@ -591,6 +668,124 @@ impl Validator {
                     CODE_GREATER_THAN,
                 )
             }
+            "Range" => {
+                if value.is_null() {
+                    return Ok(None);
+                }
+                if option("minPropertyPath").is_some_and(|path| !path.is_null())
+                    || option("maxPropertyPath").is_some_and(|path| !path.is_null())
+                {
+                    return Err(ValidatorError::UnsupportedRule(
+                        "Range con propertyPath".to_owned(),
+                    ));
+                }
+                parameters.insert("{{ value }}".to_owned(), format_value(value));
+                let min = option("min").filter(|limit| !limit.is_null());
+                let max = option("max").filter(|limit| !limit.is_null());
+                let numeric = match value {
+                    Value::Number(_) => true,
+                    Value::String(text) => is_numeric(text),
+                    _ => false,
+                };
+                if !numeric {
+                    (
+                        option_text(
+                            rule,
+                            "invalidMessage",
+                            "This value should be a valid number.",
+                        ),
+                        CODE_RANGE_INVALID,
+                    )
+                } else {
+                    let compare = |limit: &Value| {
+                        compare_numbers(value, limit).ok_or_else(|| {
+                            ValidatorError::UnsupportedRule(
+                                "Range con límite no numérico".to_owned(),
+                            )
+                        })
+                    };
+                    let below = min.map(compare).transpose()?.map(Ordering::is_lt);
+                    let above = max.map(compare).transpose()?.map(Ordering::is_gt);
+                    match (min, max) {
+                        (Some(min), Some(max)) if below == Some(true) || above == Some(true) => {
+                            parameters.insert("{{ min }}".to_owned(), format_value(min));
+                            parameters.insert("{{ max }}".to_owned(), format_value(max));
+                            (
+                                option_text(
+                                    rule,
+                                    "notInRangeMessage",
+                                    "This value should be between {{ min }} and {{ max }}.",
+                                ),
+                                CODE_NOT_IN_RANGE,
+                            )
+                        }
+                        (_, Some(max)) if above == Some(true) => {
+                            parameters.insert("{{ limit }}".to_owned(), format_value(max));
+                            (
+                                option_text(
+                                    rule,
+                                    "maxMessage",
+                                    "This value should be {{ limit }} or less.",
+                                ),
+                                CODE_TOO_HIGH,
+                            )
+                        }
+                        (Some(min), _) if below == Some(true) => {
+                            parameters.insert("{{ limit }}".to_owned(), format_value(min));
+                            (
+                                option_text(
+                                    rule,
+                                    "minMessage",
+                                    "This value should be {{ limit }} or more.",
+                                ),
+                                CODE_TOO_LOW,
+                            )
+                        }
+                        _ => return Ok(None),
+                    }
+                }
+            }
+            "PositiveOrZero" | "GreaterThanOrEqual" => {
+                if value.is_null() {
+                    return Ok(None);
+                }
+                if option("propertyPath").is_some() {
+                    return Err(ValidatorError::UnsupportedRule(format!(
+                        "{} con propertyPath",
+                        rule.name
+                    )));
+                }
+                let compared = option("value").ok_or_else(|| {
+                    ValidatorError::UnsupportedRule(format!("{} sin value", rule.name))
+                })?;
+                if compared.is_null()
+                    || compare_numbers(value, compared)
+                        .ok_or_else(|| {
+                            ValidatorError::Model(format!(
+                                "{} requiere número en {}",
+                                rule.name,
+                                path()
+                            ))
+                        })?
+                        .is_ge()
+                {
+                    return Ok(None);
+                }
+                parameters.insert("{{ value }}".to_owned(), format_value(value));
+                parameters.insert("{{ compared_value }}".to_owned(), format_value(compared));
+                parameters.insert(
+                    "{{ compared_value_type }}".to_owned(),
+                    debug_type(compared).to_owned(),
+                );
+                (
+                    option_text(
+                        rule,
+                        "message",
+                        "This value should be greater than or equal to {{ compared_value }}.",
+                    ),
+                    CODE_GREATER_THAN_OR_EQUAL,
+                )
+            }
             "Count" => {
                 if value.is_null() {
                     return Ok(None);
@@ -651,7 +846,11 @@ impl Validator {
             render_plural(template, &parameters)
         } else if rule.name == "Type" {
             template.replace("{{ type }}", option_text(rule, "type", ""))
-        } else if rule.name == "GreaterThan" && self.provider.is_none() {
+        } else if matches!(
+            rule.name.as_str(),
+            "GreaterThan" | "GreaterThanOrEqual" | "PositiveOrZero" | "Range"
+        ) && self.provider.is_none()
+        {
             // Sin proveedor la referencia usa el traductor por defecto, que
             // sustituye los parámetros (`{{ compared_value }}`).
             parameters
@@ -820,8 +1019,14 @@ fn float_string(value: f64) -> String {
     }
 }
 
+/// Espacios que admite una cadena numérica antes y después del número
+/// (`" \t\n\r\v\f"`, solo ASCII).
+fn trim_numeric_space(value: &str) -> &str {
+    value.trim_matches([' ', '\t', '\n', '\r', '\u{0b}', '\u{0c}'])
+}
+
 fn is_numeric(value: &str) -> bool {
-    let bytes = value.trim().as_bytes();
+    let bytes = trim_numeric_space(value).as_bytes();
     if bytes.is_empty() {
         return false;
     }
@@ -860,22 +1065,82 @@ fn is_numeric(value: &str) -> bool {
     index == bytes.len()
 }
 
-/// `$value > $compared` de la referencia para los escalares que puede recibir
-/// `GreaterThan`: números (enteros exactos, decimales como `f64`) y cadenas
-/// numéricas, que la referencia compara como números. `None` para el resto.
+/// `$value > $compared` de la referencia (ver [`compare_numbers`]).
 fn greater_than(value: &Value, compared: &Value) -> Option<bool> {
-    let number = |value: &Value| match value {
-        Value::Number(number) => Some(number.clone()),
-        Value::String(text) if is_numeric(text) => {
-            serde_json::from_str::<serde_json::Number>(text.trim()).ok()
+    compare_numbers(value, compared).map(Ordering::is_gt)
+}
+
+/// Número de un valor: los números JSON y las cadenas numéricas (`"05"`,
+/// `".5"`, `"+2"`, `"1e400"`), enteras si caben en `i64` y si no `f64`.
+#[derive(Clone, Copy)]
+enum Num {
+    Int(i64),
+    Float(f64),
+}
+
+impl Num {
+    fn of(value: &Value) -> Option<Self> {
+        match value {
+            Value::Number(number) => number
+                .as_i64()
+                .map(Num::Int)
+                .or_else(|| number.as_f64().map(Num::Float)),
+            Value::String(text) if is_numeric(text) => {
+                let text = trim_numeric_space(text);
+                text.parse::<i64>()
+                    .map(Num::Int)
+                    .ok()
+                    .or_else(|| text.parse::<f64>().ok().map(Num::Float))
+            }
+            _ => None,
         }
-        _ => None,
-    };
-    let (left, right) = (number(value)?, number(compared)?);
-    if let (Some(left), Some(right)) = (left.as_i64(), right.as_i64()) {
-        return Some(left > right);
     }
-    Some(left.as_f64()? > right.as_f64()?)
+
+    #[allow(
+        clippy::cast_precision_loss,
+        reason = "comparación entera como float, igual que la referencia"
+    )]
+    fn as_f64(self) -> f64 {
+        match self {
+            Num::Int(number) => number as f64,
+            Num::Float(number) => number,
+        }
+    }
+
+    fn cmp(self, other: Self) -> Option<Ordering> {
+        match (self, other) {
+            (Num::Int(left), Num::Int(right)) => Some(left.cmp(&right)),
+            _ => self.as_f64().partial_cmp(&other.as_f64()),
+        }
+    }
+
+    /// El número como cadena, para compararlo con una cadena no numérica.
+    fn to_text(self) -> String {
+        match self {
+            Num::Int(number) => number.to_string(),
+            Num::Float(number) => float_string(number),
+        }
+    }
+}
+
+/// Comparación `<=>` de la referencia entre un valor y un límite numérico.
+/// Dos números se comparan como números (enteros exactos; si no, `float`);
+/// una cadena no numérica, con el límite escrito como cadena; un booleano,
+/// con el límite convertido a booleano; una lista u objeto siempre es mayor.
+/// `None` si el límite no es numérico, el valor es nulo o la comparación da
+/// `NAN`.
+fn compare_numbers(value: &Value, compared: &Value) -> Option<Ordering> {
+    let limit = Num::of(compared)?;
+    if let Some(number) = Num::of(value) {
+        return number.cmp(limit);
+    }
+    match value {
+        Value::Null => None,
+        Value::Bool(flag) => Some(flag.cmp(&(limit.as_f64() != 0.0))),
+        Value::String(text) => Some(text.as_str().cmp(limit.to_text().as_str())),
+        Value::Array(_) | Value::Object(_) => Some(Ordering::Greater),
+        Value::Number(_) => None,
+    }
 }
 
 /// `get_debug_type` de la referencia para el valor de comparación.

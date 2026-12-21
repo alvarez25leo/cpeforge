@@ -1,7 +1,7 @@
 {
     "reference": {
-        "baseline_tag": "v5.4.0",
-        "baseline_commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "baseline_tag": "v5.5.0",
+        "baseline_commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "classes": {
@@ -30,6 +30,19 @@
                     "doc_return": "string|null"
                 }
             ]
+        },
+        "CPEForge\\Exception\\GreenterException": {
+            "file": "Exception/GreenterException.php",
+            "kind": "interface",
+            "parent": null,
+            "interfaces": [
+                "Throwable",
+                "Stringable"
+            ],
+            "traits": [],
+            "constants": [],
+            "properties": [],
+            "methods": []
         },
         "CPEForge\\Factory\\FactoryInterface": {
             "file": "Factory/FactoryInterface.php",
@@ -83,6 +96,14 @@
                 },
                 {
                     "name": "rznSocial",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "nombreComercial",
                     "visibility": "private",
                     "type": null,
                     "doc_var": "string|null",
@@ -195,6 +216,33 @@
                     "doc_return": "Client",
                     "kind": "setter",
                     "property": "rznSocial"
+                },
+                {
+                    "name": "getNombreComercial",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "nombreComercial"
+                },
+                {
+                    "name": "setNombreComercial",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "nombreComercial",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Client\\Client",
+                    "doc_return": "Client",
+                    "kind": "setter",
+                    "property": "nombreComercial"
                 },
                 {
                     "name": "getAddress",
@@ -945,6 +993,170 @@
                 }
             ]
         },
+        "CPEForge\\Model\\Despatch\\Autorizacion": {
+            "file": "Model/Despatch/Autorizacion.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "numero",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "codEmisor",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getNumero",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "numero"
+                },
+                {
+                    "name": "setNumero",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "numero",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Autorizacion",
+                    "doc_return": "Autorizacion",
+                    "kind": "setter",
+                    "property": "numero"
+                },
+                {
+                    "name": "getCodEmisor",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "codEmisor"
+                },
+                {
+                    "name": "setCodEmisor",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "codEmisor",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Autorizacion",
+                    "doc_return": "Autorizacion",
+                    "kind": "setter",
+                    "property": "codEmisor"
+                }
+            ]
+        },
+        "CPEForge\\Model\\Despatch\\Contenedor": {
+            "file": "Model/Despatch/Contenedor.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "numero",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "precinto",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getNumero",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "numero"
+                },
+                {
+                    "name": "setNumero",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "numero",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Contenedor",
+                    "doc_return": "Contenedor",
+                    "kind": "setter",
+                    "property": "numero"
+                },
+                {
+                    "name": "getPrecinto",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "precinto"
+                },
+                {
+                    "name": "setPrecinto",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "precinto",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Contenedor",
+                    "doc_return": "Contenedor",
+                    "kind": "setter",
+                    "property": "precinto"
+                }
+            ]
+        },
         "CPEForge\\Model\\Despatch\\Despatch": {
             "file": "Model/Despatch/Despatch.php",
             "kind": "class",
@@ -1543,6 +1755,14 @@
                     "default": null
                 },
                 {
+                    "name": "codProdGS1",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
                     "name": "atributos",
                     "visibility": "private",
                     "type": null,
@@ -1713,6 +1933,33 @@
                     "doc_return": "DespatchDetail",
                     "kind": "setter",
                     "property": "atributos"
+                },
+                {
+                    "name": "getCodProdGS1",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "codProdGS1"
+                },
+                {
+                    "name": "setCodProdGS1",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "codProdGS1",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\DespatchDetail",
+                    "doc_return": "DespatchDetail",
+                    "kind": "setter",
+                    "property": "codProdGS1"
                 }
             ]
         },
@@ -1753,6 +2000,22 @@
                     "visibility": "private",
                     "type": null,
                     "doc_var": "string",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "latitud",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "longitud",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
                     "has_default": true,
                     "default": null
                 }
@@ -1888,6 +2151,60 @@
                     "doc_return": "Direction",
                     "kind": "setter",
                     "property": "ruc"
+                },
+                {
+                    "name": "getLatitud",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "latitud"
+                },
+                {
+                    "name": "setLatitud",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "latitud",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Direction",
+                    "doc_return": "Direction",
+                    "kind": "setter",
+                    "property": "latitud"
+                },
+                {
+                    "name": "getLongitud",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "longitud"
+                },
+                {
+                    "name": "setLongitud",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "longitud",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Direction",
+                    "doc_return": "Direction",
+                    "kind": "setter",
+                    "property": "longitud"
                 }
             ]
         },
@@ -2311,7 +2628,15 @@
                     "name": "contenedores",
                     "visibility": "private",
                     "type": null,
-                    "doc_var": "string[]",
+                    "doc_var": "Contenedor[]|string[]",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "autorizacion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Autorizacion|null",
                     "has_default": true,
                     "default": null
                 },
@@ -2738,7 +3063,7 @@
                     "static": false,
                     "params": [],
                     "return_type": "?array",
-                    "doc_return": "string[]",
+                    "doc_return": "Contenedor[]|string[]",
                     "kind": "getter",
                     "property": "contenedores"
                 },
@@ -2974,6 +3299,33 @@
                     "doc_return": "Shipment",
                     "kind": "setter",
                     "property": "partida"
+                },
+                {
+                    "name": "getAutorizacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Despatch\\Autorizacion",
+                    "doc_return": "Autorizacion|null",
+                    "kind": "getter",
+                    "property": "autorizacion"
+                },
+                {
+                    "name": "setAutorizacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "autorizacion",
+                            "type": "?CPEForge\\Model\\Despatch\\Autorizacion",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Shipment",
+                    "doc_return": "Shipment",
+                    "kind": "setter",
+                    "property": "autorizacion"
                 }
             ]
         },
@@ -3006,6 +3358,14 @@
                     "visibility": "private",
                     "type": null,
                     "doc_var": "string",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "autorizacion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Autorizacion|null",
                     "has_default": true,
                     "default": null
                 },
@@ -3231,6 +3591,33 @@
                     "doc_return": "Transportist",
                     "kind": "setter",
                     "property": "choferDoc"
+                },
+                {
+                    "name": "getAutorizacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Despatch\\Autorizacion",
+                    "doc_return": "Autorizacion|null",
+                    "kind": "getter",
+                    "property": "autorizacion"
+                },
+                {
+                    "name": "setAutorizacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "autorizacion",
+                            "type": "?CPEForge\\Model\\Despatch\\Autorizacion",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Despatch\\Transportist",
+                    "doc_return": "Transportist",
+                    "kind": "setter",
+                    "property": "autorizacion"
                 }
             ]
         },
@@ -3531,6 +3918,14 @@
                     "default": null
                 },
                 {
+                    "name": "redondeo",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
                     "name": "indExcepcional",
                     "visibility": "private",
                     "type": null,
@@ -3817,6 +4212,33 @@
                     "doc_return": "Perception",
                     "kind": "setter",
                     "property": "observacion"
+                },
+                {
+                    "name": "getRedondeo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "redondeo"
+                },
+                {
+                    "name": "setRedondeo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "redondeo",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Perception\\Perception",
+                    "doc_return": "Perception",
+                    "kind": "setter",
+                    "property": "redondeo"
                 },
                 {
                     "name": "getIndExcepcional",
@@ -5293,6 +5715,14 @@
                     "default": null
                 },
                 {
+                    "name": "redondeo",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
                     "name": "details",
                     "visibility": "private",
                     "type": null,
@@ -5571,6 +6001,33 @@
                     "doc_return": "Retention",
                     "kind": "setter",
                     "property": "observacion"
+                },
+                {
+                    "name": "getRedondeo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "redondeo"
+                },
+                {
+                    "name": "setRedondeo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "redondeo",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Retention\\Retention",
+                    "doc_return": "Retention",
+                    "kind": "setter",
+                    "property": "redondeo"
                 },
                 {
                     "name": "getDetails",
@@ -6244,6 +6701,22 @@
                     "visibility": "protected",
                     "type": null,
                     "doc_var": "Cuota[]|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "contrato",
+                    "visibility": "protected",
+                    "type": null,
+                    "doc_var": "Contrato|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "participantes",
+                    "visibility": "protected",
+                    "type": null,
+                    "doc_var": "Client[]|null",
                     "has_default": true,
                     "default": null
                 }
@@ -7149,6 +7622,60 @@
                     "doc_return": "string",
                     "kind": "custom",
                     "source": "public function getName(): string\n    {\n        $parts = [\n            $this->company->getRuc(),\n            $this->getTipoDoc(),\n            $this->getSerie(),\n            $this->getCorrelativo(),\n        ];\n\n        return join('-', $parts);\n    }"
+                },
+                {
+                    "name": "getContrato",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Sale\\Contrato",
+                    "doc_return": "Contrato|null",
+                    "kind": "getter",
+                    "property": "contrato"
+                },
+                {
+                    "name": "setContrato",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "contrato",
+                            "type": "?CPEForge\\Model\\Sale\\Contrato",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "self",
+                    "doc_return": "self",
+                    "kind": "setter",
+                    "property": "contrato"
+                },
+                {
+                    "name": "getParticipantes",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?array",
+                    "doc_return": "Client[]|null",
+                    "kind": "getter",
+                    "property": "participantes"
+                },
+                {
+                    "name": "setParticipantes",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "participantes",
+                            "type": "?array",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "self",
+                    "doc_return": "self",
+                    "kind": "setter",
+                    "property": "participantes"
                 }
             ]
         },
@@ -7301,6 +7828,158 @@
                     "doc_return": "Charge",
                     "kind": "setter",
                     "property": "montoBase"
+                }
+            ]
+        },
+        "CPEForge\\Model\\Sale\\Contrato": {
+            "file": "Model/Sale/Contrato.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "tipo",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "numero",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "descripcion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "porcentaje",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getTipo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "tipo"
+                },
+                {
+                    "name": "setTipo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "tipo",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Contrato",
+                    "doc_return": "Contrato",
+                    "kind": "setter",
+                    "property": "tipo"
+                },
+                {
+                    "name": "getNumero",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "numero"
+                },
+                {
+                    "name": "setNumero",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "numero",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Contrato",
+                    "doc_return": "Contrato",
+                    "kind": "setter",
+                    "property": "numero"
+                },
+                {
+                    "name": "getDescripcion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "descripcion"
+                },
+                {
+                    "name": "setDescripcion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "descripcion",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Contrato",
+                    "doc_return": "Contrato",
+                    "kind": "setter",
+                    "property": "descripcion"
+                },
+                {
+                    "name": "getPorcentaje",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "porcentaje"
+                },
+                {
+                    "name": "setPorcentaje",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "porcentaje",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Contrato",
+                    "doc_return": "Contrato",
+                    "kind": "setter",
+                    "property": "porcentaje"
                 }
             ]
         },
@@ -7462,6 +8141,14 @@
                     "default": null
                 },
                 {
+                    "name": "horaInicio",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "DateTime",
+                    "has_default": true,
+                    "default": null
+                },
+                {
                     "name": "fecFin",
                     "visibility": "private",
                     "type": null,
@@ -7474,6 +8161,22 @@
                     "visibility": "private",
                     "type": null,
                     "doc_var": "int",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "cantidad",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "unidad",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string",
                     "has_default": true,
                     "default": null
                 }
@@ -7640,6 +8343,87 @@
                     "doc_return": "DetailAttribute",
                     "kind": "setter",
                     "property": "duracion"
+                },
+                {
+                    "name": "getHoraInicio",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?DateTime",
+                    "doc_return": "DateTime",
+                    "kind": "getter",
+                    "property": "horaInicio"
+                },
+                {
+                    "name": "setHoraInicio",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "horaInicio",
+                            "type": "?DateTime",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\DetailAttribute",
+                    "doc_return": "DetailAttribute",
+                    "kind": "setter",
+                    "property": "horaInicio"
+                },
+                {
+                    "name": "getCantidad",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float",
+                    "kind": "getter",
+                    "property": "cantidad"
+                },
+                {
+                    "name": "setCantidad",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "cantidad",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\DetailAttribute",
+                    "doc_return": "DetailAttribute",
+                    "kind": "setter",
+                    "property": "cantidad"
+                },
+                {
+                    "name": "getUnidad",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string",
+                    "kind": "getter",
+                    "property": "unidad"
+                },
+                {
+                    "name": "setUnidad",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "unidad",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\DetailAttribute",
+                    "doc_return": "DetailAttribute",
+                    "kind": "setter",
+                    "property": "unidad"
                 }
             ]
         },
@@ -8515,6 +9299,38 @@
                     "doc_var": "Address",
                     "has_default": true,
                     "default": null
+                },
+                {
+                    "name": "direccionDestino",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Address|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "incoterm",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "agenteVentas",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Client|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "medioPago",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "MedioPago|null",
+                    "has_default": true,
+                    "default": null
                 }
             ],
             "methods": [
@@ -9003,6 +9819,114 @@
                     "doc_return": "Invoice",
                     "kind": "setter",
                     "property": "direccionEntrega"
+                },
+                {
+                    "name": "getDireccionDestino",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Company\\Address",
+                    "doc_return": "Address|null",
+                    "kind": "getter",
+                    "property": "direccionDestino"
+                },
+                {
+                    "name": "setDireccionDestino",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "direccionDestino",
+                            "type": "?CPEForge\\Model\\Company\\Address",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Invoice",
+                    "doc_return": "Invoice",
+                    "kind": "setter",
+                    "property": "direccionDestino"
+                },
+                {
+                    "name": "getIncoterm",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "incoterm"
+                },
+                {
+                    "name": "setIncoterm",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "incoterm",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Invoice",
+                    "doc_return": "Invoice",
+                    "kind": "setter",
+                    "property": "incoterm"
+                },
+                {
+                    "name": "getAgenteVentas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Client\\Client",
+                    "doc_return": "Client|null",
+                    "kind": "getter",
+                    "property": "agenteVentas"
+                },
+                {
+                    "name": "setAgenteVentas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "agenteVentas",
+                            "type": "?CPEForge\\Model\\Client\\Client",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Invoice",
+                    "doc_return": "Invoice",
+                    "kind": "setter",
+                    "property": "agenteVentas"
+                },
+                {
+                    "name": "getMedioPago",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Sale\\MedioPago",
+                    "doc_return": "MedioPago|null",
+                    "kind": "getter",
+                    "property": "medioPago"
+                },
+                {
+                    "name": "setMedioPago",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "medioPago",
+                            "type": "?CPEForge\\Model\\Sale\\MedioPago",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Invoice",
+                    "doc_return": "Invoice",
+                    "kind": "setter",
+                    "property": "medioPago"
                 }
             ]
         },
@@ -9088,6 +10012,88 @@
                 }
             ]
         },
+        "CPEForge\\Model\\Sale\\MedioPago": {
+            "file": "Model/Sale/MedioPago.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "codigo",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "autorizacion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getCodigo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "codigo"
+                },
+                {
+                    "name": "setCodigo",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "codigo",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\MedioPago",
+                    "doc_return": "MedioPago",
+                    "kind": "setter",
+                    "property": "codigo"
+                },
+                {
+                    "name": "getAutorizacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "autorizacion"
+                },
+                {
+                    "name": "setAutorizacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "autorizacion",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\MedioPago",
+                    "doc_return": "MedioPago",
+                    "kind": "setter",
+                    "property": "autorizacion"
+                }
+            ]
+        },
         "CPEForge\\Model\\Sale\\Note": {
             "file": "Model/Sale/Note.php",
             "kind": "class",
@@ -9149,6 +10155,14 @@
                     "visibility": "private",
                     "type": null,
                     "doc_var": "float",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "detraccion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Detraction|null",
                     "has_default": true,
                     "default": null
                 }
@@ -9342,6 +10356,33 @@
                     "doc_return": "Note",
                     "kind": "setter",
                     "property": "subTotal"
+                },
+                {
+                    "name": "getDetraccion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Sale\\Detraction",
+                    "doc_return": "Detraction|null",
+                    "kind": "getter",
+                    "property": "detraccion"
+                },
+                {
+                    "name": "setDetraccion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "detraccion",
+                            "type": "?CPEForge\\Model\\Sale\\Detraction",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\Note",
+                    "doc_return": "Note",
+                    "kind": "setter",
+                    "property": "detraccion"
                 }
             ]
         },
@@ -10178,7 +11219,7 @@
                     "type": null,
                     "doc_var": "float",
                     "has_default": true,
-                    "default": 0.3
+                    "default": 0.5
                 },
                 {
                     "name": "totalImpuestos",
@@ -10217,6 +11258,14 @@
                     "visibility": "private",
                     "type": null,
                     "doc_var": "DetailAttribute[]",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "transporteCarga",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "TransporteCarga|null",
                     "has_default": true,
                     "default": null
                 }
@@ -10977,6 +12026,33 @@
                     "doc_return": "SaleDetail",
                     "kind": "setter",
                     "property": "atributos"
+                },
+                {
+                    "name": "getTransporteCarga",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga|null",
+                    "kind": "getter",
+                    "property": "transporteCarga"
+                },
+                {
+                    "name": "setTransporteCarga",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "transporteCarga",
+                            "type": "?CPEForge\\Model\\Sale\\TransporteCarga",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\SaleDetail",
+                    "doc_return": "SaleDetail",
+                    "kind": "setter",
+                    "property": "transporteCarga"
                 }
             ]
         },
@@ -11164,6 +12240,707 @@
                     "doc_return": "SalePerception",
                     "kind": "setter",
                     "property": "mtoTotal"
+                }
+            ]
+        },
+        "CPEForge\\Model\\Sale\\TramoTransporte": {
+            "file": "Model/Sale/TramoTransporte.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "id",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "ubigeoOrigen",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "ubigeoDestino",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "descripcion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "valorCargaEfectiva",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "valorCargaNominal",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "vehiculos",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "VehiculoTransporte[]|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getId",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "id"
+                },
+                {
+                    "name": "setId",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "id",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "id"
+                },
+                {
+                    "name": "getUbigeoOrigen",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "ubigeoOrigen"
+                },
+                {
+                    "name": "setUbigeoOrigen",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "ubigeoOrigen",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "ubigeoOrigen"
+                },
+                {
+                    "name": "getUbigeoDestino",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "ubigeoDestino"
+                },
+                {
+                    "name": "setUbigeoDestino",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "ubigeoDestino",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "ubigeoDestino"
+                },
+                {
+                    "name": "getDescripcion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "descripcion"
+                },
+                {
+                    "name": "setDescripcion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "descripcion",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "descripcion"
+                },
+                {
+                    "name": "getValorCargaEfectiva",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "valorCargaEfectiva"
+                },
+                {
+                    "name": "setValorCargaEfectiva",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "valorCargaEfectiva",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "valorCargaEfectiva"
+                },
+                {
+                    "name": "getValorCargaNominal",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "valorCargaNominal"
+                },
+                {
+                    "name": "setValorCargaNominal",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "valorCargaNominal",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "valorCargaNominal"
+                },
+                {
+                    "name": "getVehiculos",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?array",
+                    "doc_return": "VehiculoTransporte[]|null",
+                    "kind": "getter",
+                    "property": "vehiculos"
+                },
+                {
+                    "name": "setVehiculos",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "vehiculos",
+                            "type": "?array",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TramoTransporte",
+                    "doc_return": "TramoTransporte",
+                    "kind": "setter",
+                    "property": "vehiculos"
+                }
+            ]
+        },
+        "CPEForge\\Model\\Sale\\TransporteCarga": {
+            "file": "Model/Sale/TransporteCarga.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "origen",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Address|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "destino",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "Address|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "detalleViaje",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "valorReferencial",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "valorCargaEfectiva",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "valorCargaUtil",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "tramos",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "TramoTransporte[]|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getOrigen",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Company\\Address",
+                    "doc_return": "Address|null",
+                    "kind": "getter",
+                    "property": "origen"
+                },
+                {
+                    "name": "setOrigen",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "origen",
+                            "type": "?CPEForge\\Model\\Company\\Address",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "origen"
+                },
+                {
+                    "name": "getDestino",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Company\\Address",
+                    "doc_return": "Address|null",
+                    "kind": "getter",
+                    "property": "destino"
+                },
+                {
+                    "name": "setDestino",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "destino",
+                            "type": "?CPEForge\\Model\\Company\\Address",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "destino"
+                },
+                {
+                    "name": "getDetalleViaje",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "detalleViaje"
+                },
+                {
+                    "name": "setDetalleViaje",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "detalleViaje",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "detalleViaje"
+                },
+                {
+                    "name": "getValorReferencial",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "valorReferencial"
+                },
+                {
+                    "name": "setValorReferencial",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "valorReferencial",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "valorReferencial"
+                },
+                {
+                    "name": "getValorCargaEfectiva",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "valorCargaEfectiva"
+                },
+                {
+                    "name": "setValorCargaEfectiva",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "valorCargaEfectiva",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "valorCargaEfectiva"
+                },
+                {
+                    "name": "getValorCargaUtil",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "valorCargaUtil"
+                },
+                {
+                    "name": "setValorCargaUtil",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "valorCargaUtil",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "valorCargaUtil"
+                },
+                {
+                    "name": "getTramos",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?array",
+                    "doc_return": "TramoTransporte[]|null",
+                    "kind": "getter",
+                    "property": "tramos"
+                },
+                {
+                    "name": "setTramos",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "tramos",
+                            "type": "?array",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\TransporteCarga",
+                    "doc_return": "TransporteCarga",
+                    "kind": "setter",
+                    "property": "tramos"
+                }
+            ]
+        },
+        "CPEForge\\Model\\Sale\\VehiculoTransporte": {
+            "file": "Model/Sale/VehiculoTransporte.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "configuracion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "cargaUtil",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "cargaEfectiva",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "valorReferencialTm",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "retornoVacio",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "bool|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getConfiguracion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "configuracion"
+                },
+                {
+                    "name": "setConfiguracion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "configuracion",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\VehiculoTransporte",
+                    "doc_return": "VehiculoTransporte",
+                    "kind": "setter",
+                    "property": "configuracion"
+                },
+                {
+                    "name": "getCargaUtil",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "cargaUtil"
+                },
+                {
+                    "name": "setCargaUtil",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "cargaUtil",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\VehiculoTransporte",
+                    "doc_return": "VehiculoTransporte",
+                    "kind": "setter",
+                    "property": "cargaUtil"
+                },
+                {
+                    "name": "getCargaEfectiva",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "cargaEfectiva"
+                },
+                {
+                    "name": "setCargaEfectiva",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "cargaEfectiva",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\VehiculoTransporte",
+                    "doc_return": "VehiculoTransporte",
+                    "kind": "setter",
+                    "property": "cargaEfectiva"
+                },
+                {
+                    "name": "getValorReferencialTm",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "valorReferencialTm"
+                },
+                {
+                    "name": "setValorReferencialTm",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "valorReferencialTm",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\VehiculoTransporte",
+                    "doc_return": "VehiculoTransporte",
+                    "kind": "setter",
+                    "property": "valorReferencialTm"
+                },
+                {
+                    "name": "isRetornoVacio",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?bool",
+                    "doc_return": "bool|null",
+                    "kind": "getter",
+                    "property": "retornoVacio"
+                },
+                {
+                    "name": "setRetornoVacio",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "retornoVacio",
+                            "type": "?bool",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Sale\\VehiculoTransporte",
+                    "doc_return": "VehiculoTransporte",
+                    "kind": "setter",
+                    "property": "retornoVacio"
                 }
             ]
         },
@@ -11471,6 +13248,14 @@
                     "default": null
                 },
                 {
+                    "name": "clienteNombre",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "string|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
                     "name": "docReferencia",
                     "visibility": "private",
                     "type": null,
@@ -11483,6 +13268,14 @@
                     "visibility": "private",
                     "type": null,
                     "doc_var": "SummaryPerception",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "gratuitas",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "SummaryGratuitas|null",
                     "has_default": true,
                     "default": null
                 },
@@ -11709,6 +13502,33 @@
                     "property": "clienteNro"
                 },
                 {
+                    "name": "getClienteNombre",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?string",
+                    "doc_return": "string|null",
+                    "kind": "getter",
+                    "property": "clienteNombre"
+                },
+                {
+                    "name": "setClienteNombre",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "clienteNombre",
+                            "type": "?string",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryDetail",
+                    "doc_return": "SummaryDetail",
+                    "kind": "setter",
+                    "property": "clienteNombre"
+                },
+                {
                     "name": "getDocReferencia",
                     "visibility": "public",
                     "static": false,
@@ -11761,6 +13581,33 @@
                     "doc_return": "SummaryDetail",
                     "kind": "setter",
                     "property": "percepcion"
+                },
+                {
+                    "name": "getGratuitas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?CPEForge\\Model\\Summary\\SummaryGratuitas",
+                    "doc_return": "SummaryGratuitas|null",
+                    "kind": "getter",
+                    "property": "gratuitas"
+                },
+                {
+                    "name": "setGratuitas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "gratuitas",
+                            "type": "?CPEForge\\Model\\Summary\\SummaryGratuitas",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryDetail",
+                    "doc_return": "SummaryDetail",
+                    "kind": "setter",
+                    "property": "gratuitas"
                 },
                 {
                     "name": "getEstado",
@@ -12139,6 +13986,193 @@
                     "doc_return": "SummaryDetail",
                     "kind": "setter",
                     "property": "mtoIcbper"
+                }
+            ]
+        },
+        "CPEForge\\Model\\Summary\\SummaryGratuitas": {
+            "file": "Model/Summary/SummaryGratuitas.php",
+            "kind": "class",
+            "parent": null,
+            "interfaces": [],
+            "traits": [],
+            "constants": [],
+            "properties": [
+                {
+                    "name": "mtoGravadas",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "mtoExoneradas",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "mtoInafectas",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "mtoExportacion",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                },
+                {
+                    "name": "mtoIgv",
+                    "visibility": "private",
+                    "type": null,
+                    "doc_var": "float|null",
+                    "has_default": true,
+                    "default": null
+                }
+            ],
+            "methods": [
+                {
+                    "name": "getMtoGravadas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "mtoGravadas"
+                },
+                {
+                    "name": "setMtoGravadas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "mtoGravadas",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryGratuitas",
+                    "doc_return": "SummaryGratuitas",
+                    "kind": "setter",
+                    "property": "mtoGravadas"
+                },
+                {
+                    "name": "getMtoExoneradas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "mtoExoneradas"
+                },
+                {
+                    "name": "setMtoExoneradas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "mtoExoneradas",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryGratuitas",
+                    "doc_return": "SummaryGratuitas",
+                    "kind": "setter",
+                    "property": "mtoExoneradas"
+                },
+                {
+                    "name": "getMtoInafectas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "mtoInafectas"
+                },
+                {
+                    "name": "setMtoInafectas",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "mtoInafectas",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryGratuitas",
+                    "doc_return": "SummaryGratuitas",
+                    "kind": "setter",
+                    "property": "mtoInafectas"
+                },
+                {
+                    "name": "getMtoExportacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "mtoExportacion"
+                },
+                {
+                    "name": "setMtoExportacion",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "mtoExportacion",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryGratuitas",
+                    "doc_return": "SummaryGratuitas",
+                    "kind": "setter",
+                    "property": "mtoExportacion"
+                },
+                {
+                    "name": "getMtoIgv",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [],
+                    "return_type": "?float",
+                    "doc_return": "float|null",
+                    "kind": "getter",
+                    "property": "mtoIgv"
+                },
+                {
+                    "name": "setMtoIgv",
+                    "visibility": "public",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "mtoIgv",
+                            "type": "?float",
+                            "optional": false,
+                            "default": null
+                        }
+                    ],
+                    "return_type": "CPEForge\\Model\\Summary\\SummaryGratuitas",
+                    "doc_return": "SummaryGratuitas",
+                    "kind": "setter",
+                    "property": "mtoIgv"
                 }
             ]
         },
@@ -12984,7 +15018,9 @@
             "file": "Services/InvalidServiceResponseException.php",
             "kind": "class",
             "parent": "LogicException",
-            "interfaces": [],
+            "interfaces": [
+                "CPEForge\\Exception\\GreenterException"
+            ],
             "traits": [],
             "constants": [],
             "properties": [],

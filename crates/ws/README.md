@@ -9,6 +9,12 @@ construcción de una solicitud SOAP local sin enviarla.
 - `outcome::TaxStatus` clasifica un resultado como pendiente, aceptado (con o
   sin observaciones), rechazado, excepción o indeterminado. `success` solo
   indica que el servicio respondió lo esperado.
+- Un HTTP 401 sin sobre SOAP (credenciales SOL inválidas, o el límite de
+  envíos seguidos de SUNAT BETA) se informa como el error `0102`
+  (`services::UNAUTHORIZED_CODE`) con el mensaje
+  `services::UNAUTHORIZED_MSG`, en el envío de comprobantes y resúmenes y en
+  las consultas de ticket y de CDR; `TaxStatus` lo clasifica como excepción.
+  Los demás estados HTTP conservan el código `HTTP`.
 - `cdr::read_cdr_checked` exige raíz `ApplicationResponse`, `ResponseCode` y
   `ReferenceID`; `cdr::read_cdr` es la variante tolerante.
 - `api::ApiFactory` emite una sola solicitud de token por clave aunque haya

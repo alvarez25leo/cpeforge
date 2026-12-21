@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adaptaciones de las plantillas Twig de greenter/report v5.4.0 a MiniJinja.
+"""Adaptaciones de las plantillas Twig de greenter/report v5.5.0 a MiniJinja.
 
 Las plantillas de crates/report/templates son las de la referencia con estas
 sustituciones exactas y nada más. Cada una conserva la semántica de PHP donde
@@ -123,14 +123,14 @@ _CARGO = """{% for det in doc.details %}{% if det.transporteCarga %}{% set tc = 
 {% if tc.detalleViaje %}
                                     Detalle del viaje: {{ tc.detalleViaje }}<br>
 {% endif %}
-{% if tc.valorRefServicio %}
-                                    Valor referencial del servicio: {{ tc.valorRefServicio|n_format }}<br>
+{% if tc.valorReferencial %}
+                                    Valor referencial del servicio: {{ tc.valorReferencial|n_format }}<br>
 {% endif %}
-{% if tc.valorRefCargaEfectiva %}
-                                    Valor referencial sobre la carga efectiva: {{ tc.valorRefCargaEfectiva|n_format }}<br>
+{% if tc.valorCargaEfectiva %}
+                                    Valor referencial sobre la carga efectiva: {{ tc.valorCargaEfectiva|n_format }}<br>
 {% endif %}
-{% if tc.valorRefCargaUtil %}
-                                    Valor referencial sobre la carga útil nominal: {{ tc.valorRefCargaUtil|n_format }}
+{% if tc.valorCargaUtil %}
+                                    Valor referencial sobre la carga útil nominal: {{ tc.valorCargaUtil|n_format }}
 {% endif %}
                                 </td>
                             </tr>

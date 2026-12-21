@@ -77,6 +77,10 @@ pub struct Retention {
     /// Importe pagado.
     #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
     pub imp_pagado: Option<Decimal>,
+    /// Redondeo del importe total (`cbc:PayableRoundingAmount`), entre -1 y 1
+    /// (regla 3303). Cero o `None` no se escribe.
+    #[cfg_attr(feature = "serde", serde(with = "crate::serde_util::decimal_option"))]
+    pub redondeo: Option<Decimal>,
     /// Observación.
     pub observacion: Option<String>,
     /// Comprobantes relacionados, en orden.

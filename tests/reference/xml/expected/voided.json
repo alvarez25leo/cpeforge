@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/xml/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "twig_version": "v3.30.0",
@@ -10,122 +10,96 @@
     "cases_file": "voided.json",
     "results": {
         "voided-full-default": {
-            "now": 1794356323,
-            "sha256": "05789bbc7531d3e4f673c750b953b678b5ae85dc974e2bab8d07a7c0d602fc7b",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "0dfc64ce76addbb7d2ad8cf8108dd69a76b9da97cfc96ec566354b339cc528e7",
+            "bytes": 2212,
+            "deprecations": []
         },
         "voided-full-cpeforge": {
-            "now": 1794356323,
-            "sha256": "05789bbc7531d3e4f673c750b953b678b5ae85dc974e2bab8d07a7c0d602fc7b",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "0dfc64ce76addbb7d2ad8cf8108dd69a76b9da97cfc96ec566354b339cc528e7",
+            "bytes": 2212,
+            "deprecations": []
         },
         "voided-full-tests": {
-            "now": 1794356323,
-            "sha256": "05789bbc7531d3e4f673c750b953b678b5ae85dc974e2bab8d07a7c0d602fc7b",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "0dfc64ce76addbb7d2ad8cf8108dd69a76b9da97cfc96ec566354b339cc528e7",
+            "bytes": 2212,
+            "deprecations": []
         },
         "reversion-full-default": {
-            "now": 1794356323,
-            "sha256": "cc6aeb4aa69368d2e87b071b441e94244b893f9541e4c6738decc3853188c569",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "6c7272b9ba84c85aba2fdd36967f9d7b7dd5bc7ddca47a6a08019860a03c9c0b",
+            "bytes": 2212,
+            "deprecations": []
         },
         "reversion-full-cpeforge": {
-            "now": 1794356323,
-            "sha256": "cc6aeb4aa69368d2e87b071b441e94244b893f9541e4c6738decc3853188c569",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "6c7272b9ba84c85aba2fdd36967f9d7b7dd5bc7ddca47a6a08019860a03c9c0b",
+            "bytes": 2212,
+            "deprecations": []
         },
         "reversion-full-tests": {
-            "now": 1794356323,
-            "sha256": "cc6aeb4aa69368d2e87b071b441e94244b893f9541e4c6738decc3853188c569",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "6c7272b9ba84c85aba2fdd36967f9d7b7dd5bc7ddca47a6a08019860a03c9c0b",
+            "bytes": 2212,
+            "deprecations": []
         },
         "voided-empty-details-default": {
-            "now": 1794356324,
-            "sha256": "dfda99e95f9aea0b489186f2306417fb0a9e979c1bbaa938c28a174deca8b2bd",
-            "bytes": 1594,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "c3c1ca83e2de10b213bd7ad5c92875406b1fb99d1f7457c2d55b2aa3c25b007e",
+            "bytes": 1593,
+            "deprecations": []
         },
         "voided-null-date-default": {
-            "now": 1794356324,
+            "now": 1797886498,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Voided\\Voided::getDateWithTimezone(): Argument #1 ($date) must be of type DateTimeInterface, null given\") in \"voided.xml.twig\" at line 11.",
+                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Voided\\Voided::getDateWithTimezone(): Argument #1 ($date) must be of type DateTimeInterface, null given\") in \"voided.xml.twig\" at line 10.",
                 "previous": {
                     "class": "TypeError",
                     "message": "CPEForge\\Model\\Voided\\Voided::getDateWithTimezone(): Argument #1 ($date) must be of type DateTimeInterface, null given"
                 }
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "voided-null-date-tests": {
-            "now": 1794356324,
+            "now": 1797886498,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Voided\\Voided::getDateWithTimezone(): Argument #1 ($date) must be of type DateTimeInterface, null given\") in \"voided.xml.twig\" at line 11.",
+                "message": "An exception has been thrown during the rendering of a template (\"CPEForge\\Model\\Voided\\Voided::getDateWithTimezone(): Argument #1 ($date) must be of type DateTimeInterface, null given\") in \"voided.xml.twig\" at line 10.",
                 "previous": {
                     "class": "TypeError",
                     "message": "CPEForge\\Model\\Voided\\Voided::getDateWithTimezone(): Argument #1 ($date) must be of type DateTimeInterface, null given"
                 }
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "voided-null-generation-default": {
-            "now": 1794356324,
-            "sha256": "325318e237629e552d18e11904a06d1156a0533151cbbb2aafa0b4bfdf116bab",
-            "bytes": 2213,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "2cecee576cdbb4c5e7c36653cfcd3af4f49174a348d45f3f10574c9755c82bec",
+            "bytes": 2212,
+            "deprecations": []
         },
         "voided-no-company-default": {
-            "now": 1794356324,
-            "sha256": "abe40c55df6b40f0119f9f961df826e5e2fa0420a8e86ced7120f52b7641bc51",
-            "bytes": 2132,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "a7001a8ef5f08b1393c2f143fdcd56249d39444de19ad24b302d9492d006ad28",
+            "bytes": 2131,
+            "deprecations": []
         },
         "voided-no-company-cpeforge": {
-            "now": 1794356324,
-            "sha256": "abe40c55df6b40f0119f9f961df826e5e2fa0420a8e86ced7120f52b7641bc51",
-            "bytes": 2132,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "now": 1797886498,
+            "sha256": "a7001a8ef5f08b1393c2f143fdcd56249d39444de19ad24b302d9492d006ad28",
+            "bytes": 2131,
+            "deprecations": []
         },
         "voided-no-company-tests": {
-            "now": 1794356324,
+            "now": 1797886498,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"voided.xml.twig\" at line 16."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/voided.xml.twig at line 1."
-            ]
+            "deprecations": []
         }
     }
 }

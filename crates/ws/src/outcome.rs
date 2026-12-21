@@ -18,6 +18,12 @@
 //! | `98` (ticket) | En proceso | [`TaxStatus::Pending`] |
 //! | Cualquier otro, ausente o no numérico | Sin conclusión | [`TaxStatus::Indeterminate`] |
 //!
+//! Un HTTP 401 sin sobre SOAP llega como el error `0102`
+//! ([`crate::services::UNAUTHORIZED_CODE`]) y por tanto es
+//! [`TaxStatus::Exception`]: SUNAT rechazó las credenciales y no procesó el
+//! envío. SUNAT BETA usa el mismo 401 para limitar envíos seguidos; en ese
+//! ambiente, esperar y consultar el estado antes de reenviar.
+//!
 //! Un `Err` de un envío (timeout, conexión cortada, respuesta ilegible) es
 //! siempre [`TaxStatus::Indeterminate`]: la solicitud pudo llegar a SUNAT.
 //! Antes de repetir un envío hay que consultar su estado

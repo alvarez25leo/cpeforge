@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Casos sintéticos de paridad de greenter/xml-parser v5.4.0.
+"""Casos sintéticos de paridad de greenter/xml-parser v5.5.0.
 
 Todos los XML se construyen aquí con datos ficticios (RUC 20000000001 y
 20000000002, DNI 00000001, nombres «SINTETICA»). Ningún XML upstream de
@@ -352,7 +352,63 @@ def cases() -> list[dict]:
     out.append(case("invoice-zero-lines", "invoice", root("Invoice", "inv", invoice_body(lines=0))))
     out.append(case("invoice-many-lines", "invoice", root("Invoice", "inv", invoice_body(lines=40))))
     out += mutations("invoice", inv, "invoice")
-    for path in ("invoice/inv21-full-default.xml", "invoice/inv20-full-default.xml", "invoice/boleta21-default.xml"):
+    # v5.5.0: medio de pago, transporte de carga y contrato con datos parciales.
+    v55 = (
+        '<cac:PaymentMeans><cbc:PaymentMeansCode>001</cbc:PaymentMeansCode></cac:PaymentMeans>'
+        '<cac:PaymentMeans><cbc:PaymentMeansCode>003</cbc:PaymentMeansCode><cbc:PaymentID>AUT-1</cbc:PaymentID></cac:PaymentMeans>'
+        '<cac:DeliveryTerms><cbc:ID>FOB</cbc:ID></cac:DeliveryTerms>'
+        '<cac:ContractDocumentReference><cbc:ID>CT-1</cbc:ID><cbc:DocumentTypeCode>1</cbc:DocumentTypeCode></cac:ContractDocumentReference>'
+    )
+    delivery = (
+        '<cac:Delivery><cac:DeliveryLocation><cac:Address><cbc:ID>150101</cbc:ID></cac:Address></cac:DeliveryLocation>'
+        '<cac:DeliveryTerms><cbc:ID>02</cbc:ID></cac:DeliveryTerms>'
+        '<cac:DeliveryTerms><cbc:ID>02</cbc:ID><cbc:Amount currencyID="PEN">12.5</cbc:Amount></cac:DeliveryTerms>'
+        '<cac:DeliveryTerms><cbc:ID> 03</cbc:ID><cbc:Amount currencyID="PEN">9</cbc:Amount></cac:DeliveryTerms>'
+        '<cac:Shipment><cbc:ID>1</cbc:ID><cac:Consignment><cbc:ID>1</cbc:ID>'
+        '<cac:TransportHandlingUnit><cac:TransportEquipment><cbc:ReturnabilityIndicator> true </cbc:ReturnabilityIndicator></cac:TransportEquipment>'
+        '<cac:MeasurementDimension><cbc:AttributeID>02</cbc:AttributeID><cbc:Measure unitCode="TNE"></cbc:Measure></cac:MeasurementDimension>'
+        '<cac:MeasurementDimension><cbc:AttributeID>01</cbc:AttributeID><cbc:Measure unitCode="TNE">1.5</cbc:Measure></cac:MeasurementDimension>'
+        '</cac:TransportHandlingUnit><cac:TransportHandlingUnit/></cac:Consignment><cac:Consignment/></cac:Shipment></cac:Delivery>'
+    )
+    v55_doc = root("Invoice", "inv", invoice_body(more=v55)).replace("</cac:InvoiceLine>", delivery + "</cac:InvoiceLine>", 1)
+    out.append(case("invoice-v55-partial", "invoice", v55_doc))
+    full_delivery = (
+        '<cac:Delivery><cac:DeliveryLocation><cac:Address><cbc:ID>040101</cbc:ID><cac:AddressLine><cbc:Line>AV. DESTINO 1</cbc:Line></cac:AddressLine></cac:Address></cac:DeliveryLocation>'
+        '<cac:Despatch><cbc:Instructions>LIMA - AREQUIPA</cbc:Instructions><cac:DespatchAddress><cbc:ID>150101</cbc:ID><cac:AddressLine><cbc:Line>AV. ORIGEN 2</cbc:Line></cac:AddressLine></cac:DespatchAddress></cac:Despatch>'
+        '<cac:DeliveryTerms><cbc:ID>01</cbc:ID><cbc:Amount currencyID="PEN">100.50</cbc:Amount></cac:DeliveryTerms>'
+        '<cac:DeliveryTerms><cbc:ID>02</cbc:ID><cbc:Amount currencyID="PEN">80</cbc:Amount></cac:DeliveryTerms>'
+        '<cac:DeliveryTerms><cbc:ID>03</cbc:ID><cbc:Amount currencyID="PEN">60.25</cbc:Amount></cac:DeliveryTerms>'
+        '<cac:Shipment><cbc:ID>1</cbc:ID><cac:Consignment><cbc:ID>2</cbc:ID>'
+        '<cbc:DeclaredForCarriageValueAmount currencyID="PEN">55.5</cbc:DeclaredForCarriageValueAmount>'
+        '<cbc:CarrierServiceInstructions>TRAMO SINTETICO</cbc:CarrierServiceInstructions>'
+        '<cac:DeliveryTerms><cbc:Amount currencyID="PEN">40</cbc:Amount></cac:DeliveryTerms>'
+        '<cac:PlannedPickupTransportEvent><cac:Location><cbc:ID>150101</cbc:ID></cac:Location></cac:PlannedPickupTransportEvent>'
+        '<cac:PlannedDeliveryTransportEvent><cac:Location><cbc:ID>040101</cbc:ID></cac:Location></cac:PlannedDeliveryTransportEvent>'
+        '<cac:TransportHandlingUnit><cac:TransportEquipment><cbc:SizeTypeCode>T3S3</cbc:SizeTypeCode><cbc:ReturnabilityIndicator>false</cbc:ReturnabilityIndicator>'
+        '<cac:Delivery><cac:DeliveryTerms><cbc:Amount currencyID="PEN">12.34</cbc:Amount></cac:DeliveryTerms></cac:Delivery></cac:TransportEquipment>'
+        '<cac:MeasurementDimension><cbc:AttributeID>01</cbc:AttributeID><cbc:Measure unitCode="TNE">30</cbc:Measure></cac:MeasurementDimension>'
+        '<cac:MeasurementDimension><cbc:AttributeID>02</cbc:AttributeID><cbc:Measure unitCode="TNE">25.5</cbc:Measure></cac:MeasurementDimension>'
+        '</cac:TransportHandlingUnit></cac:Consignment></cac:Shipment></cac:Delivery>'
+    )
+    agent = '<cac:AgentParty><cac:PartyIdentification><cbc:ID schemeID="6">20000000002</cbc:ID></cac:PartyIdentification></cac:AgentParty>'
+    full_doc = root("Invoice", "inv", invoice_body(more=v55)).replace("</cac:InvoiceLine>", full_delivery + "</cac:InvoiceLine>", 1)
+    full_doc = full_doc.replace("</cac:Party></cac:AccountingSupplierParty>", agent + "</cac:Party></cac:AccountingSupplierParty>", 1)
+    assert agent in full_doc
+    out.append(case("invoice-v55-cargo-agent", "invoice", full_doc))
+    # Prefijo redeclarado dentro del nodo filtrado: los prefijos de la
+    # condición se resuelven en el contexto de la consulta, no en el nodo.
+    foreign_terms = full_doc.replace(
+        '<cac:DeliveryTerms><cbc:ID>01</cbc:ID>',
+        '<cac:DeliveryTerms xmlns:cbc="urn:otro"><cbc:ID>01</cbc:ID>', 1)
+    assert foreign_terms != full_doc
+    out.append(case("invoice-v55-foreign-prefix-terms", "invoice", foreign_terms))
+    foreign_means = full_doc.replace(
+        '<cac:PaymentMeans><cbc:PaymentMeansCode>001</cbc:PaymentMeansCode></cac:PaymentMeans>',
+        '<cac:PaymentMeans xmlns:cbc="urn:otro"><cbc:PaymentMeansCode>009</cbc:PaymentMeansCode><cbc:PaymentID>A</cbc:PaymentID></cac:PaymentMeans>', 1)
+    assert foreign_means != full_doc
+    out.append(case("invoice-v55-foreign-prefix-means", "invoice", foreign_means))
+    for path in ("invoice/inv21-full-default.xml", "invoice/inv20-full-default.xml", "invoice/boleta21-default.xml",
+                 "invoice/inv21-v55-default.xml", "invoice/inv21-v55-lines-default.xml"):
         out.append(file_case("invoice-ubl-" + path.split("/")[1][:-4], "invoice", path))
     # ------------------------------------------------------------- notas
     ncr = root("CreditNote", "cn", note_body(True))
@@ -367,7 +423,7 @@ def cases() -> list[dict]:
     out.append(case("note-id-without-dash", "note", root("CreditNote", "cn", note_body(True, id_="FC015"))))
     out.append(case("note-billing-reference-nested", "note", ncr.replace("<cac:BillingReference>", "<cac:Signature><cac:BillingReference><cac:InvoiceDocumentReference><cbc:DocumentTypeCode>99</cbc:DocumentTypeCode></cac:InvoiceDocumentReference></cac:BillingReference></cac:Signature><cac:BillingReference>")))
     out += mutations("note", ncr, "note")
-    for path in ("note/cr21-full-default.xml", "note/db20-full-default.xml"):
+    for path in ("note/cr21-full-default.xml", "note/db20-full-default.xml", "note/db21-v55-default.xml", "note/cr21-v55-default.xml"):
         out.append(file_case("note-ubl-" + path.split("/")[1][:-4], "note", path))
     # ------------------------------------------------------------ guías
     des = root("DespatchAdvice", "da", despatch_body())

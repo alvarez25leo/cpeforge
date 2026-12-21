@@ -1,8 +1,8 @@
 {
     "generator": "oracle/php/xml/run_cases.php",
     "reference": {
-        "tag": "v5.4.0",
-        "commit": "866ba448a6436143eff59d77c790bd0decc0d5f4"
+        "tag": "v5.5.0",
+        "commit": "8c1f95ec148365af810dc9d8c9286174d6953bd5"
     },
     "reference_version": "8.4.17",
     "twig_version": "v3.30.0",
@@ -10,269 +10,249 @@
     "cases_file": "note.json",
     "results": {
         "cr21-full-default": {
-            "now": 1794356320,
-            "sha256": "fabea2edfe7de5014697ad28126219f1e177cefe9f44ac22cea5782ffb9e64f4",
-            "bytes": 9134,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1."
-            ]
+            "now": 1797886494,
+            "sha256": "8bab8961da8e940b99c01bfda4ab3e2f4ab4b8a5393af031f85962efa39ccbc0",
+            "bytes": 10540,
+            "deprecations": []
         },
         "cr21-full-cpeforge": {
-            "now": 1794356320,
-            "sha256": "fabea2edfe7de5014697ad28126219f1e177cefe9f44ac22cea5782ffb9e64f4",
-            "bytes": 9134,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1."
-            ]
+            "now": 1797886494,
+            "sha256": "8bab8961da8e940b99c01bfda4ab3e2f4ab4b8a5393af031f85962efa39ccbc0",
+            "bytes": 10540,
+            "deprecations": []
         },
         "cr21-full-tests": {
-            "now": 1794356320,
-            "sha256": "fabea2edfe7de5014697ad28126219f1e177cefe9f44ac22cea5782ffb9e64f4",
-            "bytes": 9134,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1."
-            ]
+            "now": 1797886494,
+            "sha256": "8bab8961da8e940b99c01bfda4ab3e2f4ab4b8a5393af031f85962efa39ccbc0",
+            "bytes": 10540,
+            "deprecations": []
         },
         "db21-full-default": {
-            "now": 1794356320,
-            "sha256": "3cef4605edbacfbc809720a760427488d5723a2fd49789efa35a3e1ee417cd24",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886494,
+            "sha256": "aed12b451b226c774ab3efca907e8e50dd4df09873db77bf385ef3e38d65bcb2",
+            "bytes": 10102,
+            "deprecations": []
         },
         "db21-full-cpeforge": {
-            "now": 1794356321,
-            "sha256": "3cef4605edbacfbc809720a760427488d5723a2fd49789efa35a3e1ee417cd24",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886494,
+            "sha256": "aed12b451b226c774ab3efca907e8e50dd4df09873db77bf385ef3e38d65bcb2",
+            "bytes": 10102,
+            "deprecations": []
         },
         "db21-full-tests": {
-            "now": 1794356321,
-            "sha256": "3cef4605edbacfbc809720a760427488d5723a2fd49789efa35a3e1ee417cd24",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886494,
+            "sha256": "aed12b451b226c774ab3efca907e8e50dd4df09873db77bf385ef3e38d65bcb2",
+            "bytes": 10102,
+            "deprecations": []
         },
         "cr21-empty-default": {
-            "now": 1794356321,
-            "sha256": "cd4df3884e2b1fb5f1b424bdfc285d0f2ebec9fb99ec74d1630ef0e84e18a24a",
-            "bytes": 2593,
+            "now": 1797886495,
+            "sha256": "30470758b5692d55a7988e7c9cb9e1ccf05d249f04674961d537165fe06d9590",
+            "bytes": 2352,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "cr21-empty-tests": {
-            "now": 1794356321,
+            "now": 1797886495,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"notacr2.1.xml.twig\" at line 52."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "db21-empty-default": {
-            "now": 1794356321,
-            "sha256": "555245c8e7dc7b62c6bd1b47b3f114b06689a9fb73b1a56f1aa83581efc09b91",
-            "bytes": 2598,
+            "now": 1797886495,
+            "sha256": "54f7baff4cc468c94367d7e62656860fd89843a277fb0c6147fe3f8791bd295d",
+            "bytes": 2357,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "db21-empty-tests": {
-            "now": 1794356321,
+            "now": 1797886495,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"notadb2.1.xml.twig\" at line 52."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "cr21-taxes-default": {
-            "now": 1794356321,
-            "sha256": "e4ef32905783b19c44c557e7d5735f960f46144b04b79698a70edc74503b110a",
-            "bytes": 14831,
+            "now": 1797886495,
+            "sha256": "fa483c68dac84a3047fe01a29d2b4ad2a3ee40e817e0167c800c3ea931fc36a1",
+            "bytes": 15312,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "db21-taxes-default": {
-            "now": 1794356321,
-            "sha256": "e4a314b8b1c1443ae08531b2643e6f26d12ef42193f3dd571166316c38a92fd2",
-            "bytes": 14377,
+            "now": 1797886495,
+            "sha256": "c3b842fb36329f80ab377b20de8dca04edd46b8cf92e19e45f580d349de65d3e",
+            "bytes": 14858,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "cr20-full-default": {
-            "now": 1794356321,
-            "sha256": "22773d07eac281e07bf5becd541cd93755fcec30b4e25af7346a28dec1cea26c",
-            "bytes": 7249,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "fda7572aadb2a3411e114c4d3561cd37b41de1f8edf5480862c9247de4ef97c5",
+            "bytes": 7248,
+            "deprecations": []
         },
         "cr20-full-cpeforge": {
-            "now": 1794356321,
-            "sha256": "22773d07eac281e07bf5becd541cd93755fcec30b4e25af7346a28dec1cea26c",
-            "bytes": 7249,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "fda7572aadb2a3411e114c4d3561cd37b41de1f8edf5480862c9247de4ef97c5",
+            "bytes": 7248,
+            "deprecations": []
         },
         "cr20-full-tests": {
-            "now": 1794356321,
-            "sha256": "22773d07eac281e07bf5becd541cd93755fcec30b4e25af7346a28dec1cea26c",
-            "bytes": 7249,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "fda7572aadb2a3411e114c4d3561cd37b41de1f8edf5480862c9247de4ef97c5",
+            "bytes": 7248,
+            "deprecations": []
         },
         "db20-full-default": {
-            "now": 1794356321,
-            "sha256": "107841bb1934c8f665babcfd866c7aa0b8c273b6afb9c2fadf182a77b5ef64a8",
-            "bytes": 7113,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "dddc9091d14fa4cb5e011915b914416cae825ed9823709dc6811056fec12d203",
+            "bytes": 7112,
+            "deprecations": []
         },
         "db20-full-cpeforge": {
-            "now": 1794356321,
-            "sha256": "107841bb1934c8f665babcfd866c7aa0b8c273b6afb9c2fadf182a77b5ef64a8",
-            "bytes": 7113,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "dddc9091d14fa4cb5e011915b914416cae825ed9823709dc6811056fec12d203",
+            "bytes": 7112,
+            "deprecations": []
         },
         "db20-full-tests": {
-            "now": 1794356321,
-            "sha256": "107841bb1934c8f665babcfd866c7aa0b8c273b6afb9c2fadf182a77b5ef64a8",
-            "bytes": 7113,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "dddc9091d14fa4cb5e011915b914416cae825ed9823709dc6811056fec12d203",
+            "bytes": 7112,
+            "deprecations": []
         },
         "cr20-empty-default": {
-            "now": 1794356321,
-            "sha256": "663fdad8ce3d46b60b5abd7e5a56d4a2902f351a79e3300080ad67c8d565f453",
-            "bytes": 2796,
+            "now": 1797886495,
+            "sha256": "df00c58329a482a89d2b5a07c21ecfd2e176c79f514ada72a1471d33f9f296b7",
+            "bytes": 2795,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "cr20-empty-tests": {
-            "now": 1794356321,
+            "now": 1797886495,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"notacr2.0.xml.twig\" at line 93."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "db20-empty-default": {
-            "now": 1794356321,
-            "sha256": "bd02e62a29e71f2826f964d17ce7e23c643f807418cdbb055bc6e87c849bfb83",
-            "bytes": 2801,
+            "now": 1797886495,
+            "sha256": "40fdd0a9477cecc774e26215be3c9b9b47244a52c4dee58f74b8b156d28c5c21",
+            "bytes": 2800,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         },
         "db20-empty-tests": {
-            "now": 1794356321,
+            "now": 1797886495,
             "error": {
                 "class": "Twig\\Error\\RuntimeError",
-                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"notadb2.0.xml.twig\" at line 85."
+                "message": "Impossible to access an attribute (\"ruc\") on a null variable in \"partials/signature.xml.twig\" at line 3."
             },
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.0.xml.twig at line 1."
-            ]
+            "deprecations": []
         },
         "cr20-taxes-default": {
-            "now": 1794356321,
-            "sha256": "b483821d9dd721bd83d2ac410f450fdca2d927470f584ceeba611bcc1cc7c670",
-            "bytes": 11148,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "cc6d712b2ac74cda6b7a1c8dfd67e4aaf342e59626a8fa43551e5fc6ed20c35f",
+            "bytes": 11147,
+            "deprecations": []
         },
         "db20-taxes-default": {
-            "now": 1794356321,
-            "sha256": "329e20713ca52993bbc2b30cf058d65b0ecd2bfe37f27dc5d597f97618823092",
-            "bytes": 10996,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.0.xml.twig at line 1."
-            ]
+            "now": 1797886495,
+            "sha256": "715807407e05e779b302ab1227fd11c8ab606d281fa8003af46dc89009c01dcc",
+            "bytes": 10995,
+            "deprecations": []
+        },
+        "db21-v55-default": {
+            "now": 1797886495,
+            "sha256": "08268ee78f19cd9746ea68ba8f34e86fd373b6f947d5dd2b00bf0feac582fa9f",
+            "bytes": 11110,
+            "deprecations": []
+        },
+        "db21-v55-cpeforge": {
+            "now": 1797886495,
+            "sha256": "08268ee78f19cd9746ea68ba8f34e86fd373b6f947d5dd2b00bf0feac582fa9f",
+            "bytes": 11110,
+            "deprecations": []
+        },
+        "cr21-v55-default": {
+            "now": 1797886495,
+            "sha256": "736c48d287ebf9d27ac34583e64d20473de00a97321720c596366d5327212c1f",
+            "bytes": 10890,
+            "deprecations": []
+        },
+        "cr21-v55-cpeforge": {
+            "now": 1797886495,
+            "sha256": "736c48d287ebf9d27ac34583e64d20473de00a97321720c596366d5327212c1f",
+            "bytes": 10890,
+            "deprecations": []
+        },
+        "cr21-v55-lines-default": {
+            "now": 1797886495,
+            "sha256": "5ee5a49e21d02f30dc1b431d41c588b45694a10ba5a3933a22382542fc9c797f",
+            "bytes": 11326,
+            "deprecations": []
+        },
+        "db21-v55-lines-default": {
+            "now": 1797886496,
+            "sha256": "1f3cc4fe7071b7abb319611fc2d363d2cf6ea7e17bf40dd50738ae6bd8bd3efa",
+            "bytes": 10952,
+            "deprecations": []
         },
         "db21-no-totals-default": {
-            "now": 1794356321,
-            "sha256": "e3c0b78d8ec38b4030c293d2145eed47f1f24174fd0ea855617f1ea2fc5dbeac",
-            "bytes": 8481,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "0761f1c2d4ed2bbfb9a6cf322d0628f3e62df4846dce81ac249de9ca9f0225b4",
+            "bytes": 9887,
+            "deprecations": []
         },
         "cr21-special-default": {
-            "now": 1794356321,
-            "sha256": "f9c8cfdd4b29b6d746bddbfe12b0e3d90ce457c9c33a431ced85a5901f58a361",
-            "bytes": 9195,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "7d799355069270cb4740ebc6d860f6277505b9743cd1f853881f25d2fbe5acdf",
+            "bytes": 10571,
+            "deprecations": []
         },
         "cr21-special-cpeforge": {
-            "now": 1794356321,
-            "sha256": "51e105816ea07bfd48597aea37edacd327bf7aa9ed9d6343011e3fd3189887a3",
-            "bytes": 9153,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "6e08b52950aa8deb3b68732e5e00e164795999a15a6651aca8b5e756b51fd2bc",
+            "bytes": 10559,
+            "deprecations": []
         },
         "note-selector-tipo01": {
-            "now": 1794356322,
-            "sha256": "12f38fdc24349c635999ecdac3e372d9459a4bf62a50cd962a65fe96c57db42b",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "8460c7d43d8d27730b0e6ebdfe15d42c6e5be392e00b86ccc886f0294fc33ba6",
+            "bytes": 10102,
+            "deprecations": []
         },
         "note-selector-tipo7": {
-            "now": 1794356322,
-            "sha256": "12f38fdc24349c635999ecdac3e372d9459a4bf62a50cd962a65fe96c57db42b",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "8460c7d43d8d27730b0e6ebdfe15d42c6e5be392e00b86ccc886f0294fc33ba6",
+            "bytes": 10102,
+            "deprecations": []
         },
         "note-selector-tiponull": {
-            "now": 1794356322,
-            "sha256": "12f38fdc24349c635999ecdac3e372d9459a4bf62a50cd962a65fe96c57db42b",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "8460c7d43d8d27730b0e6ebdfe15d42c6e5be392e00b86ccc886f0294fc33ba6",
+            "bytes": 10102,
+            "deprecations": []
         },
         "note-selector-tipo07space": {
-            "now": 1794356322,
-            "sha256": "12f38fdc24349c635999ecdac3e372d9459a4bf62a50cd962a65fe96c57db42b",
-            "bytes": 8696,
-            "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notadb2.1.xml.twig at line 1."
-            ]
+            "now": 1797886496,
+            "sha256": "8460c7d43d8d27730b0e6ebdfe15d42c6e5be392e00b86ccc886f0294fc33ba6",
+            "bytes": 10102,
+            "deprecations": []
         },
         "note-version-v22": {
-            "now": 1794356322,
+            "now": 1797886496,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"notacr2.2.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -280,7 +260,7 @@
             "deprecations": []
         },
         "note-version-vnull": {
-            "now": 1794356322,
+            "now": 1797886496,
             "error": {
                 "class": "Twig\\Error\\LoaderError",
                 "message": "Unable to find template \"notacr.xml.twig\" (looked into: <xml-src>/Xml/Builder/../Templates)."
@@ -288,11 +268,10 @@
             "deprecations": []
         },
         "note-default-version": {
-            "now": 1794356322,
-            "sha256": "09bc5473d3838427c2b10d630d5796ef6a5debfc714bbcf12fc17587cd7831fb",
-            "bytes": 2800,
+            "now": 1797886496,
+            "sha256": "75f856859b7bc9c66f11eb8fb7857db4b93620e150063aa358e79436c680acc8",
+            "bytes": 2799,
             "deprecations": [
-                "Since twig/twig 3.12: Twig Filter \"spaceless\" is deprecated in <xml-src>/Xml/Templates/notacr2.0.xml.twig at line 1.",
                 "number_format(): Passing null to parameter #1 ($num) of type float is deprecated"
             ]
         }

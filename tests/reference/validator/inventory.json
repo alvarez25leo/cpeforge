@@ -1,9 +1,9 @@
 {
-    "reference": "866ba448a6436143eff59d77c790bd0decc0d5f4",
+    "reference": "8c1f95ec148365af810dc9d8c9286174d6953bd5",
     "symfony": "6.4.48",
     "files": {
         "Loader/AddressLoader.php": "5d0d60a67325ea35bebaeb6eee00ce5872340181b2492b041bee42d0497d3eab",
-        "Loader/ClientLoader.php": "46b46919d1b4ee1cf3f423124c92e642bca217b06e0ab302d9439666dc31c10f",
+        "Loader/ClientLoader.php": "76284e9428cb9e844d00f7859afd88cd1e74ce31fd316fcdd8c141c130405ac0",
         "Loader/CompanyLoader.php": "f92434a79e9ac88bb1641bae2582c4f50a27f3cd8c5d6165a48a890ed4154bc9",
         "Loader/CuotaLoader.php": "353a3186526ece97ca53a2dc2e409c33bda0e8116ea3f2d090085a825f53ce3f",
         "Loader/DespatchDetailLoader.php": "c41cd011071a00cc2f81ffe721e09a95a6e586b271ff5545fc1d19d73772b3c0",
@@ -21,15 +21,16 @@
         "Loader/PaymentLoader.php": "0ce9303560d525b80f38bedb6ac36604c4a183477657feb9f246ba712f212b94",
         "Loader/PaymentTermsLoader.php": "8ad8ff6e86a147abc51b41917b1191cf934f48d0af26f8eef24948eca6397e54",
         "Loader/PerceptionDetailLoader.php": "53e4c2b0296c701a5f683f2ba1f8aa8b07d91875621b0854747d8dc812b1f7ba",
-        "Loader/PerceptionLoader.php": "4fc6ba8c745b39e21169e78a4ce4e16c05d3324ec7e1a2af8e383fd6c7a1ecef",
+        "Loader/PerceptionLoader.php": "b512cf646694c149d08fa47e562aaa7be6212042f0eb23050e392891171d53e4",
         "Loader/PrepaymentLoader.php": "ae715ca6d633a162d6a0b3d97c226441d3be41810c3ffe0c5132bbc3ca27a42a",
         "Loader/RetentionDetailLoader.php": "7aa77e4899c27a36d28f9941ece8b75443af9cdc00e9fa9960684ad60fba42b5",
-        "Loader/RetentionLoader.php": "0c3f3f5f3cded13443ade535a9b0f9cc08b5515ded1fcd8b689569bcab9e5b84",
+        "Loader/RetentionLoader.php": "18bdb978e617c5d3110ea20e5c365dee290106df6cf4b276adfe5628793cc26f",
         "Loader/ReversionLoader.php": "7fe303b5c5a31d4094164a7d1ba9d8d95c97e649d149b41ef94c814bacb99b53",
         "Loader/SaleDetailLoader.php": "a01fc3ca536fddf3355f29f04321c7e2717b797198bbaabc0f4a5a95aea6bd1d",
         "Loader/SalePerceptionLoader.php": "ff6c18933092ef2c5aeb3b43b2a592fe87c17cc5c28503d4339fe0da7a5e0640",
         "Loader/ShipmentLoader.php": "35470118f018f760a5007ef39d3b581b280d93272d699beae674bb7efb0544ce",
-        "Loader/SummaryDetailLoader.php": "af15abea970ccc0cba71bf04e8a5a21d880f59ef78bf0d6ed6025ab66792d303",
+        "Loader/SummaryDetailLoader.php": "c4f71db3ad487e22a0946f831ab3b395b7c8b69d333f47589f1ab70cdf409efb",
+        "Loader/SummaryGratuitasLoader.php": "397a047bc11550cdf21995def3ef10c5173a04c4b471779a727387eb94b7ad92",
         "Loader/SummaryLoader.php": "86fa180f7f08e38aba16e0a66022a4dd67044121cf5549881374470d91f3af7c",
         "Loader/SummaryPerceptionLoader.php": "3393ae319b9e2abf6e2e2d3b7312f280c4569ee5b9e9c5ce0d739ec89a96195c",
         "Loader/TransportistLoader.php": "1ade4b781128407672f0edbee86e940422bc5bf1336b66e4715f8058175aae36",
@@ -43,7 +44,7 @@
         "Loader/v21/SaleDetailLoader.php": "592b40469609f4b9d4033060d196520091b1bc2d79ffdb046e18f25bae4eee88",
         "Loader/v21/SalePerceptionLoader.php": "59d710aab598b0be59563472dbd98136224a8e29aa09412eb5aae1bad6f9e154",
         "MessageTranslator.php": "e14d95e66e01a1628972ae66ae97cfbbfedc8769068f5720e253b8f6ff7d0430",
-        "Metadata/CustomMetadataFactory.php": "c6ec8b1e31aa1217424baa7fb1ea8d3b813a2543bbed675d4452902316042a7a",
+        "Metadata/CustomMetadataFactory.php": "9caf8fae22fc099efe144205f928c12bef9714a83e570f02d218be89a7a01901",
         "Metadata/LoaderListenerInterface.php": "048d10358cfa812f2c5f4d89b86cfb48c7ad5d41c036e4612ef806e2026338c2",
         "Metadata/LoaderMetadataInterface.php": "cc7e5d1cd524170948f27ad512f14d73bda84deeef8c59f48449d6e24522512e",
         "SymfonyValidator.php": "262d03bc416570a55768dc1cda1390308b6c04fd8fabf69ea887078d1b9c9200"
@@ -237,6 +238,20 @@
                                 "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
                                 "charsetMessage": "This value does not match the expected {{ charset }} charset.",
                                 "max": 100,
+                                "charset": "UTF-8",
+                                "countUnit": "codepoints"
+                            }
+                        }
+                    ],
+                    "nombreComercial": [
+                        {
+                            "name": "Length",
+                            "options": {
+                                "maxMessage": "This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.",
+                                "minMessage": "This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.",
+                                "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
+                                "charsetMessage": "This value does not match the expected {{ charset }} charset.",
+                                "max": 1500,
                                 "charset": "UTF-8",
                                 "countUnit": "codepoints"
                             }
@@ -1594,6 +1609,20 @@
                             }
                         }
                     ],
+                    "redondeo": [
+                        {
+                            "name": "Range",
+                            "options": {
+                                "notInRangeMessage": "This value should be between {{ min }} and {{ max }}.",
+                                "minMessage": "This value should be {{ limit }} or more.",
+                                "maxMessage": "This value should be {{ limit }} or less.",
+                                "invalidMessage": "This value should be a valid number.",
+                                "invalidDateTimeMessage": "This value is not a valid datetime.",
+                                "min": -1,
+                                "max": 1
+                            }
+                        }
+                    ],
                     "indExcepcional": [
                         {
                             "name": "Length",
@@ -1942,6 +1971,20 @@
                                 "max": 250,
                                 "charset": "UTF-8",
                                 "countUnit": "codepoints"
+                            }
+                        }
+                    ],
+                    "redondeo": [
+                        {
+                            "name": "Range",
+                            "options": {
+                                "notInRangeMessage": "This value should be between {{ min }} and {{ max }}.",
+                                "minMessage": "This value should be {{ limit }} or more.",
+                                "maxMessage": "This value should be {{ limit }} or less.",
+                                "invalidMessage": "This value should be a valid number.",
+                                "invalidDateTimeMessage": "This value is not a valid datetime.",
+                                "min": -1,
+                                "max": 1
                             }
                         }
                     ],
@@ -2617,6 +2660,21 @@
                             }
                         }
                     ],
+                    "clienteNombre": [
+                        {
+                            "name": "Length",
+                            "options": {
+                                "maxMessage": "This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.",
+                                "minMessage": "This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.",
+                                "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
+                                "charsetMessage": "This value does not match the expected {{ charset }} charset.",
+                                "max": 250,
+                                "min": 3,
+                                "charset": "UTF-8",
+                                "countUnit": "codepoints"
+                            }
+                        }
+                    ],
                     "estado": [
                         {
                             "name": "NotBlank",
@@ -2638,6 +2696,12 @@
                             "options": []
                         }
                     ],
+                    "gratuitas": [
+                        {
+                            "name": "Valid",
+                            "options": []
+                        }
+                    ],
                     "total": [
                         {
                             "name": "NotNull",
@@ -2651,6 +2715,57 @@
                             "name": "NotNull",
                             "options": {
                                 "message": "This value should not be null."
+                            }
+                        }
+                    ]
+                },
+                "has_metadata": true
+            },
+            "SummaryGratuitas": {
+                "loader": "base",
+                "fields": {
+                    "mtoGravadas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoExoneradas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoInafectas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoExportacion": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoIgv": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
                             }
                         }
                     ]
@@ -3208,6 +3323,20 @@
                                 "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
                                 "charsetMessage": "This value does not match the expected {{ charset }} charset.",
                                 "max": 100,
+                                "charset": "UTF-8",
+                                "countUnit": "codepoints"
+                            }
+                        }
+                    ],
+                    "nombreComercial": [
+                        {
+                            "name": "Length",
+                            "options": {
+                                "maxMessage": "This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.",
+                                "minMessage": "This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.",
+                                "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
+                                "charsetMessage": "This value does not match the expected {{ charset }} charset.",
+                                "max": 1500,
                                 "charset": "UTF-8",
                                 "countUnit": "codepoints"
                             }
@@ -4587,6 +4716,20 @@
                             }
                         }
                     ],
+                    "redondeo": [
+                        {
+                            "name": "Range",
+                            "options": {
+                                "notInRangeMessage": "This value should be between {{ min }} and {{ max }}.",
+                                "minMessage": "This value should be {{ limit }} or more.",
+                                "maxMessage": "This value should be {{ limit }} or less.",
+                                "invalidMessage": "This value should be a valid number.",
+                                "invalidDateTimeMessage": "This value is not a valid datetime.",
+                                "min": -1,
+                                "max": 1
+                            }
+                        }
+                    ],
                     "indExcepcional": [
                         {
                             "name": "Length",
@@ -4935,6 +5078,20 @@
                                 "max": 250,
                                 "charset": "UTF-8",
                                 "countUnit": "codepoints"
+                            }
+                        }
+                    ],
+                    "redondeo": [
+                        {
+                            "name": "Range",
+                            "options": {
+                                "notInRangeMessage": "This value should be between {{ min }} and {{ max }}.",
+                                "minMessage": "This value should be {{ limit }} or more.",
+                                "maxMessage": "This value should be {{ limit }} or less.",
+                                "invalidMessage": "This value should be a valid number.",
+                                "invalidDateTimeMessage": "This value is not a valid datetime.",
+                                "min": -1,
+                                "max": 1
                             }
                         }
                     ],
@@ -5647,6 +5804,21 @@
                             }
                         }
                     ],
+                    "clienteNombre": [
+                        {
+                            "name": "Length",
+                            "options": {
+                                "maxMessage": "This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.",
+                                "minMessage": "This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.",
+                                "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
+                                "charsetMessage": "This value does not match the expected {{ charset }} charset.",
+                                "max": 250,
+                                "min": 3,
+                                "charset": "UTF-8",
+                                "countUnit": "codepoints"
+                            }
+                        }
+                    ],
                     "estado": [
                         {
                             "name": "NotBlank",
@@ -5668,6 +5840,12 @@
                             "options": []
                         }
                     ],
+                    "gratuitas": [
+                        {
+                            "name": "Valid",
+                            "options": []
+                        }
+                    ],
                     "total": [
                         {
                             "name": "NotNull",
@@ -5681,6 +5859,57 @@
                             "name": "NotNull",
                             "options": {
                                 "message": "This value should not be null."
+                            }
+                        }
+                    ]
+                },
+                "has_metadata": true
+            },
+            "SummaryGratuitas": {
+                "loader": "base",
+                "fields": {
+                    "mtoGravadas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoExoneradas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoInafectas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoExportacion": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoIgv": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
                             }
                         }
                     ]
@@ -6204,6 +6433,20 @@
                                 "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
                                 "charsetMessage": "This value does not match the expected {{ charset }} charset.",
                                 "max": 100,
+                                "charset": "UTF-8",
+                                "countUnit": "codepoints"
+                            }
+                        }
+                    ],
+                    "nombreComercial": [
+                        {
+                            "name": "Length",
+                            "options": {
+                                "maxMessage": "This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.",
+                                "minMessage": "This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.",
+                                "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
+                                "charsetMessage": "This value does not match the expected {{ charset }} charset.",
+                                "max": 1500,
                                 "charset": "UTF-8",
                                 "countUnit": "codepoints"
                             }
@@ -7561,6 +7804,20 @@
                             }
                         }
                     ],
+                    "redondeo": [
+                        {
+                            "name": "Range",
+                            "options": {
+                                "notInRangeMessage": "This value should be between {{ min }} and {{ max }}.",
+                                "minMessage": "This value should be {{ limit }} or more.",
+                                "maxMessage": "This value should be {{ limit }} or less.",
+                                "invalidMessage": "This value should be a valid number.",
+                                "invalidDateTimeMessage": "This value is not a valid datetime.",
+                                "min": -1,
+                                "max": 1
+                            }
+                        }
+                    ],
                     "indExcepcional": [
                         {
                             "name": "Length",
@@ -7909,6 +8166,20 @@
                                 "max": 250,
                                 "charset": "UTF-8",
                                 "countUnit": "codepoints"
+                            }
+                        }
+                    ],
+                    "redondeo": [
+                        {
+                            "name": "Range",
+                            "options": {
+                                "notInRangeMessage": "This value should be between {{ min }} and {{ max }}.",
+                                "minMessage": "This value should be {{ limit }} or more.",
+                                "maxMessage": "This value should be {{ limit }} or less.",
+                                "invalidMessage": "This value should be a valid number.",
+                                "invalidDateTimeMessage": "This value is not a valid datetime.",
+                                "min": -1,
+                                "max": 1
                             }
                         }
                     ],
@@ -8584,6 +8855,21 @@
                             }
                         }
                     ],
+                    "clienteNombre": [
+                        {
+                            "name": "Length",
+                            "options": {
+                                "maxMessage": "This value is too long. It should have {{ limit }} character or less.|This value is too long. It should have {{ limit }} characters or less.",
+                                "minMessage": "This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.",
+                                "exactMessage": "This value should have exactly {{ limit }} character.|This value should have exactly {{ limit }} characters.",
+                                "charsetMessage": "This value does not match the expected {{ charset }} charset.",
+                                "max": 250,
+                                "min": 3,
+                                "charset": "UTF-8",
+                                "countUnit": "codepoints"
+                            }
+                        }
+                    ],
                     "estado": [
                         {
                             "name": "NotBlank",
@@ -8605,6 +8891,12 @@
                             "options": []
                         }
                     ],
+                    "gratuitas": [
+                        {
+                            "name": "Valid",
+                            "options": []
+                        }
+                    ],
                     "total": [
                         {
                             "name": "NotNull",
@@ -8618,6 +8910,57 @@
                             "name": "NotNull",
                             "options": {
                                 "message": "This value should not be null."
+                            }
+                        }
+                    ]
+                },
+                "has_metadata": true
+            },
+            "SummaryGratuitas": {
+                "loader": "base",
+                "fields": {
+                    "mtoGravadas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoExoneradas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoInafectas": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoExportacion": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
+                            }
+                        }
+                    ],
+                    "mtoIgv": [
+                        {
+                            "name": "PositiveOrZero",
+                            "options": {
+                                "message": "This value should be either positive or zero.",
+                                "value": 0
                             }
                         }
                     ]

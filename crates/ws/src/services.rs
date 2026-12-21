@@ -36,12 +36,44 @@ pub fn fault_code_digits(code: &str, message: &str) -> Option<String> {
     meaningful(&found).then_some(found)
 }
 
-/// Convierte un fault en el error del resultado: código según
-/// [`fault_code_digits`] (o el `faultcode` literal) y mensaje igual al
-/// `faultstring`, seguido de `" | "` y el JSON del `detail` si lo hay.
-/// Cualquier otro error se propaga.
+/// Código del error de credenciales SOL inválidas (catálogo de errores de
+/// SUNAT). SUNAT rechaza un usuario o una clave incorrectos con un HTTP 401
+/// sin sobre SOAP y sin decir cuál de los dos falló; ese fault se informa con
+/// este código.
+pub const UNAUTHORIZED_CODE: &str = "0102";
+
+/// Mensaje del error [`UNAUTHORIZED_CODE`] cuando no hay catálogo de códigos
+/// o este no tiene descripción para el código.
+pub const UNAUTHORIZED_MSG: &str = "Usuario o contraseña incorrectos (HTTP 401 Unauthorized).";
+
+/// `true` si el fault es el de un HTTP 401: `faultcode` exactamente `HTTP` y
+/// `faultstring` igual a `Unauthorized` sin distinguir mayúsculas, tras quitar
+/// en los extremos espacios, `\t`, `\n`, `\r`, `\0` y `\x0B`.
+///
+/// Cualquier otro fault HTTP (`Unauthorized Access`, `Service Unavailable`)
+/// devuelve `false` y conserva el código `HTTP`.
+#[must_use]
+pub fn is_unauthorized_fault(code: &str, message: &str) -> bool {
+    code == "HTTP"
+        && message
+            .trim_matches([' ', '\t', '\n', '\r', '\0', '\x0B'])
+            .eq_ignore_ascii_case("Unauthorized")
+}
+
+/// Convierte un fault en el error del resultado. El de un HTTP 401
+/// ([`is_unauthorized_fault`]) es [`UNAUTHORIZED_CODE`] con
+/// [`UNAUTHORIZED_MSG`], sin `detail`. Los demás llevan el código según
+/// [`fault_code_digits`] (o el `faultcode` literal) y el `faultstring` como
+/// mensaje, seguido de `" | "` y el JSON del `detail` si lo hay. Cualquier
+/// otro error se propaga.
 fn fault_error(error: WsError) -> Result<ResponseError, WsError> {
     match error {
+        WsError::SoapFault { code, message, .. } if is_unauthorized_fault(&code, &message) => {
+            Ok(ResponseError::new(
+                Some(UNAUTHORIZED_CODE.to_owned()),
+                Some(UNAUTHORIZED_MSG.to_owned()),
+            ))
+        }
         WsError::SoapFault {
             code,
             message,

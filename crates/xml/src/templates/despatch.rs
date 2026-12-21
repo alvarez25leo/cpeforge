@@ -2,7 +2,9 @@
 
 use cpeforge_core::CoreError;
 use cpeforge_core::model::client::Client;
-use cpeforge_core::model::despatch::{Despatch, Direction, Puerto, Vehicle};
+use cpeforge_core::model::despatch::{
+    Autorizacion, ContenedorItem, Despatch, Direction, Puerto, Vehicle,
+};
 
 use super::shared::{self, EMPTY_EXTENSIONS, XML_DECLARATION};
 use crate::options::RenderOptions;
@@ -337,14 +339,22 @@ pub(crate) fn render_2022(doc: &Despatch, options: &RenderOptions) -> Result<Str
     }
     let transportista = c.obj(envio, "transportista", |e| e.transportista.as_ref())?;
     if carrier {
-        // Campo 10: registro MTC del transportista que emite la guía.
-        if let Some(mtc) = transportista
+        // Campo 10: registro MTC del transportista que emite la guía, y su
+        // autorización especial en `cac:AgentParty` (misma ruta que en la
+        // guía remitente). Sin ninguno de los dos no se escribe CarrierParty.
+        let mtc = transportista
             .and_then(|t| t.nro_mtc.as_deref())
-            .filter(|m| truthy_str(Some(m)))
-        {
-            out.raw("<cac:CarrierParty><cac:PartyLegalEntity><cbc:CompanyID>")
-                .text(Some(mtc))
-                .raw("</cbc:CompanyID></cac:PartyLegalEntity></cac:CarrierParty>");
+            .filter(|m| truthy_str(Some(m)));
+        let autorizacion = transportista.and_then(|t| t.autorizacion.as_ref());
+        if mtc.is_some() || has_agent_party(autorizacion) {
+            out.raw("<cac:CarrierParty>");
+            if mtc.is_some() {
+                out.raw("<cac:PartyLegalEntity><cbc:CompanyID>")
+                    .text(mtc)
+                    .raw("</cbc:CompanyID></cac:PartyLegalEntity>");
+            }
+            agent_party(&mut out, autorizacion);
+            out.raw("</cac:CarrierParty>");
         }
     } else if let Some(t) = transportista {
         out.raw("<cac:CarrierParty><cac:PartyIdentification><cbc:ID schemeID=\"")
@@ -353,9 +363,16 @@ pub(crate) fn render_2022(doc: &Despatch, options: &RenderOptions) -> Result<Str
             .text(t.num_doc.as_deref())
             .raw("</cbc:ID></cac:PartyIdentification><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
             .cdata(t.rzn_social.as_deref())
-            .raw("]]></cbc:RegistrationName><cbc:CompanyID>")
-            .text(t.nro_mtc.as_deref())
-            .raw("</cbc:CompanyID></cac:PartyLegalEntity></cac:CarrierParty>");
+            .raw("]]></cbc:RegistrationName>");
+        // Sin número MTC no se escribe el CompanyID vacío.
+        if truthy_str(t.nro_mtc.as_deref()) {
+            out.raw("<cbc:CompanyID>")
+                .text(t.nro_mtc.as_deref())
+                .raw("</cbc:CompanyID>");
+        }
+        out.raw("</cac:PartyLegalEntity>");
+        agent_party(&mut out, t.autorizacion.as_ref());
+        out.raw("</cac:CarrierParty>");
     }
     let entrega = c.obj(envio, "fecEntregaBienes", |e| e.fec_entrega_bienes.as_ref())?;
     if !carrier && entrega.is_some() {
@@ -395,28 +412,53 @@ pub(crate) fn render_2022(doc: &Despatch, options: &RenderOptions) -> Result<Str
         c.obj(envio, "partida", |e| e.partida.as_ref())?,
     )?;
     out.raw("</cac:DespatchAddress>");
+    // Autorización especial del remitente (campo 10).
+    let autorizacion = c.obj(envio, "autorizacion", |e| e.autorizacion.as_ref())?;
     if let Some(rem) = remitente {
-        // Campos 16 y 17, con la ruta de la R. S. 108-2026/SUNAT.
+        // Campos 16 y 17, con la ruta de la R. S. 108-2026/SUNAT. La
+        // autorización del remitente va en este mismo DespatchParty.
         out.raw("<cac:DespatchParty><cac:PartyIdentification><cbc:ID schemeID=\"")
             .text(rem.tipo_doc.as_deref())
             .raw(IDENTITY_SCHEME)
             .text(rem.num_doc.as_deref())
             .raw("</cbc:ID></cac:PartyIdentification><cac:PartyLegalEntity><cbc:RegistrationName><![CDATA[")
             .cdata(rem.rzn_social.as_deref())
-            .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity></cac:DespatchParty>");
+            .raw("]]></cbc:RegistrationName></cac:PartyLegalEntity>");
+        agent_party(&mut out, autorizacion);
+        out.raw("</cac:DespatchParty>");
+    } else if autorizacion.is_some() {
+        // Con la autorización presente se escribe DespatchParty aunque su
+        // número esté vacío (queda `<cac:DespatchParty></cac:DespatchParty>`).
+        out.raw("<cac:DespatchParty>");
+        agent_party(&mut out, autorizacion);
+        out.raw("</cac:DespatchParty>");
     }
     out.raw("</cac:Despatch></cac:Delivery>");
-    for (index, precinto) in c
+    for (index, item) in c
         .obj(envio, "contenedores", |e| e.contenedores.as_ref())?
         .into_iter()
         .flatten()
         .enumerate()
     {
-        out.raw("<cac:TransportHandlingUnit><cac:Package><cbc:ID>")
-            .index(index)
-            .raw("</cbc:ID><cbc:TraceID>")
-            .text(Some(precinto))
-            .raw("</cbc:TraceID></cac:Package></cac:TransportHandlingUnit>");
+        out.raw("<cac:TransportHandlingUnit><cac:Package><cbc:ID>");
+        match item {
+            // Campos 28 a 31: número del contenedor y, si hay, su precinto.
+            ContenedorItem::Contenedor(contenedor) => {
+                out.text(contenedor.numero.as_deref()).raw("</cbc:ID>");
+                if truthy_str(contenedor.precinto.as_deref()) {
+                    out.raw("<cbc:TraceID>")
+                        .text(contenedor.precinto.as_deref())
+                        .raw("</cbc:TraceID>");
+                }
+            }
+            ContenedorItem::Precinto(precinto) => {
+                out.index(index)
+                    .raw("</cbc:ID><cbc:TraceID>")
+                    .text(Some(precinto))
+                    .raw("</cbc:TraceID>");
+            }
+        }
+        out.raw("</cac:Package></cac:TransportHandlingUnit>");
     }
     if let Some(vehiculo) = c.obj(envio, "vehiculo", |e| e.vehiculo.as_ref())? {
         vehicle_2022(&mut out, vehiculo);
@@ -442,6 +484,7 @@ pub(crate) fn render_2022(doc: &Despatch, options: &RenderOptions) -> Result<Str
             .raw("]]></cbc:Description><cac:SellersItemIdentification><cbc:ID>")
             .text(det.codigo.as_deref())
             .raw("</cbc:ID></cac:SellersItemIdentification>");
+        gtin(&mut out, det.cod_prod_gs1.as_deref());
         commodity(&mut out, det.cod_prod_sunat.as_deref());
         for atr in det.atributos.iter().flatten() {
             out.raw("<cac:AdditionalItemProperty ><cbc:Name>")
@@ -492,7 +535,68 @@ fn address_2022(out: &mut Out<'_>, c: Ctx, dir: Option<&Direction>) -> Result<()
     out.raw("<cac:AddressLine><cbc:Line>")
         .text(c.get(dir, "direccion", |d| d.direccion.as_deref())?)
         .raw("</cbc:Line></cac:AddressLine>");
+    coordinate(out, c, dir)
+}
+
+/// Punto de georreferencia (`cac:LocationCoordinate`), último hijo de la
+/// dirección; cada medida solo si no es nula (el cero sí se escribe).
+fn coordinate(out: &mut Out<'_>, c: Ctx, dir: Option<&Direction>) -> Result<()> {
+    let latitud = c.get(dir, "latitud", |d| d.latitud)?;
+    let longitud = c.get(dir, "longitud", |d| d.longitud)?;
+    if latitud.is_none() && longitud.is_none() {
+        return Ok(());
+    }
+    out.raw("<cac:LocationCoordinate>");
+    if latitud.is_some() {
+        out.raw(r#"<cbc:LatitudeDegreesMeasure unitCode="DD">"#)
+            .limit(latitud, 8)
+            .raw("</cbc:LatitudeDegreesMeasure>");
+    }
+    if longitud.is_some() {
+        out.raw(r#"<cbc:LongitudeDegreesMeasure unitCode="DD">"#)
+            .limit(longitud, 8)
+            .raw("</cbc:LongitudeDegreesMeasure>");
+    }
+    out.raw("</cac:LocationCoordinate>");
     Ok(())
+}
+
+/// Si [`agent_party`] escribe algo: autorización presente con número verdadero.
+fn has_agent_party(autorizacion: Option<&Autorizacion>) -> bool {
+    autorizacion.is_some_and(|a| truthy_str(a.numero.as_deref()))
+}
+
+/// Autorización especial del remitente o del transportista (campos 10 y 45):
+/// `cac:AgentParty`, después de `cac:PartyLegalEntity`. El `schemeID` se
+/// escribe aunque la entidad emisora esté vacía.
+fn agent_party(out: &mut Out<'_>, autorizacion: Option<&Autorizacion>) {
+    let Some(autorizacion) = autorizacion.filter(|a| has_agent_party(Some(a))) else {
+        return;
+    };
+    out.raw("<cac:AgentParty><cac:PartyLegalEntity><cbc:CompanyID schemeID=\"")
+        .text(autorizacion.cod_emisor.as_deref())
+        .raw(r#"" schemeName="Entidad Autorizadora" schemeAgencyName="PE:SUNAT">"#)
+        .text(autorizacion.numero.as_deref())
+        .raw("</cbc:CompanyID></cac:PartyLegalEntity></cac:AgentParty>");
+}
+
+/// GTIN del bien (`cac:StandardItemIdentification`), entre el código del bien
+/// y la clasificación SUNAT. El `schemeID` (`GTIN-n`) solo se escribe si el
+/// código tiene 8, 12, 13 o 14 caracteres.
+fn gtin(out: &mut Out<'_>, code: Option<&str>) {
+    let Some(code) = code.filter(|c| truthy_str(Some(c))) else {
+        return;
+    };
+    out.raw("<cac:StandardItemIdentification><cbc:ID");
+    let len = code.chars().count();
+    if matches!(len, 8 | 12 | 13 | 14) {
+        out.raw(" schemeID=\"GTIN-")
+            .int(i64::try_from(len).ok())
+            .raw("\"");
+    }
+    out.raw(">")
+        .text(Some(code))
+        .raw("</cbc:ID></cac:StandardItemIdentification>");
 }
 
 fn vehicle_2022(out: &mut Out<'_>, vehiculo: &Vehicle) {

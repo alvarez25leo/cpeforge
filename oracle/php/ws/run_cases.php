@@ -7,9 +7,9 @@ ini_set('display_errors', '0');
 error_reporting(E_ALL);
 
 $root = dirname(__DIR__, 3);
-$reference = getenv('WS_PHP_REFERENCE') ?: $root.'/target/reference/v5.4.0';
-$vendor = $root.'/target/reference/v5.4.0-suite/vendor/autoload.php';
-if (trim((string) shell_exec('git -C '.escapeshellarg($reference).' rev-parse HEAD')) !== '866ba448a6436143eff59d77c790bd0decc0d5f4') {
+$reference = getenv('WS_PHP_REFERENCE') ?: $root.'/target/reference/v5.5.0';
+$vendor = $root.'/target/reference/v5.5.0-suite/vendor/autoload.php';
+if (trim((string) shell_exec('git -C '.escapeshellarg($reference).' rev-parse HEAD')) !== '8c1f95ec148365af810dc9d8c9286174d6953bd5') {
     throw new RuntimeException('Referencia PHP incorrecta');
 }
 require $vendor;

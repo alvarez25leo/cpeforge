@@ -1,13 +1,6 @@
 {
-  "description": "Diferencias frente a XmlErrorCodeProvider.php v5.4.0: consulta literal frente a inyección XPath y textos que SUNAT cambió en las reglas de validación vigentes (tests/reference/xcodes/sunat-catalog.json).",
+  "description": "Diferencias frente a XmlErrorCodeProvider.php v5.5.0: textos que SUNAT cambió en las reglas de validación vigentes (tests/reference/xcodes/sunat-catalog.json). Desde v5.5.0 la referencia busca el código como clave literal, igual que Rust.",
   "differences": [
-    {
-      "id": "xpath-injection-0100",
-      "classification": "DIFERENCIA_DELIBERADA",
-      "motivo": "seguridad",
-      "reason": "La referencia inserta el código entre comillas en XPath; la entrada ' or @code='0100 devuelve el mensaje de 0100. Rust busca la cadena completa como clave literal y devuelve vacío.",
-      "compatibility_note": "La búsqueda Rust interpreta cada código como texto literal. Las expresiones XPath incluidas en la entrada no ejecutan consultas."
-    },
     {
       "id": "all/0102",
       "classification": "DIFERENCIA_DELIBERADA",

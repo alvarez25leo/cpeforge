@@ -1,6 +1,6 @@
-# Matriz de validator 0.1.0 frente a Greenter PHP v5.4.0
+# Matriz de validator 0.1.0 frente a Greenter PHP v5.5.0
 
-Fuente fijada: `thegreenter/greenter` `866ba448a6436143eff59d77c790bd0decc0d5f4`; Symfony Validator 6.4.48. Generar con `python3 scripts/build_validator_matrix.py`. El inventario JSON guarda el SHA-256 de cada fuente, campos, orden, opciones y versiones; `cases.json` y `reference-results.json` conservan cada entrada, salida y error por ID.
+Fuente fijada: `thegreenter/greenter` `8c1f95ec148365af810dc9d8c9286174d6953bd5`; Symfony Validator 6.4.48. Generar con `python3 scripts/build_validator_matrix.py`. El inventario JSON guarda el SHA-256 de cada fuente, campos, orden, opciones y versiones; `cases.json` y `reference-results.json` conservan cada entrada, salida y error por ID.
 
 ## API y metadatos públicos
 
@@ -19,7 +19,7 @@ Cada caso usa el modelo `cpeforge-core` correspondiente, salvo los casos `raw` q
 | Fuente PHP | Perfil efectivo | Modelo y consumidor | Campos/reglas | Restricciones | Casos PHP / TypeError |
 | --- | --- | --- | ---: | --- | ---: |
 | `Loader/AddressLoader.php` | default | `Address` → Client, Company | 8/9 | Length, NotBlank | default: 47/4, 2.1: 47/4 |
-| `Loader/ClientLoader.php` | default | `Client` → Invoice, Note, Despatch, Perception, Retention | 4/7 | Length, NotBlank, Valid | default: 46/6, 2.1: 46/6 |
+| `Loader/ClientLoader.php` | default | `Client` → Invoice, Note, Despatch, Perception, Retention | 5/8 | Length, NotBlank, Valid | default: 50/6, 2.1: 50/6 |
 | `Loader/CompanyLoader.php` | default | `Company` → Invoice, Note, Despatch, Summary, Voided, Retention, Perception | 4/6 | Length, NotBlank, Regex, Valid | default: 30/4, 2.1: 30/4 |
 | `Loader/CuotaLoader.php` | default | `Cuota` → Invoice, Note | 3/3 | Length, NotNull | default: 11/0, 2.1: 11/0 |
 | `Loader/DespatchDetailLoader.php` | default | `DespatchDetail` → Despatch | 5/6 | Length, NotNull, Required | default: 20/0, 2.1: 20/0 |
@@ -34,18 +34,19 @@ Cada caso usa el modelo `cpeforge-core` correspondiente, salvo los casos `raw` q
 | `Loader/InvoiceLoader.php` | default | `Invoice` → raíz o `Validator::validate_model` | 19/23 | Choice, NotBlank, NotNull, Regex, Valid | default: 61/8 |
 | `Loader/LegendLoader.php` | default | `Legend` → Invoice, Note | 2/2 | Length | default: 13/0, 2.1: 13/0 |
 | `Loader/NoteLoader.php` | default | `Note` → raíz o `Validator::validate_model` | 20/29 | Length, NotBlank, NotNull, Valid | default: 128/16 |
-| `Loader/PaymentLoader.php` | default | `Payment` → RetentionDetail, PerceptionDetail | 4/5 | GreaterThan, Length, NotBlank, NotNull | default: 31/9, 2.1: 31/9 |
+| `Loader/PaymentLoader.php` | default | `Payment` → RetentionDetail, PerceptionDetail | 4/5 | GreaterThan, Length, NotBlank, NotNull | default: 39/9, 2.1: 39/9 |
 | `Loader/PaymentTermsLoader.php` | default | `PaymentTerms` → raíz o `Validator::validate_model` | 2/2 | Length, NotBlank | default: 18/2, 2.1: 18/2 |
 | `Loader/PerceptionDetailLoader.php` | default | `PerceptionDetail` → Perception | 10/14 | Count, Length, NotBlank, NotNull, Valid | default: 55/14, 2.1: 55/14 |
-| `Loader/PerceptionLoader.php` | default | `Perception` → raíz o `Validator::validate_model` | 12/18 | Length, NotBlank, NotNull, Valid | default: 77/14, 2.1: 77/14 |
+| `Loader/PerceptionLoader.php` | default | `Perception` → raíz o `Validator::validate_model` | 13/19 | Length, NotBlank, NotNull, Range, Valid | default: 96/16, 2.1: 96/16 |
 | `Loader/PrepaymentLoader.php` | default | `Prepayment` → Invoice | 3/5 | Length, NotBlank, NotNull | default: 32/4, 2.1: 32/4 |
 | `Loader/RetentionDetailLoader.php` | default | `RetentionDetail` → Retention | 10/15 | Count, Length, NotBlank, NotNull, Valid | default: 55/14, 2.1: 55/14 |
-| `Loader/RetentionLoader.php` | default | `Retention` → raíz o `Validator::validate_model` | 11/17 | Length, NotBlank, NotNull, Valid | default: 69/14, 2.1: 69/14 |
+| `Loader/RetentionLoader.php` | default | `Retention` → raíz o `Validator::validate_model` | 12/18 | Length, NotBlank, NotNull, Range, Valid | default: 88/16, 2.1: 88/16 |
 | `Loader/ReversionLoader.php` | default | `Reversion` → raíz o `Validator::validate_model` | 5/8 | Length, NotBlank, NotNull, Valid | default: 31/10, 2.1: 31/10 |
 | `Loader/SaleDetailLoader.php` | default | `SaleDetail` → Invoice, Note | 10/11 | Length, NotBlank, NotNull | default: 37/4 |
 | `Loader/SalePerceptionLoader.php` | default | `SalePerception` → Invoice, Note | 4/7 | NotBlank, NotNull, Type | default: 58/5 |
 | `Loader/ShipmentLoader.php` | default | `Shipment` → Despatch | 12/15 | Length, NotBlank, Type, Valid | default: 96/23, 2.1: 96/23 |
-| `Loader/SummaryDetailLoader.php` | default | `SummaryDetail` → Summary | 9/9 | Length, NotBlank, NotNull, Valid | default: 40/6, 2.1: 40/6 |
+| `Loader/SummaryDetailLoader.php` | default | `SummaryDetail` → Summary | 11/11 | Length, NotBlank, NotNull, Valid | default: 49/6, 2.1: 49/6 |
+| `Loader/SummaryGratuitasLoader.php` | default | `SummaryGratuitas` → raíz o `Validator::validate_model` | 5/5 | PositiveOrZero | default: 76/0, 2.1: 76/0 |
 | `Loader/SummaryLoader.php` | default | `Summary` → raíz o `Validator::validate_model` | 6/9 | Length, NotBlank, NotNull, Valid | default: 40/12, 2.1: 40/12 |
 | `Loader/SummaryPerceptionLoader.php` | default | `SummaryPerception` → SummaryDetail | 5/6 | Choice, NotBlank, NotNull | default: 16/2, 2.1: 16/2 |
 | `Loader/TransportistLoader.php` | default | `Transportist` → Shipment | 6/12 | Length, NotBlank | default: 87/12, 2.1: 87/12 |
@@ -63,7 +64,7 @@ En el perfil base, `Charge` y `DetailAttribute` no tienen loader: `hasMetadataFo
 
 ## Suite PHP auditada
 
-Doce clases `*Test.php` y cuatro archivos de apoyo; ejecutadas con salida de red denegada por `sandbox-exec`. Los nombres se toman del checkout fijado:
+Trece clases `*Test.php` y cuatro archivos de apoyo; ejecutadas con salida de red denegada por `sandbox-exec`. Los nombres se toman del checkout fijado:
 
 - `Validator/CeDespatchValidatorTest.php` — clase de prueba.
 - `Validator/CePerceptionValidatorTest.php` — clase de prueba.
@@ -78,8 +79,9 @@ Doce clases `*Test.php` y cuatro archivos de apoyo; ejecutadas con salida de red
 - `Validator/FeVoidedValidatorTest.php` — clase de prueba.
 - `Validator/Listener/InvoiceListener.php` — apoyo.
 - `Validator/NonDocumentTest.php` — clase de prueba.
+- `Validator/SubclassValidatorTest.php` — clase de prueba.
 - `Validator/SymfonyValidatorTest.php` — clase de prueba.
 - `Validator/Validator21Trait.php` — apoyo.
 - `Validator/ValidatorTrait.php` — apoyo.
 
-Total de casos: 2795, con 476 `TypeError` PHP. El runner/comparador recorre todos los IDs en orden; `scripts/check_validator_rules.py` comprueba opciones completas, cobertura por campo y bordes independientes.
+Total de casos: 3065, con 484 `TypeError` PHP. El runner/comparador recorre todos los IDs en orden; `scripts/check_validator_rules.py` comprueba opciones completas, cobertura por campo y bordes independientes.

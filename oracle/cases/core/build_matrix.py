@@ -88,7 +88,7 @@ def main() -> None:
     out.append("")
     out.append(
         "Generada con `python3 oracle/cases/core/build_matrix.py` a partir de `tests/reference/core/`. "
-        "Los resultados PHP provienen de Greenter v5.4.0 (`866ba448a6436143eff59d77c790bd0decc0d5f4`) "
+        "Los resultados PHP provienen de Greenter v5.5.0 (`8c1f95ec148365af810dc9d8c9286174d6953bd5`) "
         "ejecutado con PHP 8.4.17. La prueba Rust de cada caso es `crates/core/tests/parity.rs`."
     )
     out.append("")

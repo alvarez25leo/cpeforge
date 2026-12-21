@@ -132,16 +132,15 @@ fn reference_catalog_and_all_queries() -> Result<(), Box<dyn Error>> {
         let rust = provider.value(code)?.ok_or("valor Rust nulo")?;
         if rust != reference {
             assert!(registered.contains(id), "diferencia no registrada: {id}");
-            if id == "xpath-injection-0100" {
-                assert_eq!(rust, "");
-                assert_eq!(reference, provider.get("0100"));
-            } else {
-                // Texto actualizado por SUNAT.
-                assert!(changed.contains(code.unwrap_or_default()), "{id}");
-            }
+            // Texto actualizado por SUNAT.
+            assert!(changed.contains(code.unwrap_or_default()), "{id}");
             observed.insert(id);
         } else {
             assert!(!registered.contains(id), "registro obsoleto: {id}");
+        }
+        // Un código con sintaxis XPath es una clave literal en ambos lados.
+        if id.starts_with("xpath-") {
+            assert_eq!(rust, "", "{id}");
         }
     }
     assert_eq!(observed, registered, "diferencias faltantes u obsoletas");

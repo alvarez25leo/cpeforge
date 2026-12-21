@@ -11,7 +11,7 @@ use crate::options::RenderOptions;
 use crate::render::{Ctx, Out, Result, truthy_list, truthy_num, truthy_str};
 
 pub(crate) const TEMPLATE: &str = "invoice2.0.xml.twig";
-const EMBEDDED_TEMPLATE: &str = "embededDespatch.xml.twig";
+const EMBEDDED_TEMPLATE: &str = "partials/embededDespatch.xml.twig";
 
 pub(crate) fn render(doc: &Invoice, options: &RenderOptions) -> Result<String> {
     let mut out = Out::new(options, TEMPLATE);
@@ -204,7 +204,7 @@ pub(crate) fn legends_20(out: &mut Out<'_>, legends: Option<&Vec<Legend>>) {
     }
 }
 
-/// `{% include 'embededDespatch.xml.twig' with {'desp': …} only %}`.
+/// `{% include 'partials/embededDespatch.xml.twig' with {'desp': …} only %}`.
 fn embedded_despatch(
     out: &mut Out<'_>,
     desp: &EmbededDespatch,

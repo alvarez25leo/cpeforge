@@ -4,8 +4,8 @@ declare(strict_types=1);
 /*
  * Identidad CPEForge para los oráculos que firman de extremo a extremo.
  *
- * CPEForge firma con `Id="CPEForgeSign"` y referencia `#CPEFORGE-SIGN` en
- * `cac:Signature`. Esa URI está dentro del documento firmado, así que cambia
+ * CPEForge firma con `Id="CPEForgeSign"` y lo referencia con `#CPEForgeSign`
+ * en `cac:Signature` (la referencia usa `GreenterSign` en ambos). Esa URI está dentro del documento firmado, así que cambia
  * el digest, la firma y el ZIP: traducir la salida no basta. Este archivo
  * registra un autoloader (con prioridad) que carga dos clases de la
  * referencia con esos dos identificadores sustituidos, sin modificar el
@@ -13,7 +13,7 @@ declare(strict_types=1);
  *
  * - Greenter\XMLSecLibs\XMLSecurityDSig: BASE_TEMPLATE con Id="CPEForgeSign".
  * - Greenter\Xml\Builder\TwigBuilder: render() devuelve el XML con
- *   #CPEFORGE-SIGN.
+ *   #CPEForgeSign.
  *
  * Requiere que el autoloader de Composer de la suite ya esté registrado.
  * Uso: require este archivo después de los autoloaders del oráculo.
@@ -26,8 +26,8 @@ declare(strict_types=1);
         'Greenter\\Xml\\Builder\\TwigBuilder' => static fn (string $src): string =>
             identidad_reemplazar(
                 $src,
-                "return \$this->twig->render(\$template, [\n            'doc' => \$doc,\n        ]);",
-                "return str_replace('#GREENTER-SIGN', '#CPEFORGE-SIGN', \$this->twig->render(\$template, [\n            'doc' => \$doc,\n        ]));"
+                'return $this->removeWhitespaceBetweenTags($xml);',
+                "return str_replace('#GreenterSign', '#CPEForgeSign', \$this->removeWhitespaceBetweenTags(\$xml));"
             ),
     ];
     $dir = sys_get_temp_dir().'/cpeforge-identidad-'.getmypid();
@@ -68,7 +68,7 @@ function identidad_reemplazar(string $src, string $from, string $to): string
  */
 function identidad_buscar(string $class): string
 {
-    $ref = (getenv('GREENTER_PHP_REFERENCE') ?: dirname(__DIR__, 2).'/target/reference/v5.4.0').'/packages';
+    $ref = (getenv('GREENTER_PHP_REFERENCE') ?: dirname(__DIR__, 2).'/target/reference/v5.5.0').'/packages';
     $relative = str_replace('\\', '/', substr($class, strlen('Greenter\\'))).'.php';
     foreach (['lite/src/Greenter', 'xml/src', 'ws/src', 'core/src/Core'] as $part) {
         if (is_file("$ref/$part/$relative")) {

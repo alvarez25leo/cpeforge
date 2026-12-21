@@ -1,5 +1,5 @@
 {
-    "source": "la referencia v5.4.0 866ba448a6436143eff59d77c790bd0decc0d5f4",
+    "source": "la referencia v5.5.0 8c1f95ec148365af810dc9d8c9286174d6953bd5",
     "all": [
         {
             "xml_code": "0100",
@@ -18881,7 +18881,7 @@
         {
             "id": "xpath-injection-0100",
             "code": "' or @code='0100",
-            "value": "El sistema no puede responder su solicitud. Intente nuevamente o comuníquese con su Administrador"
+            "value": ""
         }
     ]
 }

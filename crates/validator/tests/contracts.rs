@@ -91,8 +91,8 @@ impl RuleExtension for FixedDateListener {
 fn metadata_y_cambio_de_version_coinciden_con_reference() -> Result<(), Box<dyn std::error::Error>>
 {
     let mut validator = Validator::new();
-    assert_eq!(loader_names("default")?.len(), 33);
-    assert_eq!(loader_names("2.1")?.len(), 35);
+    assert_eq!(loader_names("default")?.len(), 34);
+    assert_eq!(loader_names("2.1")?.len(), 36);
     assert!(!validator.has_metadata_for("Charge")?);
     assert!(!validator.has_metadata_for("SinLoader")?);
     assert_eq!(validator.metadata_for("SinLoader")?.fields.len(), 0);

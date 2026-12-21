@@ -41,8 +41,8 @@ fn inventory_is_from_pinned_reference() -> TestResult {
     );
     assert_eq!(
         object(&inventory["classes"])?.len(),
-        61,
-        "la referencia fijada tiene 61 archivos en packages/core/src/Core"
+        70,
+        "la referencia fijada tiene 70 archivos en packages/core/src/Core"
     );
     Ok(())
 }

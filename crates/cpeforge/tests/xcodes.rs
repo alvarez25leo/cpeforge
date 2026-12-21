@@ -50,3 +50,36 @@ async fn known_code_and_unknown_fallback() -> Result<(), Box<dyn std::error::Err
     }
     Ok(())
 }
+
+#[derive(Clone)]
+struct Unauthorized;
+
+impl HttpTransport for Unauthorized {
+    async fn send(&self, _: HttpRequest) -> Result<HttpResponse, TransportError> {
+        Ok(HttpResponse {
+            status: 401,
+            reason: "Unauthorized".into(),
+            headers: vec![("Content-Type".into(), "text/html".into())],
+            body: b"<html><body>401</body></html>".to_vec(),
+        })
+    }
+}
+
+#[tokio::test]
+async fn http_401_uses_the_catalog_text_for_0102() -> Result<(), Box<dyn std::error::Error>> {
+    let provider = XmlErrorCodeProvider::new()?;
+    let expected = provider.get("0102").to_owned();
+    assert!(!expected.is_empty());
+    let mut see = See::new(Unauthorized);
+    see.set_code_provider(Some(Arc::new(provider)));
+    let result = see
+        .send_xml(DocumentKind::Invoice, "synthetic", b"<raw/>")
+        .await?;
+    let SendResult::Bill(bill) = result else {
+        return Err("BillResult esperado".into());
+    };
+    let fault = bill.base.error.ok_or("fault esperado")?;
+    assert_eq!(fault.code.as_deref(), Some("0102"));
+    assert_eq!(fault.message.as_deref(), Some(expected.as_str()));
+    Ok(())
+}

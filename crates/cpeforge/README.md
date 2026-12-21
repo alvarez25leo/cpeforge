@@ -9,7 +9,7 @@ enviar comprobantes, y leer el CDR.
 
 ```toml
 [dependencies]
-cpeforge = "0.7"
+cpeforge = "0.8"
 ```
 
 La feature `xcodes` conecta el catálogo de códigos de error de
@@ -17,6 +17,17 @@ La feature `xcodes` conecta el catálogo de códigos de error de
 
 La caché de tokens de `Api` separa empresas y ambientes
 (`CacheKey::Scoped`): una misma tienda sirve a un servicio multiempresa.
+
+`See` y `Api` escapan como HTML (`& < > " '`) los textos que el XML escribe
+fuera de `CDATA`, así que un `&` o `<` en un dato produce XML bien formado.
+Para insertar textos ya escapados, fijar `autoescape` en
+`Some(cpeforge_xml::Autoescape::Disabled)` en un `BuilderOptionsPatch` y
+pasarlo a `set_builder_options`.
+
+Un HTTP 401 sin sobre SOAP (credenciales SOL inválidas) se informa como el
+error `0102`. En los envíos el mensaje es la descripción del catálogo de
+códigos si `See` tiene uno; `See::get_status` usa siempre el mensaje fijo
+`UNAUTHORIZED_MSG` de `cpeforge-ws`.
 
 ## Importe en letras (leyenda 1000)
 

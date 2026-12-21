@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventario de greenter/cpe-validator v5.4.0 (14 archivos fuente).
+"""Inventario de greenter/cpe-validator v5.5.0 (14 archivos fuente).
 
 Extrae, por archivo: SHA-256, líneas, tipo (clase/interfaz), métodos
 públicos, constantes y literales relevantes (códigos de error, mensajes de
@@ -34,7 +34,7 @@ def main() -> int:
     src = package / "src"
     files = sorted(src.rglob("*.php"))
     out: dict = {
-        "source": "thegreenter/greenter 866ba448a6436143eff59d77c790bd0decc0d5f4 packages/cpe-validator",
+        "source": "thegreenter/greenter 8c1f95ec148365af810dc9d8c9286174d6953bd5 packages/cpe-validator",
         "files": [],
     }
     constants: dict[str, str] = {}

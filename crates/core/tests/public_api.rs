@@ -95,7 +95,7 @@ fn defaults_match_reference() {
     assert_eq!(Note::default().base.ubl_version.as_deref(), Some("2.0"));
     assert_eq!(
         SaleDetail::default().factor_icbper,
-        Some(Decimal::new(3, 1))
+        Some(Decimal::new(5, 1))
     );
     assert_eq!(Summary::default().moneda.as_deref(), Some("PEN"));
     assert_eq!(BaseResult::default().success, Some(false));

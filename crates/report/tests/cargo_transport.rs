@@ -7,7 +7,6 @@
 use cpeforge_core::Decimal;
 use cpeforge_core::model::client::Client;
 use cpeforge_core::model::company::{Address, Company};
-use cpeforge_core::model::despatch::Direction;
 use cpeforge_core::model::sale::{
     BaseSale, CargoTransport, Detraction, Invoice, Legend, SaleDetail,
 };
@@ -23,11 +22,11 @@ fn d(value: i64, scale: u32) -> Option<Decimal> {
     Some(Decimal::new(value, scale))
 }
 
-fn point(ubigeo: &str, direccion: &str) -> Option<Direction> {
-    Some(Direction {
+fn point(ubigeo: &str, direccion: &str) -> Option<Address> {
+    Some(Address {
         ubigueo: s(ubigeo),
         direccion: s(direccion),
-        ..Direction::default()
+        ..Address::default()
     })
 }
 
@@ -116,9 +115,10 @@ fn invoice_shows_cargo_transport_under_the_detraction() {
         origen: point("150101", "AV. DEMO 123, LIMA"),
         destino: point("040101", "CALLE DESTINO <456>"),
         detalle_viaje: s("Carga general en bodega"),
-        valor_ref_servicio: d(110_000, 2),
-        valor_ref_carga_efectiva: d(105_000, 2),
-        valor_ref_carga_util: d(120_000, 2),
+        valor_referencial: d(110_000, 2),
+        valor_carga_efectiva: d(105_000, 2),
+        valor_carga_util: d(120_000, 2),
+        tramos: None,
     })));
     let cuenta = html.find("00-000-000000").unwrap_or_default();
     let carga = html.find("TRANSPORTE DE CARGA:").unwrap_or_default();
@@ -141,7 +141,7 @@ fn invoice_shows_cargo_transport_under_the_detraction() {
 #[test]
 fn missing_parts_are_omitted() {
     let html = render(&invoice(Some(CargoTransport {
-        valor_ref_servicio: d(110_000, 2),
+        valor_referencial: d(110_000, 2),
         ..CargoTransport::default()
     })));
     assert!(html.contains("TRANSPORTE DE CARGA:"));
